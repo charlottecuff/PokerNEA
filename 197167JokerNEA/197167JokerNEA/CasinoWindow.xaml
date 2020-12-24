@@ -1,0 +1,52 @@
+﻿<Window x:Class="_197167JokerNEA.CasinoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_197167JokerNEA"
+        mc:Ignorable="d"
+        Title="JOKER" WindowStartupLocation="CenterScreen" Height="680" Width="1020" Background="#FF111331">
+    <Grid Margin="0,0,456,0">
+        <Grid.Background>
+            <ImageBrush ImageSource="C:\Users\Charlotte\Documents\A-Level computer scince\Coursework\LobbyBackground.JPG"/>
+        </Grid.Background>
+        <StackPanel>
+            <Border 
+                Margin="200,0,10,0">
+            </Border>
+        </StackPanel>
+        <Rectangle 
+            Fill="#FF1E1E1E"
+            Stroke="#FF1E1E1E" 
+            Margin="580,20,-438,25"
+            RadiusX="20"
+            RadiusY="20"/>
+        <Button Content="Join Game"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Width="181"
+                Margin="213,511,0,0"
+                Height="71"
+                FontSize="35"
+                FontWeight="DemiBold"
+                FontFamily="Open Sans" Background="#FFFD2C22" BorderBrush="#FFFD2C22"/>
+        <Label 
+            Content="JOKER"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="846,561,-464,0"
+            FontSize="40"
+            FontWeight="DemiBold"
+            FontFamily="Segoe UI Black"
+            Foreground="White" RenderTransformOrigin="-2.224,-0.99" Width="174"/>
+        <Label Content="CHIPS" 
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"
+               Margin="815,48,-329,0"
+               Foreground="White"
+               FontFamily="Open Sans"
+               FontSize="20" Width="70"
+               FontWeight="DemiBold"/>
+    </Grid>
+
+</Window>

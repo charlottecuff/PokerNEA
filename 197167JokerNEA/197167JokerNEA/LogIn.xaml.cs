@@ -1,0 +1,94 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+using System.IO;
+using System.Net.Sockets;
+using System.Net;
+using System.Runtime.InteropServices;
+using System.Diagnostics;
+
+
+namespace _197167JokerNEA
+{			
+	/// <summary>
+	/// Interaction logic for LogIn.xaml
+	/// </summary>
+	public partial class LogIn : Window
+	{
+		public LogIn()
+		{
+			InitializeComponent();
+		}
+
+		private void SignInButton_Click(object sender, RoutedEventArgs e)
+		{
+			SignInWindow signInWindow = new SignInWindow();
+			this.Hide();
+			signInWindow.Show();
+			this.Close();
+			
+		}
+
+		private void SignUpButton_Click(object sender, RoutedEventArgs e)
+		{
+			SignInWindow signInWindow = new SignInWindow();
+			this.Hide();
+			signInWindow.Show();
+			this.Close();
+		}
+
+		private void Button_Click(object sender, RoutedEventArgs e)
+		{
+			//Process p = new Process();
+			//p.Start();
+		Connection:
+			try
+			{
+				//MessageBox.Show("Connecting to server");
+				TcpClient client = new TcpClient("127.0.0.1", 1302);
+				string message = "player has joined game";
+
+				int byteCount = Encoding.ASCII.GetByteCount(message + 1);
+				byte[] sendData = new byte[byteCount];
+				sendData = Encoding.ASCII.GetBytes(message);
+
+				NetworkStream stream = client.GetStream();
+				stream.Write(sendData, 0, sendData.Length);
+				//MessageBox.Show("sending data to the server");
+
+				StreamReader sr = new StreamReader(stream);
+				string response = sr.ReadLine();
+				//MessageBox.Show(response);
+
+				stream.Close();
+				client.Close();
+				Console.ReadKey();
+			}
+			catch (Exception )
+			{
+
+				//MessageBox.Show("failed to connect :/");
+				goto Connection;
+			}
+
+		}
+
+		private void GuestButton_Click(object sender, RoutedEventArgs e)
+		{
+			CasinoWindow casinoWindow = new CasinoWindow();
+			this.Hide();
+			casinoWindow.Show();
+			this.Close();
+		}
+	}
+}

@@ -1,0 +1,43 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.IO;
+
+namespace _197167JokerNEA
+{
+	public enum LogTarget
+	{
+
+		File, Database, EventLog
+	}
+
+
+
+	public class FileLogger
+	{
+		public string logFolder = null;
+		private string filePath = null;
+		private StreamWriter streamWriter = null;
+
+		public FileLogger(string logName)
+		{
+			this.filePath = "./"+logName+"_" +DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".txt";
+			this.streamWriter = new StreamWriter(filePath);
+		}
+			
+		public  void Log(string message)
+		{
+			streamWriter.WriteLine(message);
+			streamWriter.Flush();
+		}
+
+		public void Close()
+		{
+			streamWriter.Close();
+		}
+
+	}
+
+}
