@@ -30,7 +30,11 @@ namespace _197167JokerNEA
 
 		private void OpeningDeal()
 		{
-			// TODO
+			deck.Cut();
+			foreach(var player in players)
+			{
+				player.DealCard(deck.DealCard());
+			}
 		}
 
 		private void RoundOfBets(int round)
@@ -53,7 +57,16 @@ namespace _197167JokerNEA
 			// TODO
 		}
 
-		
+		public string WriteGame()
+		{
+			string result = "";
+			foreach(var player in players)
+			{
+				result += player.WritePlayer();
+			}
+			result += deck.WriteDeck();
+			return result;
+		}
 
 	}
 }

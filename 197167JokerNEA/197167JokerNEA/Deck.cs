@@ -50,5 +50,34 @@ namespace _197167JokerNEA
 			return result;
 		}
 
+		public void Cut()
+		{
+			int cutPoint = deck.Count() / 2 - 5 + rnd.Next(0, 10);
+			List<Card> cutCards = new List<Card>();
+			for(int i =cutPoint; i<deck.Count(); i++)
+			{
+				cutCards.Add(deck[i]);
+			}
+			for (int i = 0; i < cutPoint; i++)
+			{
+				cutCards.Add(deck[i]);
+			}
+			deck = cutCards;
+		}
+
+		public void Burn()
+		{
+			deck.RemoveAt(deck.Count() - 1);
+		}
+
+		public Card DealCard()
+		{
+			Card card = deck[deck.Count() - 1];
+			deck.RemoveAt(deck.Count() - 1);
+			return card;
+		}
+
+
+
 	}
 }

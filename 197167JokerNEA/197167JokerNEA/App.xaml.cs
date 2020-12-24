@@ -18,10 +18,12 @@ namespace _197167JokerNEA
 		{
 			var application = new App();
 			FileLogger fileLogger = new FileLogger("main");
-			Deck deck = new Deck();
-			fileLogger.Log(deck.WriteDeck());
-			deck.Shuffle();
-			fileLogger.Log(deck.WriteDeck());
+			Game game = new Game();
+			game.AddPlayer(new Player("Bob"));
+			game.AddPlayer(new Player("Jim"));
+			game.AddPlayer(new Player("Fred"));
+			game.PlayGame();
+			fileLogger.Log(game.WriteGame());
 			application.InitializeComponent();
 			application.Run();
 			fileLogger.Close();
