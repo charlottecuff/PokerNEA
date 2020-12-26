@@ -10,6 +10,8 @@ namespace _197167JokerNEA
 	{
 		List<Card> cards = new List<Card>();
 		string name = null;
+		public int Stack { get; set; } = 100;
+
 		public Player(string name)
 		{
 			this.name = name;
@@ -20,11 +22,24 @@ namespace _197167JokerNEA
 			cards.Add(card);
 		}
 
+		public int TakeBlind()
+		{
+			Stack = Stack - Game.BLIND;
+			return Game.BLIND;
+		}
+
+		public int TakeSmallBlind()
+		{
+			Stack = Stack - Game.SMALLBLIND;
+			return Game.SMALLBLIND;
+		}
+
 		public string WritePlayer()
 		{
 			string result = name + "\n";
+			result += $"\tSTACK= {Stack}\n";
 			foreach (var card in cards)
-				result += "\t" + card.FullName();
+				result += "\t" + card.FullName() + "\n";
 			return result;
 			
 		}

@@ -1,0 +1,70 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _197167JokerNEA
+{
+	class Table
+	{
+
+		const int SEATS = 10;
+		Seat[] seats = new Seat[SEATS];
+		public int Pot { get; set; } = 0;
+		public int DealerOffset { get; set; } = 0;
+
+		public Table()
+		{
+			for(int i = 0; i < SEATS; i++)
+			{
+				seats[i] = new Seat();
+			}
+		}
+
+		public Seat GetSeat(int i)
+		{
+			return seats[i];
+		}
+
+		public bool AddPlayer(Player player)
+		{
+			for(int i=0; i<SEATS;i++)
+			{
+				if (seats[i].IsEmpty())
+				{
+					seats[i].AddPlayer(player);
+					return true;
+				}
+				
+			}
+			return false;
+		}
+
+		public int NumSeats()
+		{
+			return SEATS;	
+		}
+
+		public string WriteTable()
+		{
+			string result = "";
+			
+			foreach(var seat in seats)
+			{
+				if(seat.IsEmpty())
+				{
+					result += "empty seat\n";
+				}
+				else
+				{
+					result += seat.GetPlayer().WritePlayer();
+				}
+			}
+			result += $"\npot = {Pot}\n";
+			return result;
+		}
+
+		
+	}
+}
