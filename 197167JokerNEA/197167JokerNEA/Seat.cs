@@ -24,6 +24,18 @@ namespace _197167JokerNEA
 		{
 			return player;
 		}
+
+		public bool ActivePlayer()
+		{
+			if(IsEmpty())
+			{
+				return false;
+			}
+			else
+			{
+				return !GetPlayer().Folded();
+			}
+		}
 	}
 
 }

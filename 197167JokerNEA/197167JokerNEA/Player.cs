@@ -8,8 +8,10 @@ namespace _197167JokerNEA
 {
 	class Player
 	{
+		private Random rnd = new Random();
 		List<Card> cards = new List<Card>();
-		string name = null;
+		private string name = null;
+		private bool folded = false;
 		public int Stack { get; set; } = 100;
 
 		public Player(string name)
@@ -28,11 +30,17 @@ namespace _197167JokerNEA
 			return Game.BLIND;
 		}
 
+		public bool Folded()
+		{
+			return folded;
+		}
+
 		public int TakeSmallBlind()
 		{
 			Stack = Stack - Game.SMALLBLIND;
 			return Game.SMALLBLIND;
 		}
+
 
 		public string WritePlayer()
 		{
@@ -43,5 +51,33 @@ namespace _197167JokerNEA
 			return result;
 			
 		}
+
+		public int AskForBet()
+		{
+			int decision = rnd.Next(0, 100);
+			if (decision<10)
+				return -1;//means fold
+			if (decision >80)
+				return 2;//means raise
+			return 0;//means call
+		}
+
+		public void Fold()
+		{
+			folded = true;
+		}
+
+		public void NewGame()
+		{
+			folded = false;
+		}
+
+		public int TakeBet(int betAmount)
+		{
+			Stack -= betAmount;
+			return betAmount;
+		}
+
+		
 	}
 }
