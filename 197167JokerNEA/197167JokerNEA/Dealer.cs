@@ -88,6 +88,7 @@ namespace _197167JokerNEA
 						{
 							case -1:
 								game.table.GetSeat(seatIndex).GetPlayer().Fold();
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
 								break;
 							case 0:
 								switch(playerCount)
@@ -102,6 +103,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
 										break;
 								}
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
 								break;
 							case 2:
 								switch (playerCount)
@@ -116,6 +118,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(4);
 										break;
 								}
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
 								break;
 						}
 						playerCount++;
@@ -124,27 +127,29 @@ namespace _197167JokerNEA
 			}
 			else if (round ==2)
 			{
-
+				//TODO round 2
 			}
 			else if (round == 3)
 			{
-
+				//TODO round 3
 			}
 		}
 
 		public void TheFlop()
 		{
-			// TODO
+			deck.Burn();
+			for(int i=0;i<3;i++)
+				game.table.DealCommunityCards(deck.DealCard());
 		}
 
 		public void TheTurn()
 		{
-			// TODO
+			// TODO the turn
 		}
 
 		public void TheRiver()
 		{
-			// TODO
+			// TODO the river
 		}
 
 

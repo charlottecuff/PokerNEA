@@ -21,6 +21,7 @@ namespace _197167JokerNEA
 		private string filePath = null;
 		private StreamWriter streamWriter = null;
 
+
 		public FileLogger(string logName)
 		{
 			this.filePath = "./"+logName+"_" +DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".txt";

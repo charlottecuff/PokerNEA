@@ -11,6 +11,7 @@ namespace _197167JokerNEA
 
 		const int SEATS = 10;
 		Seat[] seats = new Seat[SEATS];
+		List<Card> communtityCards = new List<Card>();
 		public int Pot { get; set; } = 0;
 		public int DealerOffset { get; set; } = 0;
 
@@ -61,10 +62,19 @@ namespace _197167JokerNEA
 					result += seat.GetPlayer().WritePlayer();
 				}
 			}
+			result += "Community Cards\n";
+			foreach(var card in communtityCards)
+			{
+				result += "\t"+card.FullName()+"\n";
+			}
+			
 			result += $"\npot = {Pot}\n";
 			return result;
 		}
 
-		
+		public void DealCommunityCards(Card card)
+		{
+			communtityCards.Add(card);
+		}
 	}
 }

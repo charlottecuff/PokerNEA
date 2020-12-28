@@ -2,13 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace _197167JokerNEA
 {
 	class Player
 	{
-		private Random rnd = new Random();
+		
 		List<Card> cards = new List<Card>();
 		private string name = null;
 		private bool folded = false;
@@ -18,7 +19,10 @@ namespace _197167JokerNEA
 		{
 			this.name = name;
 		}
-
+		public string Name()
+		{
+			return name;
+		}
 		public void DealCard(Card card)
 		{
 			cards.Add(card);
@@ -54,6 +58,8 @@ namespace _197167JokerNEA
 
 		public int AskForBet()
 		{
+			Thread.Sleep(2000);
+			var rnd = new Random();
 			int decision = rnd.Next(0, 100);
 			if (decision<10)
 				return -1;//means fold
