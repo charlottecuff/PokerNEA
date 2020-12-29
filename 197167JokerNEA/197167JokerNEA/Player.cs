@@ -84,6 +84,11 @@ namespace _197167JokerNEA
 			return betAmount;
 		}
 
-		
+		public void playersRank()
+		{
+
+		}
+
+
 	}
 }

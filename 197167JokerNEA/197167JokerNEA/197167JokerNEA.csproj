@@ -72,7 +72,7 @@
     <Compile Include="Dealer.cs" />
     <Compile Include="Deck.cs" />
     <Compile Include="Game.cs" />
-    <Compile Include="Hand.cs" />
+    <Compile Include="HandRankings.cs" />
     <Compile Include="Logging.cs" />
     <Compile Include="Player.cs" />
     <Compile Include="Rules.cs" />

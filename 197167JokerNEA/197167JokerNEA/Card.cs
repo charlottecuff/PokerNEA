@@ -26,6 +26,16 @@ namespace _197167JokerNEA
 			return fullname = $"{this.value} of {this.suit}";
 		}
 
+		public CardValue GetValue()
+		{
+			return value;
+		}
+
+		public CardSuit GetSuit()
+		{
+			return suit;
+		}
+
 		public string ImageName()
 		{
 			return FullName() + ".png";

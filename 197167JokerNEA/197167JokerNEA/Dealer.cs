@@ -127,11 +127,153 @@ namespace _197167JokerNEA
 			}
 			else if (round ==2)
 			{
-				//TODO round 2
+				int playerCount = 0;
+				for (int i = 0; i < game.table.NumSeats(); i++)
+				{
+					int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
+					if (game.table.GetSeat(seatIndex).ActivePlayer())
+					{
+						int bet = game.table.GetSeat(seatIndex).GetPlayer().AskForBet();
+						switch (bet)
+						{
+							case -1:
+								game.table.GetSeat(seatIndex).GetPlayer().Fold();
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
+								break;
+							case 0:
+								switch (playerCount)
+								{
+									case 0:    //smallblind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(1);
+										break;
+									case 1:    //blind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(0);
+										break;
+									default:   //other players
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
+										break;
+								}
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
+								break;
+							case 2:
+								switch (playerCount)
+								{
+									case 0:    //smallblind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(3);
+										break;
+									case 1:    //blind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
+										break;
+									default:   //other players
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(4);
+										break;
+								}
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
+								break;
+						}
+						playerCount++;
+					}
+				}
 			}
 			else if (round == 3)
 			{
-				//TODO round 3
+				int playerCount = 0;
+				for (int i = 0; i < game.table.NumSeats(); i++)
+				{
+					int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
+					if (game.table.GetSeat(seatIndex).ActivePlayer())
+					{
+						int bet = game.table.GetSeat(seatIndex).GetPlayer().AskForBet();
+						switch (bet)
+						{
+							case -1:
+								game.table.GetSeat(seatIndex).GetPlayer().Fold();
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
+								break;
+							case 0:
+								switch (playerCount)
+								{
+									case 0:    //smallblind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(1);
+										break;
+									case 1:    //blind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(0);
+										break;
+									default:   //other players
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
+										break;
+								}
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
+								break;
+							case 2:
+								switch (playerCount)
+								{
+									case 0:    //smallblind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(3);
+										break;
+									case 1:    //blind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
+										break;
+									default:   //other players
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(4);
+										break;
+								}
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
+								break;
+						}
+						playerCount++;
+					}
+				}
+			}
+			else if (round ==4)
+			{
+				int playerCount = 0;
+				for (int i = 0; i < game.table.NumSeats(); i++)
+				{
+					int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
+					if (game.table.GetSeat(seatIndex).ActivePlayer())
+					{
+						int bet = game.table.GetSeat(seatIndex).GetPlayer().AskForBet();
+						switch (bet)
+						{
+							case -1:
+								game.table.GetSeat(seatIndex).GetPlayer().Fold();
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
+								break;
+							case 0:
+								switch (playerCount)
+								{
+									case 0:    //smallblind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(1);
+										break;
+									case 1:    //blind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(0);
+										break;
+									default:   //other players
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
+										break;
+								}
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
+								break;
+							case 2:
+								switch (playerCount)
+								{
+									case 0:    //smallblind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(3);
+										break;
+									case 1:    //blind player
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
+										break;
+									default:   //other players
+										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(4);
+										break;
+								}
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
+								break;
+						}
+						playerCount++;
+					}
+				}
 			}
 		}
 
@@ -144,12 +286,14 @@ namespace _197167JokerNEA
 
 		public void TheTurn()
 		{
-			// TODO the turn
+			deck.Burn();
+			game.table.DealCommunityCards(deck.DealCard());
 		}
 
 		public void TheRiver()
 		{
-			// TODO the river
+			deck.Burn();
+			game.table.DealCommunityCards(deck.DealCard());
 		}
 
 
