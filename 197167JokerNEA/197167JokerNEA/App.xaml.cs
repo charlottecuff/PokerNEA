@@ -21,7 +21,7 @@ namespace _197167JokerNEA
 			var application = new App();
 			
 			Game game = new Game();
-			game.AddPlayer(new Player("Bob"));
+			game.AddPlayer(new Player("James"));
 			game.AddPlayer(new Player("Jim"));
 			game.AddPlayer(new Player("Fred"));
 			game.AddPlayer(new Player("Charlotte"));

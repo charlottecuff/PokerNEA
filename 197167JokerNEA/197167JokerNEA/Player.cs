@@ -10,7 +10,7 @@ namespace _197167JokerNEA
 	class Player
 	{
 		
-		List<Card> cards = new List<Card>();
+		public List<Card> cards = new List<Card>();
 		private string name = null;
 		private bool folded = false;
 		public int Stack { get; set; } = 100;
@@ -52,13 +52,14 @@ namespace _197167JokerNEA
 			result += $"\tSTACK= {Stack}\n";
 			foreach (var card in cards)
 				result += "\t" + card.FullName() + "\n";
+
 			return result;
 			
 		}
 
 		public int AskForBet()
 		{
-			Thread.Sleep(2000);
+			Thread.Sleep(200);
 			var rnd = new Random();
 			int decision = rnd.Next(0, 100);
 			if (decision<10)

@@ -76,5 +76,31 @@ namespace _197167JokerNEA
 		{
 			communtityCards.Add(card);
 		}
+
+		public string WriteBestHands()
+		{
+			string result = "";
+
+			foreach (var seat in seats)
+			{
+				if (!seat.IsEmpty())
+				{
+					result += seat.GetPlayer().Name() + " - Best Hand :\n";
+					List<Card> bestHand = HandRankings.FindBestHand(communtityCards, seat.GetPlayer().cards);
+					foreach (var card in bestHand)
+					{
+						result += "\t" + card.FullName() + "\n";
+					}
+				}
+			}
+			result += "Community Cards\n";
+			foreach (var card in communtityCards)
+			{
+				result += "\t" + card.FullName() + "\n";
+			}
+
+			result += $"\npot = {Pot}\n";
+			return result;
+		}
 	}
 }

@@ -32,6 +32,8 @@ namespace _197167JokerNEA
 			dealer.TheTurn();
 			dealer.RoundOfBets(3);
 			dealer.TheRiver();
+			dealer.RoundOfBets(4);
+
 		}
 		public void AddPlayer(Player player)
 		{
@@ -44,7 +46,10 @@ namespace _197167JokerNEA
 		{
 			string result = "";
 			result += table.WriteTable();
+
+			result += table.WriteBestHands();
 			result += "\ndeck:\n";
+
 			result += dealer.deck.WriteDeck();
 			return result;
 		}

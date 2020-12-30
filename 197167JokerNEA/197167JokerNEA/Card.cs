@@ -7,17 +7,43 @@ using System.Threading.Tasks;
 namespace _197167JokerNEA
 {
 	
-	public class Card
+	public class Card :IComparable<Card>
 	{
-		public enum CardSuit { Spades, Clubs, Hearts, Diamonds }
-		public enum CardValue { Ace, Two, Three, Four,Five, Six, Seven, Eight, Nine, Ten, Jack, Queen, King };
+		public enum CardSuit { Hearts, Clubs, Diamonds, Spades}
+		public enum CardValue { Two, Three, Four,Five, Six, Seven, Eight, Nine, Ten, Jack, Queen, King, Ace};
 		private CardSuit suit ;
 		private CardValue value;
 
-		public Card(CardSuit suit, CardValue value)
+		static public List<Card> SortByValue(List<Card> cards)
+		{
+			cards.Sort();
+			return cards;
+		}
+		
+		static public List<Card> SortBySuit(List<Card> cards)
+		{
+			cards.Sort((x, y) => x.suit.CompareTo(y.suit));
+			return cards;
+		}
+
+		public Card (CardSuit suit, CardValue value)
 		{
 			this.value = value;
 			this.suit = suit;
+		}
+
+	
+
+		public CardValue GetValue()
+		{
+			return value;
+		}
+
+		
+
+		public CardSuit GetSuit()
+		{
+			return suit;
 		}
 
 		public string FullName()
@@ -26,21 +52,14 @@ namespace _197167JokerNEA
 			return fullname = $"{this.value} of {this.suit}";
 		}
 
-		public CardValue GetValue()
-		{
-			return value;
-		}
-
-		public CardSuit GetSuit()
-		{
-			return suit;
-		}
-
 		public string ImageName()
 		{
 			return FullName() + ".png";
 		}
 
-
+		public int CompareTo(Card other)
+		{
+			return value.CompareTo(other.value);
+		}
 	}
 }
