@@ -116,69 +116,38 @@ namespace _197167JokerNEA
 
 		private static bool IsTwoPairs(List<Card> cards)
 		{
-			bool foundPair = false;
-
-			
-			for (int i = 0; i < cards.Count; i++)
+			cards.Sort();
+			int differenrtCardsCount = 0;
+			for (int i = 1; i < cards.Count; i++)
 			{
-				for (int j = i + 1; j < cards.Count; j++)
+				if (cards[i].GetValue() != cards[i - 1].GetValue())
 				{
-					if (cards[i].GetValue() == cards[j].GetValue())
-					{
-						foundPair = true;
-						cards.RemoveAt(j);
-						cards.RemoveAt(i);
-						break;
-					}
-					
+					differenrtCardsCount++;
 				}
+				
 			}
-			if(!foundPair)
-				return false;
-
-			for (int i = 0; i < cards.Count; i++)
-			{
-				for (int j = i + 1; j < cards.Count; j++)
-				{
-					if (cards[i].GetValue() == cards[j].GetValue())
-					{
-						return true;
-					}
-
-				}
-			}
+			if (differenrtCardsCount == 3)
+				return true;
 			return false;
 		}
 
 		private static bool IsThreeOfAKind(List<Card> cards)
 		{
-			bool foundPair = false;
-			Card.CardValue value = Card.CardValue.Ace;
-
-			for (int i = 0; i < cards.Count; i++)
+			cards.Sort();
+			int foundCount = 1;
+			for (int i = 1; i < cards.Count; i++)
 			{
-				for (int j = i + 1; j < cards.Count; j++)
+				if (cards[i].GetValue() == cards[i - 1].GetValue())
 				{
-					if (cards[i].GetValue() == cards[j].GetValue())
-					{
-						foundPair = true;
-						value = cards[j].GetValue();
-						cards.RemoveAt(j);
-						cards.RemoveAt(i);
-						break;
-					}
-
+					foundCount++;
+				}
+				else
+				{
+					foundCount = 1;
 				}
 			}
-			if (!foundPair)
-				return false;
-			for (int i = 0; i < cards.Count; i++)
-			{
-				if(cards[i].GetValue()== value)
-				{
-					return true;
-				}
-			}
+			if (foundCount == 3)
+				return true;
 			return false;
 		}
 
@@ -210,14 +179,26 @@ namespace _197167JokerNEA
 
 		private static bool IsFullHouse(List<Card> cards)
 		{
-			if(IsThreeOfAKind(cards))
+			cards.Sort();
+			int foundCount = 1;
+			int differenrtCardsCount = 0;
+			for (int i = 1; i < cards.Count; i++)
 			{
-				if(IsPair(cards))
+				if (cards[i].GetValue() == cards[i - 1].GetValue())
 				{
-					return true;
+					foundCount++;
+				}
+				else if(foundCount==1)
+				{
+					return false;
+				}
+				else
+				{
+					differenrtCardsCount++;
 				}
 			}
-
+			if (differenrtCardsCount<3)
+				return true;
 			return false;
 		}
 
