@@ -85,8 +85,9 @@ namespace _197167JokerNEA
 			{
 				if (!seat.IsEmpty())
 				{
-					result += seat.GetPlayer().Name() + " - Best Hand :\n";
 					List<Card> bestHand = HandRankings.FindBestHand(communtityCards, seat.GetPlayer().cards);
+					HandRankings.HandRanks rank = HandRankings.FindRank(bestHand);
+					result += seat.GetPlayer().Name() + " - Best Hand : " + HandRankings.RankToString(rank) + "\n";
 					foreach (var card in bestHand)
 					{
 						result += "\t" + card.FullName() + "\n";

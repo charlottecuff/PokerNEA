@@ -41,8 +41,37 @@ namespace _197167JokerNEA
 			if (IsTwoPairs(cards))
 				return HandRanks.TwoPairs;
 			if (IsPair(cards))
-				return HandRanks.RoyalFlush;
+				return HandRanks.Pair;
 			return HandRanks.Pair;
+		}
+
+		static public string RankToString(HandRanks rank)
+		{
+			string handRank = "";
+			switch(rank)
+			{
+				case HandRanks.RoyalFlush:
+					return "Royal Flush";
+				case HandRanks.StrightFlush:
+					return "Stright Flush";
+				case HandRanks.FourOfAKind:
+					return "Four of a kind";
+				case HandRanks.FullHouse:
+					return "Full House";
+				case HandRanks.Flush:
+					return "Flush";
+				case HandRanks.Straight:
+					return "Straight";
+				case HandRanks.ThreeOfAKind:
+					return "Three of a Kind";
+				case HandRanks.TwoPairs:
+					return "Two Pairs";
+				case HandRanks.Pair:
+					return "Pair";
+				default:
+					return "error";
+
+			}
 		}
 
 		static public List<Card> FindBestHand(List<Card> communityCards,List<Card> playerCards)

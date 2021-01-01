@@ -9,7 +9,6 @@ namespace _197167JokerNEA
 {
 	class Player
 	{
-		
 		public List<Card> cards = new List<Card>();
 		private string name = null;
 		private bool folded = false;

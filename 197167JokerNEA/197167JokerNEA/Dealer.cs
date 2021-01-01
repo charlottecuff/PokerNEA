@@ -72,26 +72,28 @@ namespace _197167JokerNEA
 			
 		}
 
-		public void RoundOfBets(int round)
+		public void RoundOfBets(int round, int initialBet)
 		{
-			
+			int currentBet = initialBet;
 			if(round==1)
 			{
 				int playerCount = 0;
-				for (int i = 0; i < game.table.NumSeats(); i++)
+				int i = 0;
+
+				do
 				{
 					int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
 					if (game.table.GetSeat(seatIndex).ActivePlayer())
 					{
-						int bet= game.table.GetSeat(seatIndex).GetPlayer().AskForBet();
-						switch(bet)
+						int bet = game.table.GetSeat(seatIndex).GetPlayer().AskForBet();
+						switch (bet)
 						{
-							case -1:
+							case -1: // Fold
 								game.table.GetSeat(seatIndex).GetPlayer().Fold();
 								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
 								break;
-							case 0:
-								switch(playerCount)
+							case 0: // Call/check
+								switch (playerCount)
 								{
 									case 0:    //smallblind player
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(1);
@@ -105,25 +107,31 @@ namespace _197167JokerNEA
 								}
 								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
 								break;
-							case 2:
+							case 2: //Raise
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(3);
+
 										break;
 									case 1:    //blind player
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
+
 										break;
 									default:   //other players
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(4);
 										break;
 								}
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
+								playerCount = 0;
+								currentBet += 2;
+								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised. Current bet = " + currentBet.ToString() + "\n");
 								break;
 						}
+
 						playerCount++;
 					}
-				}
+					i++;
+				} while (playerCount < game.PlayersInGame());
 			}
 			else if (round ==2)
 			{

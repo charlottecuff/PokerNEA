@@ -26,13 +26,13 @@ namespace _197167JokerNEA
 			dealer.SmallBlind();
 			dealer.Blind();
 			dealer.OpeningDeal();
-			dealer.RoundOfBets(1);
+			dealer.RoundOfBets(1,BLIND);
 			dealer.TheFlop();
-			dealer.RoundOfBets(2);
+			dealer.RoundOfBets(2,0);
 			dealer.TheTurn();
-			dealer.RoundOfBets(3);
+			dealer.RoundOfBets(3,0);
 			dealer.TheRiver();
-			dealer.RoundOfBets(4);
+			dealer.RoundOfBets(4,0);
 
 		}
 		public void AddPlayer(Player player)
@@ -54,5 +54,17 @@ namespace _197167JokerNEA
 			return result;
 		}
 
+		public int PlayersInGame()
+		{
+			int playersActive = 0;
+			for(int i = 0; i < table.NumSeats(); i++)
+			{
+				if(table.GetSeat(i).ActivePlayer())
+				{
+					playersActive++;
+				}
+			}
+			return playersActive;
+		}
 	}
 }
