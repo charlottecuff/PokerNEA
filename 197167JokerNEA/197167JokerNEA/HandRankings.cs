@@ -42,7 +42,7 @@ namespace _197167JokerNEA
 				return HandRanks.TwoPairs;
 			if (IsPair(cards))
 				return HandRanks.Pair;
-			return HandRanks.Pair;
+			return HandRanks.HighCard;
 		}
 
 		static public string RankToString(HandRanks rank)
@@ -68,6 +68,8 @@ namespace _197167JokerNEA
 					return "Two Pairs";
 				case HandRanks.Pair:
 					return "Pair";
+				case HandRanks.HighCard:
+					return "High Card";
 				default:
 					return "error";
 
@@ -151,7 +153,15 @@ namespace _197167JokerNEA
 			{
 				if (cards[i].GetValue() != cards[i - 1].GetValue())
 				{
-					differenrtCardsCount++;
+					if (differenrtCardsCount == 0)
+						differenrtCardsCount = 2;
+					else
+						differenrtCardsCount++;
+				}		
+				else
+				{
+					if (differenrtCardsCount == 0)
+						differenrtCardsCount = 1;
 				}
 				
 			}
@@ -169,14 +179,15 @@ namespace _197167JokerNEA
 				if (cards[i].GetValue() == cards[i - 1].GetValue())
 				{
 					foundCount++;
+					if (foundCount == 3)
+						return true;
 				}
 				else
 				{
 					foundCount = 1;
 				}
 			}
-			if (foundCount == 3)
-				return true;
+			
 			return false;
 		}
 
@@ -209,13 +220,15 @@ namespace _197167JokerNEA
 		private static bool IsFullHouse(List<Card> cards)
 		{
 			cards.Sort();
-			int foundCount = 1;
-			int differenrtCardsCount = 0;
+			int foundCount = 0;
+			int differenrtCardsCount = 1;
 			for (int i = 1; i < cards.Count; i++)
 			{
 				if (cards[i].GetValue() == cards[i - 1].GetValue())
 				{
-					foundCount++;
+					
+						foundCount++;
+
 				}
 				else if(foundCount==1)
 				{
@@ -226,7 +239,7 @@ namespace _197167JokerNEA
 					differenrtCardsCount++;
 				}
 			}
-			if (differenrtCardsCount<3)
+			if (differenrtCardsCount==2)
 				return true;
 			return false;
 		}
@@ -234,16 +247,20 @@ namespace _197167JokerNEA
 		private static bool IsFourOfAKind(List<Card> cards)
 		{
 			cards.Sort();
-			int foundCount =1;
+			int foundCount =0;
 			for (int i = 1; i < cards.Count; i++)
 			{
 				if(cards[i].GetValue()  == cards[i - 1].GetValue())
 				{
-					foundCount++;
+					if (foundCount == 0)
+						foundCount = 2;
+					else
+						foundCount++;
+					if (foundCount == 4)
+						return true;
 				}
 			}
-			if (foundCount == 4)
-				return true;
+			
 			return false;
 		}
 

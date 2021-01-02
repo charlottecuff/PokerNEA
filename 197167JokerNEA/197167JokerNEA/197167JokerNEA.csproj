@@ -58,6 +58,7 @@
   <ItemGroup>
     <Compile Include="Seat.cs" />
     <Compile Include="Table.cs" />
+    <Compile Include="TestHarness.cs" />
     <Page Include="App.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

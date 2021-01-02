@@ -19,7 +19,8 @@ namespace _197167JokerNEA
 		public static void Main()
 		{
 			var application = new App();
-			
+
+			bool testsValid = TestHarness.TestRankings();
 			Game game = new Game();
 			game.AddPlayer(new Player("James"));
 			game.AddPlayer(new Player("Jim"));

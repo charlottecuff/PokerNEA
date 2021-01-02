@@ -59,7 +59,7 @@ namespace _197167JokerNEA
 
 		public int CompareTo(Card other)
 		{
-			return value.CompareTo(other.value);
+			return other.value.CompareTo(this.value);
 		}
 	}
 }
