@@ -247,7 +247,8 @@ namespace _197167JokerNEA
 		private static bool IsFourOfAKind(List<Card> cards)
 		{
 			cards.Sort();
-			int foundCount =0;
+			int foundCount = 0;
+			int differentCardCount =1;
 			for (int i = 1; i < cards.Count; i++)
 			{
 				if(cards[i].GetValue()  == cards[i - 1].GetValue())
@@ -256,9 +257,17 @@ namespace _197167JokerNEA
 						foundCount = 2;
 					else
 						foundCount++;
-					if (foundCount == 4)
+					if (foundCount < 2)
+						return false;
+					differentCardCount++;
+					if (differentCardCount == 2)
 						return true;
 				}
+				else
+				{
+					differentCardCount = 1;
+				}
+				
 			}
 			
 			return false;
