@@ -16,6 +16,9 @@ using System.Net.Sockets;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Diagnostics;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
 
 
 namespace _197167JokerNEA
@@ -51,16 +54,23 @@ namespace _197167JokerNEA
 		{
 			//Process p = new Process();
 			//p.Start();
+			User user = new User();
+			user.FirstName = "charlotte";
+			user.LastName = "cuff";
+			user.NickName = "ccuff24";
+			user.AccountID = 12345;
+			UserJoinRequestMessage message = new UserJoinRequestMessage();
+			message.User = user;
 		Connection:
 			try
 			{
 				//MessageBox.Show("Connecting to server");
 				TcpClient client = new TcpClient("127.0.0.1", 1302);
-				string message = "player has joined game";
-
-				int byteCount = Encoding.ASCII.GetByteCount(message + 1);
+				string json_string = JsonSerializer.Serialize(message);
+	
+				int byteCount = Encoding.ASCII.GetByteCount(json_string + 1);
 				byte[] sendData = new byte[byteCount];
-				sendData = Encoding.ASCII.GetBytes(message);
+				sendData = Encoding.ASCII.GetBytes(json_string);
 
 				NetworkStream stream = client.GetStream();
 				stream.Write(sendData, 0, sendData.Length);
