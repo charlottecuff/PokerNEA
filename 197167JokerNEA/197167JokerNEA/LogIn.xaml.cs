@@ -66,11 +66,11 @@ namespace _197167JokerNEA
 			{
 				//MessageBox.Show("Connecting to server");
 				TcpClient client = new TcpClient("127.0.0.1", 1302);
-				string json_string = JsonSerializer.Serialize(message);
+				string jsonString = JsonSerializer.Serialize(message);
 	
-				int byteCount = Encoding.ASCII.GetByteCount(json_string + 1);
+				int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
 				byte[] sendData = new byte[byteCount];
-				sendData = Encoding.ASCII.GetBytes(json_string);
+				sendData = Encoding.ASCII.GetBytes(jsonString);
 
 				NetworkStream stream = client.GetStream();
 				stream.Write(sendData, 0, sendData.Length);

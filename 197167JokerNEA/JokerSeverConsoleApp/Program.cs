@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 using System.Net.Sockets;
 using System.Net;
 using System.IO;
-
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using _197167JokerNEA;
 
 namespace JokerSeverConsoleApp
 {
@@ -14,6 +16,8 @@ namespace JokerSeverConsoleApp
 	{
 		static void Main(string[] args)
 		{
+			
+			
 			TcpListener listener = new TcpListener(System.Net.IPAddress.Any, 1302);
 			listener.Start();
 			while(true)
@@ -36,11 +40,29 @@ namespace JokerSeverConsoleApp
 							recive++;
 						}
 					}
-					string request = Encoding.ASCII.GetString(buffer, 0, recive);
 					Console.ForegroundColor = ConsoleColor.Green;
-					Console.WriteLine("request recieved " + request);
-					sw.WriteLine("connect to the server...");
-					sw.Flush();
+					string request = Encoding.ASCII.GetString(buffer, 0, recive);
+					ClientServerMessage clientServerMessage = new ClientServerMessage();
+					clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(request);
+					ClientServerMessage.MessageType messageType = clientServerMessage.Type; 
+					switch(messageType)
+					{
+						case ClientServerMessage.MessageType.UserJoinRequest:
+							UserJoinRequestMessage userJoinRequestMessage = JsonSerializer.Deserialize<UserJoinRequestMessage>(request);
+							Console.WriteLine("request recieved " + request);
+							JoinRequestAcceptedMessage acceptedMessage = new JoinRequestAcceptedMessage();
+							acceptedMessage.AccountNum = userJoinRequestMessage.User.AccountID;
+							messageType = ClientServerMessage.MessageType.JoinRequestAccepted;
+							string jsonString = JsonSerializer.Serialize(acceptedMessage);
+							sw.WriteLine(jsonString);
+							sw.WriteLine("connected to the server...");
+							sw.Flush();
+							break;
+						default:
+							break;
+					}
+					
+					
 				}catch(Exception e)
 				{
 					Console.WriteLine("Something went wrong :/");
