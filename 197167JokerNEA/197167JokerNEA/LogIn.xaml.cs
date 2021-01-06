@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.IO;
 using System.Net.Sockets;
+using System.Threading;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Diagnostics;
@@ -61,35 +62,40 @@ namespace _197167JokerNEA
 			user.AccountID = 12345;
 			UserJoinRequestMessage message = new UserJoinRequestMessage();
 			message.User = user;
-		Connection:
-			try
+			TcpClient client = new TcpClient("127.0.0.1", 1302);
+			NetworkStream stream = client.GetStream();
+
+			while (true)
 			{
-				//MessageBox.Show("Connecting to server");
-				TcpClient client = new TcpClient("127.0.0.1", 1302);
-				string jsonString = JsonSerializer.Serialize(message);
-	
-				int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
-				byte[] sendData = new byte[byteCount];
-				sendData = Encoding.ASCII.GetBytes(jsonString);
+				try
+				{
+					//MessageBox.Show("Connecting to server");
+					string jsonString = JsonSerializer.Serialize(message);
 
-				NetworkStream stream = client.GetStream();
-				stream.Write(sendData, 0, sendData.Length);
-				//MessageBox.Show("sending data to the server");
+					int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
+					byte[] sendData = new byte[byteCount];
+					sendData = Encoding.ASCII.GetBytes(jsonString);
 
-				StreamReader sr = new StreamReader(stream);
-				string response = sr.ReadLine();
-				//MessageBox.Show(response);
+					stream.Write(sendData, 0, sendData.Length);
+					//MessageBox.Show("sending data to the server");
 
-				stream.Close();
-				client.Close();
+					StreamReader sr = new StreamReader(stream);
+					string response = sr.ReadLine();
+					//MessageBox.Show(response);
+
 				Console.ReadKey();
-			}
-			catch (Exception )
-			{
+					Thread.Sleep(1000);
+				}
+				catch (Exception)
+				{
+					stream.Close();
+					client.Close();
+					break;
+				}
 
-				//MessageBox.Show("failed to connect :/");
-				goto Connection;
 			}
+			stream.Close();
+			client.Close();
 
 		}
 

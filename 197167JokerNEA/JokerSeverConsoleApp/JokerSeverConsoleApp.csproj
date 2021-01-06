@@ -71,6 +71,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\197167JokerNEA\Logging.cs">
+      <Link>Logging.cs</Link>
+    </Compile>
     <Compile Include="AIPlayer.cs" />
     <Compile Include="Card.cs" />
     <Compile Include="ClientServerMessage.cs" />
