@@ -90,7 +90,7 @@ namespace _197167JokerNEA
 						{
 							case -1: // Fold
 								game.table.GetSeat(seatIndex).GetPlayer().Fold();
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
 								break;
 							case 0: // Call/check
 								switch (playerCount)
@@ -105,7 +105,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
 										break;
 								}
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
 								break;
 							case 2: //Raise
 								switch (playerCount)
@@ -124,7 +124,7 @@ namespace _197167JokerNEA
 								}
 								playerCount = 0;
 								currentBet += 2;
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised. Current bet = " + currentBet.ToString() + "\n");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised. Current bet = " + currentBet.ToString() + "\n");
 								break;
 						}
 
@@ -146,7 +146,7 @@ namespace _197167JokerNEA
 						{
 							case -1:
 								game.table.GetSeat(seatIndex).GetPlayer().Fold();
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
 								break;
 							case 0:
 								switch (playerCount)
@@ -161,7 +161,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
 										break;
 								}
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
 								break;
 							case 2:
 								switch (playerCount)
@@ -176,7 +176,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(4);
 										break;
 								}
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
 								break;
 						}
 						playerCount++;
@@ -196,7 +196,7 @@ namespace _197167JokerNEA
 						{
 							case -1:
 								game.table.GetSeat(seatIndex).GetPlayer().Fold();
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
 								break;
 							case 0:
 								switch (playerCount)
@@ -211,7 +211,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
 										break;
 								}
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
 								break;
 							case 2:
 								switch (playerCount)
@@ -226,7 +226,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(4);
 										break;
 								}
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
 								break;
 						}
 						playerCount++;
@@ -246,7 +246,7 @@ namespace _197167JokerNEA
 						{
 							case -1:
 								game.table.GetSeat(seatIndex).GetPlayer().Fold();
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has folded");
 								break;
 							case 0:
 								switch (playerCount)
@@ -261,7 +261,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(2);
 										break;
 								}
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has called");
 								break;
 							case 2:
 								switch (playerCount)
@@ -276,7 +276,7 @@ namespace _197167JokerNEA
 										game.table.Pot += game.table.GetSeat(seatIndex).GetPlayer().TakeBet(4);
 										break;
 								}
-								App.fileLogger.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).GetPlayer().Name() + " has raised");
 								break;
 						}
 						playerCount++;

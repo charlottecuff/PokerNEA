@@ -71,22 +71,38 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\197167JokerNEA\Card.cs">
+      <Link>Card.cs</Link>
+    </Compile>
+    <Compile Include="..\197167JokerNEA\Dealer.cs">
+      <Link>Dealer.cs</Link>
+    </Compile>
+    <Compile Include="..\197167JokerNEA\Deck.cs">
+      <Link>Deck.cs</Link>
+    </Compile>
+    <Compile Include="..\197167JokerNEA\Game.cs">
+      <Link>Game.cs</Link>
+    </Compile>
     <Compile Include="..\197167JokerNEA\Logging.cs">
       <Link>Logging.cs</Link>
     </Compile>
+    <Compile Include="..\197167JokerNEA\Player.cs">
+      <Link>Player.cs</Link>
+    </Compile>
+    <Compile Include="..\197167JokerNEA\Seat.cs">
+      <Link>Seat.cs</Link>
+    </Compile>
+    <Compile Include="..\197167JokerNEA\Table.cs">
+      <Link>Table.cs</Link>
+    </Compile>
+    <Compile Include="..\197167JokerNEA\User.cs">
+      <Link>User.cs</Link>
+    </Compile>
     <Compile Include="AIPlayer.cs" />
-    <Compile Include="Card.cs" />
     <Compile Include="ClientServerMessage.cs" />
-    <Compile Include="Dealer.cs" />
-    <Compile Include="Deck.cs" />
-    <Compile Include="Game.cs" />
     <Compile Include="HandRankings.cs" />
-    <Compile Include="Player.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Seat.cs" />
-    <Compile Include="Table.cs" />
-    <Compile Include="User.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

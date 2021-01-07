@@ -13,7 +13,6 @@ namespace _197167JokerNEA
 	/// </summary>
 	public partial class App : Application
 	{
-		static public FileLogger fileLogger = new FileLogger("main");
 		[STAThread]
 		
 		public static void Main()
@@ -29,10 +28,10 @@ namespace _197167JokerNEA
 			game.AddPlayer(new Player("Isobel"));
 			game.AddPlayer(new Player("Erin"));
 			game.PlayGame();
-			fileLogger.Log(game.WriteGame());
+			FileLogger.Instance.Log(game.WriteGame());
 			application.InitializeComponent();
 			application.Run();
-			fileLogger.Close();
+			FileLogger.Instance.Close();
 		}
 	}
 

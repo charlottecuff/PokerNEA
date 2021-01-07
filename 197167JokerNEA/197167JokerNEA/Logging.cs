@@ -3,16 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Threading;
 using System.IO;
 
 namespace _197167JokerNEA
 {
 	public enum LogTarget
 	{
-
 		File, Database, EventLog
 	}
-
 
 
 	public class FileLogger
@@ -21,6 +20,26 @@ namespace _197167JokerNEA
 		private string filePath = null;
 		private StreamWriter streamWriter = null;
 
+		private static ReaderWriterLockSlim writeLock = new ReaderWriterLockSlim();
+		private static readonly FileLogger instance = new FileLogger("poker");
+
+		static FileLogger()
+		{
+
+		}
+
+		private FileLogger()
+		{
+
+		}
+
+		public static FileLogger Instance
+		{
+			get
+			{
+				return instance;
+			}
+		}
 
 		public FileLogger(string logName)
 		{
@@ -30,8 +49,20 @@ namespace _197167JokerNEA
 			
 		public  void Log(string message)
 		{
-			streamWriter.WriteLine(message);
-			streamWriter.Flush();
+			DateTime now = DateTime.Now;
+			message = now + " - " + message;
+			writeLock.EnterWriteLock();
+			try
+			{
+				
+				streamWriter.WriteLine(message);
+				streamWriter.Flush();
+			}
+			finally
+			{
+				writeLock.ExitWriteLock();
+			}
+		
 		}
 
 		public void Close()
