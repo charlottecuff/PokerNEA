@@ -101,6 +101,7 @@
     <Compile Include="AIPlayer.cs" />
     <Compile Include="ClientServerMessage.cs" />
     <Compile Include="HandRankings.cs" />
+    <Compile Include="MainServerApp.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

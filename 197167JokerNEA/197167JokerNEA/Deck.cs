@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _197167JokerNEA
 {
-	class Deck
+	public class Deck
 	{
 		private List<Card> deck = new List<Card> { };
 		private Random rnd = new Random();

@@ -7,14 +7,29 @@ using System.Threading.Tasks;
 
 namespace _197167JokerNEA
 {
-	class Game
+	public class Game
 	{
-
+		public event GameChangedHandler GameChanged;
+		public EventArgs e = null;
+		public delegate void GameChangedHandler(Game game, EventArgs e);
 		public Dealer dealer = null;	
 		public Table table = new Table();
-		
+
+		public int GameID { get; set; }
+
 		public const int SMALLBLIND = 1;
 		public const int BLIND = 2;
+
+		private static readonly Game instance = new Game();
+
+		public static Game Instance
+		{
+			get
+			{
+				return instance;
+			}
+		}
+
 
 		public Game()
 		{
@@ -25,16 +40,27 @@ namespace _197167JokerNEA
 		public void PlayGame()
 		{
 			dealer.Shuffle();
+			//GameChanged(this, e);
 			dealer.SmallBlind();
+			//GameChanged(this, e);
 			dealer.Blind();
+			//GameChanged(this, e);
 			dealer.OpeningDeal();
+			//GameChanged(this, e);
 			dealer.RoundOfBets(1,BLIND);
+			//GameChanged(this, e);
 			dealer.TheFlop();
+			//GameChanged(this, e);
 			dealer.RoundOfBets(2,0);
+			//GameChanged(this, e);
 			dealer.TheTurn();
+			//GameChanged(this, e);
 			dealer.RoundOfBets(3,0);
+			//GameChanged(this, e);
 			dealer.TheRiver();
+			//GameChanged(this, e);
 			dealer.RoundOfBets(4,0);
+			//GameChanged(this, e);
 
 		}
 		public void AddPlayer(Player player)
@@ -68,5 +94,20 @@ namespace _197167JokerNEA
 			}
 			return playersActive;
 		}
+	}
+	public abstract class GameListener
+	{
+
+		public void Subscribe(Game game)
+		{
+			game.GameChanged += new Game.GameChangedHandler(GameChangedNotification);
+		}
+
+		private void GameChangedNotification(Game game, EventArgs e)
+		{
+			this.OnGameChanged();
+		}
+
+		public abstract void OnGameChanged();
 	}
 }

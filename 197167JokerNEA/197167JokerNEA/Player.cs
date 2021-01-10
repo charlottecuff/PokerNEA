@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace _197167JokerNEA
 {
-	class Player
+	public class Player
 	{
 		public List<Card> cards = new List<Card>();
 		private string name = null;

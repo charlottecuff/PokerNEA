@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _197167JokerNEA
 {
-	class HandRankings
+	public class HandRankings
 	{
 		public enum HandRanks
 		{

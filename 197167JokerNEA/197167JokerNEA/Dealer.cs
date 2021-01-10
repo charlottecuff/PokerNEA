@@ -6,10 +6,11 @@ using System.Threading.Tasks;
 
 namespace _197167JokerNEA
 {
-	class Dealer
+	public class Dealer
 	{
 		public Deck deck = new Deck();
 		private Game game = null;
+
 		public Dealer(Game game)
 		{
 			this.game = game;
@@ -20,7 +21,6 @@ namespace _197167JokerNEA
 		{
 			deck.Shuffle();
 		}
-
 
 		public void Blind()
 		{
@@ -39,7 +39,6 @@ namespace _197167JokerNEA
 				}
 			}
 		}
-
 
 		public void SmallBlind()
 		{

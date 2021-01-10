@@ -1,0 +1,146 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Net.Sockets;
+using System.Net;
+using System.Timers;
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using _197167JokerNEA;
+using Timer = System.Timers.Timer;
+
+
+namespace JokerSeverConsoleApp
+{
+	public class MainServerApp : GameListener
+	{
+		private TcpListener listener = null;
+		private Timer startGameTimer = null;
+		private TcpClient client = null;
+		private NetworkStream stream = null;
+		private StreamReader sr = null;
+		private StreamWriter sw = null;
+		
+
+		private static readonly MainServerApp instance = new MainServerApp();
+
+		public static MainServerApp Instance
+		{
+			get
+			{
+				Console.WriteLine("MainServerApp Instance");
+				return instance;
+			}
+		}
+
+
+		public MainServerApp()
+		{
+			
+			listener = new TcpListener(System.Net.IPAddress.Any, 1302);
+			startGameTimer = new Timer(30000);
+			listener.Start();
+			client = listener.AcceptTcpClient();
+			stream = client.GetStream();
+			sr = new StreamReader(client.GetStream());
+			sw = new StreamWriter(client.GetStream());
+		}
+
+
+		public void StartServer()
+		{
+			startGameTimer.Elapsed += StartGame;
+			
+			while (true)
+			{
+				Console.ForegroundColor = ConsoleColor.Red;
+				Console.WriteLine("waiting for a connection...");
+				try
+				{
+					byte[] buffer = new byte[1024];
+					stream.Read(buffer, 0, buffer.Length);
+					int recive = 0;
+					foreach (byte b in buffer)
+					{
+						if (b != 0)
+						{
+							recive++;
+						}
+					}
+					Console.ForegroundColor = ConsoleColor.Green;
+					string request = Encoding.ASCII.GetString(buffer, 0, recive);
+					ClientServerMessage clientServerMessage = new ClientServerMessage();
+					clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(request);
+					ClientServerMessage.MessageType messageType = clientServerMessage.Type;
+					switch (messageType)
+					{
+						case ClientServerMessage.MessageType.UserJoinRequest:
+							UserJoinRequestMessage userJoinRequestMessage = JsonSerializer.Deserialize<UserJoinRequestMessage>(request);
+							Console.WriteLine("request recieved " + request);
+							startGameTimer.Enabled = true;
+							Thread.Sleep(5000);
+							JoinRequestAcceptedMessage acceptedMessage = new JoinRequestAcceptedMessage();
+							acceptedMessage.AccountNum = userJoinRequestMessage.User.AccountID;
+							string jsonString = JsonSerializer.Serialize(acceptedMessage);
+							WriteStreamMessage(jsonString);
+							WriteStreamMessage("connected to the server...");
+							Player player = new Player(userJoinRequestMessage.User.FirstName);
+							Game.Instance.AddPlayer(player);
+							FileLogger.Instance.Log(player + " added to game\n");
+							break;
+						default:
+							break;
+					}
+
+
+				}
+				catch (Exception e)
+				{
+					Console.WriteLine("Something went wrong :/");
+					WriteStreamMessage(e.ToString());
+					break;
+				}
+			}
+
+			Console.WriteLine("Shutting Down");
+		}
+		private static void StartGame(object source, ElapsedEventArgs e)
+		{
+			FileLogger.Instance.Log("start game");
+
+			Game.Instance.AddPlayer(new Player("Jim"));
+			Game.Instance.AddPlayer(new Player("Erin"));
+			Game.Instance.AddPlayer(new Player("Isobel"));
+			Game.Instance.AddPlayer(new Player("James"));
+			Game.Instance.AddPlayer(new Player("Oreo"));
+			Game.Instance.PlayGame();
+			FileLogger.Instance.Log(Game.Instance.WriteGame());
+
+		}
+
+		public override void OnGameChanged()
+		{
+			TableUpdate();
+		}
+		public void TableUpdate()
+		{
+			LatestGameStateMessage lastestGameMessage = new LatestGameStateMessage();
+			lastestGameMessage.GameID = Game.Instance.GameID;
+			lastestGameMessage.Table = Game.Instance.table;
+			string jsonString = JsonSerializer.Serialize(lastestGameMessage);
+			WriteStreamMessage(jsonString);
+		}
+
+		public void WriteStreamMessage(string message)
+		{
+			sw.WriteLine(message);
+			sw.Flush();
+		}
+	}
+
+
+}

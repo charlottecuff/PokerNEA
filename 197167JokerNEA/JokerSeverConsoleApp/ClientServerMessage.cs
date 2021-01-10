@@ -50,4 +50,41 @@ namespace _197167JokerNEA
 		public int AccountNum { get; set; }
 		
 	}
+
+	class GameStateUpdateNotificationMessage : ClientServerMessage
+	{
+		public GameStateUpdateNotificationMessage()
+		{
+			Type = ClientServerMessage.MessageType.JoinRequestAccepted;
+
+		}
+
+		public int GameID { get; set; }
+
+	}
+	class RequestGameStateMessage : ClientServerMessage
+	{
+		public RequestGameStateMessage()
+		{
+			Type = ClientServerMessage.MessageType.JoinRequestAccepted;
+
+		}
+
+		public int GameID { get; set; }
+
+	}
+	class LatestGameStateMessage : ClientServerMessage
+	{
+		public LatestGameStateMessage()
+		{
+			Type = ClientServerMessage.MessageType.LatestGameState;
+
+		}
+
+		public int GameID { get; set; }
+
+		public Table Table { get; set; }
+
+
+	}
 }

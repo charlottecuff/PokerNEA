@@ -53,8 +53,6 @@ namespace _197167JokerNEA
 
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
-			//Process p = new Process();
-			//p.Start();
 			User user = new User();
 			user.FirstName = "charlotte";
 			user.LastName = "cuff";
@@ -67,35 +65,33 @@ namespace _197167JokerNEA
 
 			while (true)
 			{
+				FileLogger.Instance.Log("Connecting to server");
+				string jsonString = JsonSerializer.Serialize(message);
 				try
 				{
-					//MessageBox.Show("Connecting to server");
-					string jsonString = JsonSerializer.Serialize(message);
-
 					int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
 					byte[] sendData = new byte[byteCount];
 					sendData = Encoding.ASCII.GetBytes(jsonString);
 
 					stream.Write(sendData, 0, sendData.Length);
-					//MessageBox.Show("sending data to the server");
+					FileLogger.Instance.Log("sending data to the server");
+					
 
 					StreamReader sr = new StreamReader(stream);
 					string response = sr.ReadLine();
-					//MessageBox.Show(response);
+					FileLogger.Instance.Log(response);
 
-				Console.ReadKey();
 					Thread.Sleep(1000);
 				}
 				catch (Exception)
 				{
+					FileLogger.Instance.Log("Client Exception");
 					stream.Close();
 					client.Close();
 					break;
 				}
 
 			}
-			stream.Close();
-			client.Close();
 
 		}
 

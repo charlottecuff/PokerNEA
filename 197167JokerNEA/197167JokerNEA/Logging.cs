@@ -23,15 +23,7 @@ namespace _197167JokerNEA
 		private static ReaderWriterLockSlim writeLock = new ReaderWriterLockSlim();
 		private static readonly FileLogger instance = new FileLogger("poker");
 
-		static FileLogger()
-		{
-
-		}
-
-		private FileLogger()
-		{
-
-		}
+		
 
 		public static FileLogger Instance
 		{

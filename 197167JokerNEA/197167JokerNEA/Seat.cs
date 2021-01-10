@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _197167JokerNEA
 {
-	class Seat
+	public class Seat
 	{
 		Player player = null;
 

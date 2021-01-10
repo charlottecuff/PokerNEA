@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _197167JokerNEA
 {
-	class Table
+	public class Table
 	{
 
 		const int SEATS = 10;
