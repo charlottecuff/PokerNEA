@@ -10,17 +10,18 @@ namespace _197167JokerNEA
 {
 	class Accounts
 	{
-		private int userID { get; }
-		private string username { get; }
-		private string password { get; }
-		private int totalChips { get; }
-		private int winningPercent { get; }
-		private int numOfGamesPlayed { get; }
+		private int AccountID { get; }
+		private string UserName { get; }
+		public string NickName { get; set; }
+		private string Password { get; }
+		private int TotalChips { get; }
+		private int WinningPercentage { get; }
+		private int NumOfGamesPlayed { get; }
 		//this class will connect to the database at the start of the program.
 		public Accounts(string username, string password)
 		{
-			this.username = username;
-			this.password = password;
+			this.UserName = username;
+			this.Password = password;
 		}
 		public static void ReadAccountsDBTable()
 		{

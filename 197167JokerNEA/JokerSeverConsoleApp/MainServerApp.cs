@@ -11,7 +11,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using _197167JokerNEA;
-using Timer = System.Timers.Timer;
+using Timer = System.Threading.Timer;
 
 
 namespace JokerSeverConsoleApp
@@ -42,7 +42,6 @@ namespace JokerSeverConsoleApp
 		{
 			
 			listener = new TcpListener(System.Net.IPAddress.Any, 1302);
-			startGameTimer = new Timer(30000);
 			listener.Start();
 			client = listener.AcceptTcpClient();
 			stream = client.GetStream();
@@ -53,7 +52,6 @@ namespace JokerSeverConsoleApp
 
 		public void StartServer()
 		{
-			startGameTimer.Elapsed += StartGame;
 			
 			while (true)
 			{
@@ -81,16 +79,16 @@ namespace JokerSeverConsoleApp
 						case ClientServerMessage.MessageType.UserJoinRequest:
 							UserJoinRequestMessage userJoinRequestMessage = JsonSerializer.Deserialize<UserJoinRequestMessage>(request);
 							Console.WriteLine("request recieved " + request);
-							startGameTimer.Enabled = true;
 							Thread.Sleep(5000);
 							JoinRequestAcceptedMessage acceptedMessage = new JoinRequestAcceptedMessage();
-							acceptedMessage.AccountNum = userJoinRequestMessage.User.AccountID;
+							acceptedMessage.AccountNum = userJoinRequestMessage.AccountPlayer.AccountID;
 							string jsonString = JsonSerializer.Serialize(acceptedMessage);
 							WriteStreamMessage(jsonString);
-							WriteStreamMessage("connected to the server...");
-							Player player = new Player(userJoinRequestMessage.User.FirstName);
+							FileLogger.Instance.Log("connected to the server...");
+							Player player = new Player(userJoinRequestMessage.AccountPlayer.NickName);
 							Game.Instance.AddPlayer(player);
 							FileLogger.Instance.Log(player + " added to game\n");
+							startGameTimer = new Timer(MainServerApp.StartGame,null,2000,500);
 							break;
 						default:
 							break;
@@ -108,8 +106,9 @@ namespace JokerSeverConsoleApp
 
 			Console.WriteLine("Shutting Down");
 		}
-		private static void StartGame(object source, ElapsedEventArgs e)
+		private static void StartGame(object source)
 		{
+			MainServerApp.Instance.startGameTimer.Change(Timeout.Infinite, Timeout.Infinite);
 			FileLogger.Instance.Log("start game");
 
 			Game.Instance.AddPlayer(new Player("Jim"));

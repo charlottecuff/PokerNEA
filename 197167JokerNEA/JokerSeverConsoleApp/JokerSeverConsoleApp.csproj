@@ -71,6 +71,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\197167JokerNEA\AccountPlayer.cs">
+      <Link>AccountPlayer.cs</Link>
+    </Compile>
     <Compile Include="..\197167JokerNEA\Card.cs">
       <Link>Card.cs</Link>
     </Compile>
@@ -94,9 +97,6 @@
     </Compile>
     <Compile Include="..\197167JokerNEA\Table.cs">
       <Link>Table.cs</Link>
-    </Compile>
-    <Compile Include="..\197167JokerNEA\User.cs">
-      <Link>User.cs</Link>
     </Compile>
     <Compile Include="AIPlayer.cs" />
     <Compile Include="ClientServerMessage.cs" />

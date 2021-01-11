@@ -20,15 +20,6 @@ namespace _197167JokerNEA
 			var application = new App();
 
 			bool testsValid = TestHarness.TestRankings();
-			Game game = new Game();
-			game.AddPlayer(new Player("James"));
-			game.AddPlayer(new Player("Jim"));
-			game.AddPlayer(new Player("Fred"));
-			game.AddPlayer(new Player("Charlotte"));
-			game.AddPlayer(new Player("Isobel"));
-			game.AddPlayer(new Player("Erin"));
-			game.PlayGame();
-			FileLogger.Instance.Log(game.WriteGame());
 			application.InitializeComponent();
 			application.Run();
 			FileLogger.Instance.Close();

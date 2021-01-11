@@ -53,45 +53,39 @@ namespace _197167JokerNEA
 
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
-			User user = new User();
-			user.FirstName = "charlotte";
-			user.LastName = "cuff";
+			AccountPlayer user = new AccountPlayer();
 			user.NickName = "ccuff24";
 			user.AccountID = 12345;
-			UserJoinRequestMessage message = new UserJoinRequestMessage();
-			message.User = user;
-			TcpClient client = new TcpClient("127.0.0.1", 1302);
-			NetworkStream stream = client.GetStream();
+			MainClientApp.Instance.ConnectToServer(user);
+			//while (true)
+			//{
+			//	FileLogger.Instance.Log("Connecting to server");
+			//	string jsonString = JsonSerializer.Serialize(message);
+			//	try
+			//	{
+			//		int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
+			//		byte[] sendData = new byte[byteCount];
+			//		sendData = Encoding.ASCII.GetBytes(jsonString);
 
-			while (true)
-			{
-				FileLogger.Instance.Log("Connecting to server");
-				string jsonString = JsonSerializer.Serialize(message);
-				try
-				{
-					int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
-					byte[] sendData = new byte[byteCount];
-					sendData = Encoding.ASCII.GetBytes(jsonString);
-
-					stream.Write(sendData, 0, sendData.Length);
-					FileLogger.Instance.Log("sending data to the server");
+			//		stream.Write(sendData, 0, sendData.Length);
+			//		FileLogger.Instance.Log("sending data to the server");
 					
 
-					StreamReader sr = new StreamReader(stream);
-					string response = sr.ReadLine();
-					FileLogger.Instance.Log(response);
+			//		StreamReader sr = new StreamReader(stream);
+			//		string response = sr.ReadLine();
+			//		FileLogger.Instance.Log(response);
 
-					Thread.Sleep(1000);
-				}
-				catch (Exception)
-				{
-					FileLogger.Instance.Log("Client Exception");
-					stream.Close();
-					client.Close();
-					break;
-				}
+			//		Thread.Sleep(1000);
+			//	}
+			//	catch (Exception)
+			//	{
+			//		FileLogger.Instance.Log("Client Exception");
+			//		stream.Close();
+			//		client.Close();
+			//		break;
+			//	}
 
-			}
+			//}
 
 		}
 

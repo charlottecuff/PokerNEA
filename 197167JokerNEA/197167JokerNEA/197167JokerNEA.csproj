@@ -85,15 +85,18 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ClientServerMessage.cs" />
+    <Compile Include="GameTable.xaml.cs">
+      <DependentUpon>GameTable.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainClientApp.cs" />
     <Compile Include="Seat.cs" />
     <Compile Include="Table.cs" />
     <Compile Include="TestHarness.cs" />
-    <Compile Include="User.cs" />
+    <Compile Include="AccountPlayer.cs" />
     <Page Include="App.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Compile Include="AccountPlayer.cs" />
     <Compile Include="Accounts.cs" />
     <Compile Include="AIPlayer.cs" />
     <Compile Include="Card.cs" />
@@ -114,6 +117,10 @@
       <DependentUpon>SignInWindow.xaml</DependentUpon>
     </Compile>
     <Page Include="CasinoWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="GameTable.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -36,7 +36,7 @@ namespace _197167JokerNEA
 
 		}
 
-		public User User { get; set; }
+		public AccountPlayer AccountPlayer { get; set; }
 	}
 
 	class JoinRequestAcceptedMessage : ClientServerMessage
