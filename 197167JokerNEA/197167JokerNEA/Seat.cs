@@ -8,21 +8,21 @@ namespace _197167JokerNEA
 {
 	public class Seat
 	{
-		Player player = null;
+		public Player Player { get; set; } = null;
 
 		public void AddPlayer(Player player)
 		{
-			this.player = player;
+			this.Player = player;
 		}
 
 		public bool IsEmpty()
 		{
-			return this.player == null;
+			return this.Player == null;
 		}
 
 		public Player GetPlayer()
 		{
-			return player;
+			return Player;
 		}
 
 		public bool ActivePlayer()

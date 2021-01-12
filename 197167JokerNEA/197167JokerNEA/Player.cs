@@ -9,9 +9,10 @@ namespace _197167JokerNEA
 {
 	public class Player
 	{
-		public List<Card> cards = new List<Card>();
-		private string name = null;
-		private bool folded = false;
+		public List<Card> cards { get; set; } = new List<Card>();
+		public string name { get; set; } = null;
+
+		public bool folded { get; set; } = false;
 		public int Stack { get; set; } = 100;
 
 		public Player(string name)

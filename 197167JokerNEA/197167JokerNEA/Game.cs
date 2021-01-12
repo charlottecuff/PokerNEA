@@ -40,28 +40,27 @@ namespace _197167JokerNEA
 		public void PlayGame()
 		{
 			dealer.Shuffle();
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.SmallBlind();
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.Blind();
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.OpeningDeal();
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.RoundOfBets(1,BLIND);
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.TheFlop();
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.RoundOfBets(2,0);
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.TheTurn();
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.RoundOfBets(3,0);
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.TheRiver();
-			//GameChanged(this, e);
+			GameChanged(this, e);
 			dealer.RoundOfBets(4,0);
-			//GameChanged(this, e);
-
+			GameChanged(this, e);
 		}
 		public void AddPlayer(Player player)
 		{

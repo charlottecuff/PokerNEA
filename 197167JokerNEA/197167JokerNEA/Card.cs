@@ -11,8 +11,10 @@ namespace _197167JokerNEA
 	{
 		public enum CardSuit { Hearts, Clubs, Diamonds, Spades}
 		public enum CardValue { Two, Three, Four,Five, Six, Seven, Eight, Nine, Ten, Jack, Queen, King, Ace};
-		private CardSuit suit ;
-		private CardValue value;
+
+		public CardSuit Suit { get; set; }
+		public CardValue Value { get; set; }
+		
 
 		static public List<Card> SortByValue(List<Card> cards)
 		{
@@ -22,34 +24,21 @@ namespace _197167JokerNEA
 		
 		static public List<Card> SortBySuit(List<Card> cards)
 		{
-			cards.Sort((x, y) => x.suit.CompareTo(y.suit));
+			cards.Sort((x, y) => x.Suit.CompareTo(y.Suit));
 			return cards;
 		}
 
 		public Card (CardSuit suit, CardValue value)
 		{
-			this.value = value;
-			this.suit = suit;
+			this.Value = value;
+			this.Suit = suit;
 		}
 
-	
-
-		public CardValue GetValue()
-		{
-			return value;
-		}
-
-		
-
-		public CardSuit GetSuit()
-		{
-			return suit;
-		}
 
 		public string FullName()
 		{
 			string fullname;
-			return fullname = $"{this.value} of {this.suit}";
+			return fullname = $"{this.Value} of {this.Suit}";
 		}
 
 		public string ImageName()
@@ -59,7 +48,7 @@ namespace _197167JokerNEA
 
 		public int CompareTo(Card other)
 		{
-			return other.value.CompareTo(this.value);
+			return other.Value.CompareTo(this.Value);
 		}
 	}
 }

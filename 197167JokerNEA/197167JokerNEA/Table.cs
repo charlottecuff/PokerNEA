@@ -10,8 +10,10 @@ namespace _197167JokerNEA
 	{
 
 		const int SEATS = 10;
-		Seat[] seats = new Seat[SEATS];
-		List<Card> communtityCards = new List<Card>();
+		
+
+		public Seat[] seats { get; set; } = new Seat[SEATS];
+		public List<Card> communtityCards { get; set; } = new List<Card>();
 		public int Pot { get; set; } = 0;
 		public int DealerOffset { get; set; } = 0;
 

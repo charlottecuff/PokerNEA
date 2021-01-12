@@ -136,7 +136,7 @@ namespace _197167JokerNEA
 			{
 				for(int j = i+1; j < cards.Count; j++)
 				{
-					if(cards[i].GetValue() == cards[j].GetValue())
+					if(cards[i].Value == cards[j].Value)
 					{
 						return true;
 					}
@@ -151,7 +151,7 @@ namespace _197167JokerNEA
 			int differenrtCardsCount = 0;
 			for (int i = 1; i < cards.Count; i++)
 			{
-				if (cards[i].GetValue() != cards[i - 1].GetValue())
+				if (cards[i].Value != cards[i - 1].Value)
 				{
 					if (differenrtCardsCount == 0)
 						differenrtCardsCount = 2;
@@ -176,7 +176,7 @@ namespace _197167JokerNEA
 			int foundCount = 1;
 			for (int i = 1; i < cards.Count; i++)
 			{
-				if (cards[i].GetValue() == cards[i - 1].GetValue())
+				if (cards[i].Value == cards[i - 1].Value)
 				{
 					foundCount++;
 					if (foundCount == 3)
@@ -196,7 +196,7 @@ namespace _197167JokerNEA
 			cards.Sort();
 			for (int i = 1; i < cards.Count; i++)
 			{
-				if(cards[i].GetValue() +1!= cards[i-1].GetValue())
+				if(cards[i].Value +1!= cards[i-1].Value)
 				{
 					return false;
 				}
@@ -209,7 +209,7 @@ namespace _197167JokerNEA
 			cards = Card.SortBySuit(cards);
 			for (int i = 1; i < cards.Count; i++)
 			{
-				if (cards[i].GetSuit()  != cards[i - 1].GetSuit())
+				if (cards[i].Suit  != cards[i - 1].Suit)
 				{
 					return false;
 				}
@@ -224,7 +224,7 @@ namespace _197167JokerNEA
 			int differenrtCardsCount = 1;
 			for (int i = 1; i < cards.Count; i++)
 			{
-				if (cards[i].GetValue() == cards[i - 1].GetValue())
+				if (cards[i].Value == cards[i - 1].Value)
 				{
 					
 						foundCount++;
@@ -251,7 +251,7 @@ namespace _197167JokerNEA
 			int differentCardCount =1;
 			for (int i = 1; i < cards.Count; i++)
 			{
-				if(cards[i].GetValue()  == cards[i - 1].GetValue())
+				if(cards[i].Value  == cards[i - 1].Value)
 				{
 					if (foundCount == 0)
 						foundCount = 2;

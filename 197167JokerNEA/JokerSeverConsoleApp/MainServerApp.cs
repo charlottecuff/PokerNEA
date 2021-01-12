@@ -52,7 +52,7 @@ namespace JokerSeverConsoleApp
 
 		public void StartServer()
 		{
-			
+			Subscribe(Game.Instance);
 			while (true)
 			{
 				Console.ForegroundColor = ConsoleColor.Red;
@@ -130,6 +130,7 @@ namespace JokerSeverConsoleApp
 			LatestGameStateMessage lastestGameMessage = new LatestGameStateMessage();
 			lastestGameMessage.GameID = Game.Instance.GameID;
 			lastestGameMessage.Table = Game.Instance.table;
+			string tablestring = JsonSerializer.Serialize(Game.Instance.table);
 			string jsonString = JsonSerializer.Serialize(lastestGameMessage);
 			WriteStreamMessage(jsonString);
 		}
