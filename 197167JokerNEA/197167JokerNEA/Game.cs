@@ -62,12 +62,16 @@ namespace _197167JokerNEA
 			dealer.RoundOfBets(4,0);
 			GameChanged(this, e);
 		}
+
+		public void NotifyGameChanged()
+		{
+			GameChanged(this, e);
+		}
+
 		public void AddPlayer(Player player)
 		{
 			table.AddPlayer(player);
 		}
-
-
 
 		public string WriteGame()
 		{

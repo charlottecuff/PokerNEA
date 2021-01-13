@@ -84,7 +84,12 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ClientServerMessage.cs" />
+    <Compile Include="..\JokerSeverConsoleApp\ClientServerMessage.cs">
+      <Link>ClientServerMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\JokerSeverConsoleApp\HandRankings.cs">
+      <Link>HandRankings.cs</Link>
+    </Compile>
     <Compile Include="GameTable.xaml.cs">
       <DependentUpon>GameTable.xaml</DependentUpon>
     </Compile>
@@ -106,7 +111,6 @@
     <Compile Include="Dealer.cs" />
     <Compile Include="Deck.cs" />
     <Compile Include="Game.cs" />
-    <Compile Include="HandRankings.cs" />
     <Compile Include="Logging.cs" />
     <Compile Include="Player.cs" />
     <Compile Include="Rules.cs" />

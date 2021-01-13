@@ -13,7 +13,7 @@ using Timer = System.Threading.Timer;
 
 namespace _197167JokerNEA
 {
-	class MainClientApp
+	class MainClientApp : GameListener
 	{
 		private Timer mainLoopTimer = null;
 
@@ -31,7 +31,7 @@ namespace _197167JokerNEA
 
 		public MainClientApp()
 		{
-			
+			Subscribe(Game.Instance);
 		}
 		public bool ConnectToServer(AccountPlayer accountPlayer )
 		{
@@ -66,8 +66,21 @@ namespace _197167JokerNEA
 				try
 				{
 					string response = sr.ReadLine();
-					FileLogger.Instance.Log("reply from server - " + response);
+					FileLogger.Instance.Log("reply from server");
 					connected = true;
+					ClientServerMessage clientServerMessage = new ClientServerMessage();
+					clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(response);
+					ClientServerMessage.MessageType messageType = clientServerMessage.Type;
+
+					switch(messageType)
+					{
+						case ClientServerMessage.MessageType.JoinRequestAccepted:
+							FileLogger.Instance.Log("ClientServerMessage.MessageType.JoinRequestAccepted : " + response);
+							break;
+						case ClientServerMessage.MessageType.LatestGameState:
+							FileLogger.Instance.Log("ClientServerMessage.MessageType.LatestGameState : " + response);
+							break;
+					}
 				}
 				catch (Exception)
 				{
@@ -93,7 +106,21 @@ namespace _197167JokerNEA
 			try
 			{
 				string response = MainClientApp.Instance.sr.ReadLine();
-				FileLogger.Instance.Log("reply from server - " + response);
+				FileLogger.Instance.Log("reply from server");
+				ClientServerMessage clientServerMessage = new ClientServerMessage();
+				clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(response);
+				ClientServerMessage.MessageType messageType = clientServerMessage.Type;
+
+				switch (messageType)
+				{
+					case ClientServerMessage.MessageType.LatestGameState:
+						FileLogger.Instance.Log("ClientServerMessage.MessageType.LatestGameState : " + response);
+						LatestGameStateMessage latestGameStateMessage = JsonSerializer.Deserialize<LatestGameStateMessage>(response);
+						Game.Instance.table = latestGameStateMessage.Table;
+						Game.Instance.GameID = latestGameStateMessage.GameID;
+						Game.Instance.NotifyGameChanged();
+						break;
+				}
 				MainClientApp.Instance.mainLoopTimer.Change(500, 500);
 			}
 			catch (Exception)
@@ -104,7 +131,12 @@ namespace _197167JokerNEA
 			}
 				
 		}
-		
+
+		public override void OnGameChanged()
+		{
+			FileLogger.Instance.Log(Game.Instance.table.WriteTable());
+		}
+
 	}
 }
 
