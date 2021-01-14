@@ -201,6 +201,13 @@
                Grid.Column="1"
                Margin="390,124,0,0"
                FontWeight="Bold" FontFamily="Segoe UI Black"/>
+        <Button Content="PLAY GAME"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Width="129"
+                Grid.Column="1"
+                Margin="711,287,0,0"
+                Height="71" Click="Button_Click_1"/>
     </Grid>
 
 </Window>

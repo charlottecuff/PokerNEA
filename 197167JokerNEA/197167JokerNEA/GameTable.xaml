@@ -9,6 +9,9 @@
       Title="GameTable">
 
     <Grid>
+        <Grid.Background>
+            <SolidColorBrush Color="AliceBlue"></SolidColorBrush>
+        </Grid.Background>
         
     </Grid>
 </Page>

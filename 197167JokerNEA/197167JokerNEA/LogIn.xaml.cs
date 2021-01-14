@@ -29,6 +29,8 @@ namespace _197167JokerNEA
 	/// </summary>
 	public partial class LogIn : Window
 	{
+		public object Main { get; private set; }
+
 		public LogIn()
 		{
 			InitializeComponent();
@@ -95,6 +97,11 @@ namespace _197167JokerNEA
 			this.Hide();
 			casinoWindow.Show();
 			this.Close();
+		}
+
+		private void Button_Click_1(object sender, RoutedEventArgs e)
+		{
+			this.Content = new GameTable();
 		}
 	}
 }
