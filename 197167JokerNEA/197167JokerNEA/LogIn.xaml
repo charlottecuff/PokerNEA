@@ -42,7 +42,7 @@
             <Setter Property="Padding" Value="1"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type Button}">
+                    <ControlTemplate     TargetType="{x:Type Button}">
                         <Border x:Name="border" 
                                 CornerRadius="35" 
                                 BorderBrush="{TemplateBinding BorderBrush}"

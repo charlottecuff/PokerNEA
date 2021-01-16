@@ -23,5 +23,10 @@ namespace _197167JokerNEA
 		{
 			InitializeComponent();
 		}
+
+		private void Button_Click(object sender, RoutedEventArgs e)
+		{
+			this.Content = new GameTable();
+		}
 	}
 }

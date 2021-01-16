@@ -187,5 +187,65 @@
   <ItemGroup>
     <None Include="Resources\ace_of_diamonds.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Poker-Table-1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\eight_of_clubs.png" />
+    <Resource Include="Resources\eight_of_diamonds.png" />
+    <Resource Include="Resources\eight_of_hearts.png" />
+    <Resource Include="Resources\eight_of_spades.png" />
+    <Resource Include="Resources\five_of_clubs.png" />
+    <Resource Include="Resources\five_of_diamonds.png" />
+    <Resource Include="Resources\five_of_hearts.png" />
+    <Resource Include="Resources\five_of_spades.png" />
+    <Resource Include="Resources\four_of_clubs.png" />
+    <Resource Include="Resources\four_of_diamonds.png" />
+    <Resource Include="Resources\four_of_hearts.png" />
+    <Resource Include="Resources\four_of_spades.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\jack_of_clubs.png" />
+    <Resource Include="Resources\jack_of_diamonds.png" />
+    <Resource Include="Resources\jack_of_hearts.png" />
+    <Resource Include="Resources\jack_of_spades.png" />
+    <Resource Include="Resources\king_of_clubs.png" />
+    <Resource Include="Resources\king_of_diamonds.png" />
+    <Resource Include="Resources\king_of_hearts.png" />
+    <Resource Include="Resources\king_of_spades.png" />
+    <Resource Include="Resources\nine_of_clubs.png" />
+    <Resource Include="Resources\nine_of_diamonds.png" />
+    <Resource Include="Resources\nine_of_hearts.png" />
+    <Resource Include="Resources\nine_of_spades.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\queen_of_clubs.png" />
+    <Resource Include="Resources\queen_of_diamonds.png" />
+    <Resource Include="Resources\queen_of_hearts.png" />
+    <Resource Include="Resources\queen_of_spades.png" />
+    <Resource Include="Resources\red_back.png" />
+    <Resource Include="Resources\seven_of_clubs.png" />
+    <Resource Include="Resources\seven_of_diamonds.png" />
+    <Resource Include="Resources\seven_of_hearts.png" />
+    <Resource Include="Resources\seven_of_spades.png" />
+    <Resource Include="Resources\six_of_clubs.png" />
+    <Resource Include="Resources\six_of_diamonds.png" />
+    <Resource Include="Resources\six_of_hearts.png" />
+    <Resource Include="Resources\six_of_spades.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\ten_of_clubs.png" />
+    <Resource Include="Resources\ten_of_diamonds.png" />
+    <Resource Include="Resources\ten_of_hearts.png" />
+    <Resource Include="Resources\ten_of_spades.png" />
+    <Resource Include="Resources\three_of_clubs.png" />
+    <Resource Include="Resources\three_of_diamonds.png" />
+    <Resource Include="Resources\three_of_hearts.png" />
+    <Resource Include="Resources\three_of_spades.png" />
+    <Resource Include="Resources\two_of_clubs.png" />
+    <Resource Include="Resources\two_of_diamonds.png" />
+    <Resource Include="Resources\two_of_hearts.png" />
+    <Resource Include="Resources\two_of_spades.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

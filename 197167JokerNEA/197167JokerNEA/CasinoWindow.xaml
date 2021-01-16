@@ -29,7 +29,7 @@
                 Height="71"
                 FontSize="35"
                 FontWeight="DemiBold"
-                FontFamily="Open Sans" Background="#FFFD2C22" BorderBrush="#FFFD2C22"/>
+                FontFamily="Open Sans" Background="#FFFD2C22" BorderBrush="#FFFD2C22" Click="Button_Click"/>
         <Label 
             Content="JOKER"
             HorizontalAlignment="Left"
