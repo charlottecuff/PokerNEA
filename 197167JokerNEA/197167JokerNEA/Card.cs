@@ -43,7 +43,7 @@ namespace _197167JokerNEA
 
 		public string ImageName()
 		{
-			return FullName() + ".png";
+			return  $"{this.Value}_of_{this.Suit}" + ".png";
 		}
 
 		public int CompareTo(Card other)

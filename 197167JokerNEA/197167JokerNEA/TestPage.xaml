@@ -1,0 +1,22 @@
+﻿<Page x:Class="_197167JokerNEA.TestPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:_197167JokerNEA"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="TestPage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <BitmapImage x:Key="AceOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_clubs.png"/>
+            <BitmapImage x:Key="AceOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_hearts.png"/>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid>
+        <Image x:Name="myCard" 
+              Source="{StaticResource AceOfClubs}"/>
+        <Button Content="Button" HorizontalAlignment="Left" Margin="675,184,0,0" VerticalAlignment="Top" Width="75" Click="Button_Click"/>
+    </Grid>
+</Page>

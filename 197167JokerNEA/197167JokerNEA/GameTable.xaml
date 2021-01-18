@@ -8,116 +8,42 @@
       d:DesignHeight="680" d:DesignWidth="1020"
       Title="GameTable">
     <Page.Resources>
-        <Style x:Key="FocusVisual">
-            <Setter Property="Control.Template">
-                <Setter.Value>
-                    <ControlTemplate>
-                        <Rectangle Margin="2" SnapsToDevicePixels="true" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" StrokeThickness="1" StrokeDashArray="1 2"/>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
-        <SolidColorBrush x:Key="Button.Static.Border" Color="#FF707070"/>
-        <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FFBEE6FD"/>
-        <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF3C7FB1"/>
-        <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FFC4E5F6"/>
-        <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF2C628B"/>
-        <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
-        <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
-        <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
-        <Style x:Key="RoundButton" TargetType="{x:Type Button}">
-            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-            <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
-            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="1"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type Button}">
-                        <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="15" BorderThickness="0" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
-                            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsDefaulted" Value="true">
-                                <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.MouseOver.Background}"/>
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.MouseOver.Border}"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="true">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
-                                <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
-                                <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <ResourceDictionary>
+            <BitmapImage x:Key="AceOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_clubs.png"/>
+            <BitmapImage x:Key="AceOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_diamonds.png"/>
+            <BitmapImage x:Key="AceOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_spades.png"/>
+            <BitmapImage x:Key="AceOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_hearts.png"/>
+        </ResourceDictionary>
     </Page.Resources>
 
     <Grid>
         <Grid.Background>
             <ImageBrush ImageSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\Poker-Table-1.png"/>
         </Grid.Background>
-        <Button x:Name="FoldButton" Content="fold" HorizontalAlignment="Left" Margin="732,594,0,0" VerticalAlignment="Top" Width="132" Height="43" Style="{DynamicResource RoundButton}"
-                Background="#eb4034"
-                 FontSize="20"
-                FontWeight="DemiBold"
-                FontFamily="open sans"
-                Foreground="AliceBlue"/>
-        <Button x:Name="CheckButton" Content="check" HorizontalAlignment="Left" Margin="568,594,0,0" VerticalAlignment="Top" Width="132" Height="43" Style="{DynamicResource RoundButton}"
-                Background="#FF3487EB"
-                 FontSize="20"
-                FontWeight="DemiBold"
-                FontFamily="open sans"
-                Foreground="AliceBlue"/>
         <Button Content="deal" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="465,422,0,0"/>
-        <Image HorizontalAlignment="Left"
+        <Image 
+               x:Name="MyCard1"
+               HorizontalAlignment="Left"
                Height="128"
                VerticalAlignment="Top"
                Width="92" 
                Margin="300,268,0,0"
-               Source="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_clubs.png"/>
+            Source="{StaticResource AceOfSpades}"/>
         <Image 
             HorizontalAlignment="Left" 
             Height="128"
             VerticalAlignment="Top"
             Width="100"
             Margin="392,268,0,0"
-            Source="pack://siteoforigin:,,,/Resources/ace_of_clubs.png"/>
+            Source="{StaticResource AceOfHearts}"/>
         <Image 
             HorizontalAlignment="Left" 
             Height="128"
             VerticalAlignment="Top"
             Width="100"
             Margin="576,268,0,0"
-            Source="pack://siteoforigin:,,,/Resources/ace_of_clubs.png"/>
-        <Image 
-            HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="668,268,0,0" Source="pack://siteoforigin:,,,/Resources/ace_of_clubs.png"/>
-        <Image HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="484,268,0,0" Source="pack://siteoforigin:,,,/Resources/ace_of_clubs.png"/>
-        <!--<Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1*"></ColumnDefinition>
-            <ColumnDefinition Width="500"></ColumnDefinition>
-            <ColumnDefinition Width="1*"></ColumnDefinition>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="1*"></RowDefinition>
-            <RowDefinition Height="150"></RowDefinition>
-            <RowDefinition Height="1*"></RowDefinition>
-            
-        </Grid.RowDefinitions>-->
-
+            Source="{StaticResource AceOfClubs}"/>
+        <Image HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="668,268,0,0" Source="{StaticResource AceOfDiamonds}"/>
+        <Image HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="484,268,0,0" Source="{StaticResource AceOfHearts}"/>
     </Grid>
-
-
 </Page>
