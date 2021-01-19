@@ -94,7 +94,7 @@ namespace _197167JokerNEA
 			}
 			if (connected)
 			{
-				mainLoopTimer = new Timer(MainClientApp.MainClientLoop, null, 2000, 500);
+				mainLoopTimer = new Timer(MainClientApp.MainClientLoop, null, 500, 500);
 				return true;
 			}
 			return false;
@@ -134,6 +134,7 @@ namespace _197167JokerNEA
 
 		public override void OnGameChanged()
 		{
+			GameTable.Instance.UpdateTable();
 			FileLogger.Instance.Log(Game.Instance.table.WriteTable());
 		}
 

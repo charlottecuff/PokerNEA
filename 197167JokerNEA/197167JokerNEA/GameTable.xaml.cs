@@ -20,37 +20,79 @@ namespace _197167JokerNEA
 	/// </summary>
 	public partial class GameTable : Page
 	{
-		
+
+		private bool initialized = false;
+
+		private static readonly GameTable instance = new GameTable();
+
+		public static GameTable Instance
+		{
+			get
+			{
+				return instance;
+			}
+		}
 		public GameTable()
 		{
-			Card card = new Card(Card.CardSuit.Clubs, Card.CardValue.Ace);
-			InitializeComponent();
-			SetCard(1, card);
+			Init();
 		}
 
-		public void SetCard(int index, Card card)
+		public void Init()
 		{
+			if(!initialized)
+			{
+				InitializeComponent();
+				initialized = true;
+			}
+		}
 
+		public void UpdateTable()
+		{
+			List<Card> communityCards = Game.Instance.table.communtityCards;
+			SetCommunityCard(1, communityCards[0]);
+			SetCommunityCard(2, communityCards[1]);
+			SetCommunityCard(3, communityCards[2]);
+			SetCommunityCard(4, communityCards[3]);
+			SetCommunityCard(5, communityCards[4]);
+			//DisplayPlayerCards(1, card);
+			//DisplayPlayerCards(2, card);
+		}
 
-			//BitmapImage image = new BitmapImage();
-			//for (int i = 0; i < index; i++)
-			//{
-			//card.ImageName();
-			//image.BeginInit();
-			//image.UriSource = new Uri($@"C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\{card.ImageName()}",UriKind.Relative);
-			Uri image = new Uri($@"C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\{card.ImageName()}", UriKind.Relative);
-			//image.EndInit();
+		public void SetCommunityCard(int index, Card card)
+		{
+			string imageName = card.ImageName();
+			switch (index)
+			{
+				case 1:
+					communityCard1.Source = (ImageSource)Resources[imageName];
+					break;
+				case 2:
+					communityCard2.Source = (ImageSource)Resources[imageName];
+					break;
+				case 3:
+					communityCard3.Source = (ImageSource)Resources[imageName];
+					break;
+				case 4:
+					communityCard4.Source = (ImageSource)Resources[imageName];
+					break;
+				case 5:
+					communityCard5.Source = (ImageSource)Resources[imageName];
+					break;
 
-
-			//MyCard1.Source = new BitmapImage(image);
-			//}
-			object myobject = Application.Current.Resources["AceOfHearts"];
-			object myobject2 = Resources["AceOfHearts"];
-
-			ImageSource thesource = (ImageSource)Application.Current.Resources["AceOfHearts"];
-
-			ImageSource isource = (ImageSource)Resources["AceOfHearts"];
-			MyCard1.Source = (ImageSource)Resources["AceOfHearts"];
+			}
+		}
+		public void DisplayPlayerCards(int index, Card card)
+		{
+			string imageName = card.ImageName();
+			switch (index)
+			{
+				case 1:
+					playerCard1.Source = (ImageSource)Resources[imageName];
+					break;
+				case 2:
+					playerCard2.Source = (ImageSource)Resources[imageName];
+					break;
+			}
 		}
 
 

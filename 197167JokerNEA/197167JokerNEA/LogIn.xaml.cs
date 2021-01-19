@@ -101,7 +101,8 @@ namespace _197167JokerNEA
 
 		private void Button_Click_1(object sender, RoutedEventArgs e)
 		{
-			this.Content = new GameTable();
+			GameTable.Instance.Init();
+			this.Content = GameTable.Instance;
 		}
 
 		private void Button_Click_2(object sender, RoutedEventArgs e)

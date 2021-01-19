@@ -38,12 +38,12 @@ namespace _197167JokerNEA
 		public string FullName()
 		{
 			string fullname;
-			return fullname = $"{this.Value} of {this.Suit}";
+			return fullname = $"{this.Value} Of {this.Suit}";
 		}
 
 		public string ImageName()
 		{
-			return  $"{this.Value}_of_{this.Suit}" + ".png";
+			return  $"{this.Value}Of{this.Suit}";
 		}
 
 		public int CompareTo(Card other)

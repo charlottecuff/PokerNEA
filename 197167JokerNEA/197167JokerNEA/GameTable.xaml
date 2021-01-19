@@ -13,6 +13,67 @@
             <BitmapImage x:Key="AceOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_diamonds.png"/>
             <BitmapImage x:Key="AceOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_spades.png"/>
             <BitmapImage x:Key="AceOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_hearts.png"/>
+
+            <BitmapImage x:Key="TwoOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\two_of_clubs.png"/>
+            <BitmapImage x:Key="TwoOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\two_of_diamonds.png"/>
+            <BitmapImage x:Key="TwoOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\two_of_spades.png"/>
+            <BitmapImage x:Key="TwoOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\two_of_hearts.png"/>
+
+            <BitmapImage x:Key="ThreeOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\three_of_clubs.png"/>
+            <BitmapImage x:Key="ThreeOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\three_of_diamonds.png"/>
+            <BitmapImage x:Key="ThreeOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\three_of_spades.png"/>
+            <BitmapImage x:Key="ThreeOfHeart" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\three_of_hearts.png"/>
+
+            <BitmapImage x:Key="FourOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_clubs.png"/>
+            <BitmapImage x:Key="FourOfDiamomds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_diamonds.png"/>
+            <BitmapImage x:Key="FourOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_spades.png"/>
+            <BitmapImage x:Key="FourOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_hearts.png"/>
+
+            <BitmapImage x:Key="FiveOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\five_of_clubs.png"/>
+            <BitmapImage x:Key="FiveOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\five_of_diamonds.png"/>
+            <BitmapImage x:Key="FiveOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\five_of_spades.png"/>
+            <BitmapImage x:Key="FiveOfHeart" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\five_of_hearts.png"/>
+
+            <BitmapImage x:Key="SixOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\six_of_clubs.png"/>
+            <BitmapImage x:Key="SixOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\six_of_diamonds.png"/>
+            <BitmapImage x:Key="SixOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\six_of_spades.png"/>
+            <BitmapImage x:Key="SixOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\six_of_hearts.png"/>
+
+            <BitmapImage x:Key="SevenOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\seven_of_clubs.png"/>
+            <BitmapImage x:Key="SevenOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\seven_of_diamonds.png"/>
+            <BitmapImage x:Key="SevenOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\seven_of_spades.png"/>
+            <BitmapImage x:Key="SevenOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\seven_of_hearts.png"/>
+
+            <BitmapImage x:Key="EightOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\eight_of_clubs.png"/>
+            <BitmapImage x:Key="EightOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\eight_of_diamonds.png"/>
+            <BitmapImage x:Key="EightOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\eight_of_spades.png"/>
+            <BitmapImage x:Key="EightOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\eight_of_hearts.png"/>
+
+            <BitmapImage x:Key="NineOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\nine_of_clubs.png"/>
+            <BitmapImage x:Key="NineOfDimonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\nine_of_diamonds.png"/>
+            <BitmapImage x:Key="NineOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\nine_of_spades.png"/>
+            <BitmapImage x:Key="NineOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\nine_of_hearts.png"/>
+
+            <BitmapImage x:Key="TenOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ten_of_clubs.png"/>
+            <BitmapImage x:Key="TenOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ten_of_diamonds.png"/>
+            <BitmapImage x:Key="TenOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ten_of_spades.png"/>
+            <BitmapImage x:Key="TenOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ten_of_hearts.png"/>
+
+            <BitmapImage x:Key="JackOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\jack_of_clubs.png"/>
+            <BitmapImage x:Key="JackOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\jack_of_diamonds.png"/>
+            <BitmapImage x:Key="JackOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\jack_of_spades.png"/>
+            <BitmapImage x:Key="JackOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\jack_of_hearts.png"/>
+
+            <BitmapImage x:Key="QueenOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\queen_of_clubs.png"/>
+            <BitmapImage x:Key="QueenOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\queen_of_diamonds.png"/>
+            <BitmapImage x:Key="QueenOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\queen_of_spades.png"/>
+            <BitmapImage x:Key="QueenOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\queen_of_hearts.png"/>
+
+            <BitmapImage x:Key="KingOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\king_of_clubs.png"/>
+            <BitmapImage x:Key="KingOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\king_of_diamonds.png"/>
+            <BitmapImage x:Key="KingOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\king_of_spades.png"/>
+            <BitmapImage x:Key="KingOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\king_of_hearts.png"/>
+
         </ResourceDictionary>
     </Page.Resources>
 
@@ -22,28 +83,45 @@
         </Grid.Background>
         <Button Content="deal" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="465,422,0,0"/>
         <Image 
-               x:Name="MyCard1"
+               x:Name="communityCard1"
                HorizontalAlignment="Left"
                Height="128"
                VerticalAlignment="Top"
                Width="92" 
-               Margin="300,268,0,0"
+               Margin="254,268,0,0"
             Source="{StaticResource AceOfSpades}"/>
         <Image 
+            x:Name="communityCard2"
             HorizontalAlignment="Left" 
             Height="128"
             VerticalAlignment="Top"
             Width="100"
-            Margin="392,268,0,0"
+            Margin="374,268,0,0"
             Source="{StaticResource AceOfHearts}"/>
         <Image 
+            x:Name="communityCard4"
             HorizontalAlignment="Left" 
             Height="128"
             VerticalAlignment="Top"
             Width="100"
             Margin="576,268,0,0"
             Source="{StaticResource AceOfClubs}"/>
-        <Image HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="668,268,0,0" Source="{StaticResource AceOfDiamonds}"/>
-        <Image HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="484,268,0,0" Source="{StaticResource AceOfHearts}"/>
+        <Image
+            x:Name="communityCard5"
+            HorizontalAlignment="Left" 
+            Height="128"
+            VerticalAlignment="Top"
+            Width="100"
+            Margin="668,268,0,0"
+            Source="{StaticResource AceOfDiamonds}"/>
+        <Image
+             x:Name="communityCard3"
+            HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="479,268,0,0" Source="{StaticResource AceOfHearts}"/>
+        <Image
+            x:Name="playerCard1"
+            HorizontalAlignment="Left" Height="144" Margin="392,494,0,0" VerticalAlignment="Top" Width="100"/>
+        <Image
+            x:Name="playerCard2"
+            HorizontalAlignment="Left" Height="144" Margin="514,494,0,0" VerticalAlignment="Top" Width="100"/>
     </Grid>
 </Page>
