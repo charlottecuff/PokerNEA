@@ -55,23 +55,33 @@ namespace JokerSeverConsoleApp
 			Subscribe(Game.Instance);
 			while (true)
 			{
+				byte[] buffer = new byte[4096];
 				Console.ForegroundColor = ConsoleColor.Red;
-				Console.WriteLine("waiting for a connection...");
+				Console.WriteLine("waiting for message...");
 				try
 				{
-					byte[] buffer = new byte[1024];
 					stream.Read(buffer, 0, buffer.Length);
-					int recive = 0;
-					foreach (byte b in buffer)
+				}
+				catch (Exception e)
+				{
+					Console.WriteLine("Read buffer execption");
+					WriteStreamMessage(e.ToString());
+					break;
+				}
+				int recive = 0;
+				foreach (byte b in buffer)
+				{
+					if (b != 0)
 					{
-						if (b != 0)
-						{
-							recive++;
-						}
+						recive++;
 					}
-					Console.ForegroundColor = ConsoleColor.Green;
-					string request = Encoding.ASCII.GetString(buffer, 0, recive);
-					ClientServerMessage clientServerMessage = new ClientServerMessage();
+				}
+				Console.ForegroundColor = ConsoleColor.Green;
+				string request = Encoding.ASCII.GetString(buffer, 0, recive);
+				ClientServerMessage clientServerMessage = new ClientServerMessage();
+
+				try
+				{
 					clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(request);
 					ClientServerMessage.MessageType messageType = clientServerMessage.Type;
 					switch (messageType)
@@ -79,7 +89,7 @@ namespace JokerSeverConsoleApp
 						case ClientServerMessage.MessageType.UserJoinRequest:
 							UserJoinRequestMessage userJoinRequestMessage = JsonSerializer.Deserialize<UserJoinRequestMessage>(request);
 							Console.WriteLine("request recieved " + request);
-							Thread.Sleep(5000);
+							Thread.Sleep(2000);
 							JoinRequestAcceptedMessage acceptedMessage = new JoinRequestAcceptedMessage();
 							acceptedMessage.AccountNum = userJoinRequestMessage.AccountPlayer.AccountID;
 							string jsonString = JsonSerializer.Serialize(acceptedMessage);
@@ -88,7 +98,7 @@ namespace JokerSeverConsoleApp
 							Player player = new Player(userJoinRequestMessage.AccountPlayer.NickName);
 							Game.Instance.AddPlayer(player);
 							FileLogger.Instance.Log(player + " added to game\n");
-							startGameTimer = new Timer(MainServerApp.StartGame,null,2000,500);
+							startGameTimer = new Timer(MainServerApp.StartGame,null,2000,1000);
 							break;
 						default:
 							break;

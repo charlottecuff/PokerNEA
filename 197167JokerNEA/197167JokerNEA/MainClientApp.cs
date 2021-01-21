@@ -102,12 +102,22 @@ namespace _197167JokerNEA
 		private static void MainClientLoop(object sourcee)
 		{
 			MainClientApp.Instance.mainLoopTimer.Change(Timeout.Infinite, Timeout.Infinite);
-			
+			string response = "";
 			try
 			{
-				string response = MainClientApp.Instance.sr.ReadLine();
-				FileLogger.Instance.Log("reply from server");
-				ClientServerMessage clientServerMessage = new ClientServerMessage();
+				response = MainClientApp.Instance.sr.ReadLine();
+			}
+			catch (Exception)
+			{
+				FileLogger.Instance.Log("Client Read Exception");
+				MainClientApp.Instance.mainLoopTimer.Change(500, 500);
+				return;
+			}
+
+			FileLogger.Instance.Log("reply from server");
+			ClientServerMessage clientServerMessage = new ClientServerMessage();
+			try
+			{ 
 				clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(response);
 				ClientServerMessage.MessageType messageType = clientServerMessage.Type;
 
@@ -123,19 +133,21 @@ namespace _197167JokerNEA
 				}
 				MainClientApp.Instance.mainLoopTimer.Change(500, 500);
 			}
-			catch (Exception)
+			catch (Exception e)
 			{
-				FileLogger.Instance.Log("Client Read Exception");
-				MainClientApp.Instance.stream.Close();
-				MainClientApp.Instance.client.Close();
+				FileLogger.Instance.Log("Processing Server Message Exception");
+				MainClientApp.Instance.mainLoopTimer.Change(500, 500);
+				return;
 			}
 				
 		}
 
 		public override void OnGameChanged()
 		{
-			GameTable.Instance.UpdateTable();
+			
 			FileLogger.Instance.Log(Game.Instance.table.WriteTable());
+
+			GameTable.Instance.UpdateTable();
 		}
 
 	}

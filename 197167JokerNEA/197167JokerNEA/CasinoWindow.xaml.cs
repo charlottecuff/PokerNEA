@@ -26,7 +26,11 @@ namespace _197167JokerNEA
 
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
-			this.Content = new GameTable();
+			AccountPlayer user = new AccountPlayer();
+			user.NickName = "ccuff24";
+			user.AccountID = 12345;
+			MainClientApp.Instance.ConnectToServer(user);
+			this.Content = GameTable.Instance;
 		}
 	}
 }

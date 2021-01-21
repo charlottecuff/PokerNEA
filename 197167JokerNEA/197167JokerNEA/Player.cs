@@ -59,7 +59,7 @@ namespace _197167JokerNEA
 
 		public int AskForBet()
 		{
-			Thread.Sleep(200);
+			Thread.Sleep(2000);
 			var rnd = new Random();
 			int decision = rnd.Next(0, 100);
 			if (decision<10)

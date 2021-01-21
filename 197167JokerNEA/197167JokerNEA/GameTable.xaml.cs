@@ -21,9 +21,10 @@ namespace _197167JokerNEA
 	public partial class GameTable : Page
 	{
 
-		private bool initialized = false;
+		private static bool initialized = false;
 
 		private static readonly GameTable instance = new GameTable();
+		private System.Windows.Threading.Dispatcher GTDispatcher { get; set; }
 
 		public static GameTable Instance
 		{
@@ -42,18 +43,31 @@ namespace _197167JokerNEA
 			if(!initialized)
 			{
 				InitializeComponent();
+				GTDispatcher = System.Windows.Threading.Dispatcher.CurrentDispatcher;
 				initialized = true;
 			}
 		}
 
 		public void UpdateTable()
 		{
+			Application.Current.Dispatcher.Invoke(() =>
+			{
 			List<Card> communityCards = Game.Instance.table.communtityCards;
-			SetCommunityCard(1, communityCards[0]);
-			SetCommunityCard(2, communityCards[1]);
-			SetCommunityCard(3, communityCards[2]);
-			SetCommunityCard(4, communityCards[3]);
-			SetCommunityCard(5, communityCards[4]);
+			if (communityCards.Count() > 2)
+			{
+				SetCommunityCard(1, communityCards[0]);
+				SetCommunityCard(2, communityCards[1]);
+				SetCommunityCard(3, communityCards[2]);
+			}
+			if (communityCards.Count() == 4)
+			{
+				SetCommunityCard(4, communityCards[3]);
+			}
+			if (communityCards.Count() == 5)
+			{
+				SetCommunityCard(5, communityCards[4]);
+			}
+			});
 			//DisplayPlayerCards(1, card);
 			//DisplayPlayerCards(2, card);
 		}
@@ -61,26 +75,28 @@ namespace _197167JokerNEA
 		public void SetCommunityCard(int index, Card card)
 		{
 			string imageName = card.ImageName();
+			ImageSource isource = (ImageSource)Resources[imageName];
+
 			switch (index)
 			{
 				case 1:
-					communityCard1.Source = (ImageSource)Resources[imageName];
+					communityCard1.Source = isource;
 					break;
 				case 2:
-					communityCard2.Source = (ImageSource)Resources[imageName];
+					communityCard2.Source = isource;
 					break;
 				case 3:
-					communityCard3.Source = (ImageSource)Resources[imageName];
+					communityCard3.Source = isource;
 					break;
 				case 4:
-					communityCard4.Source = (ImageSource)Resources[imageName];
+					communityCard4.Source = isource;
 					break;
 				case 5:
-					communityCard5.Source = (ImageSource)Resources[imageName];
+					communityCard5.Source = isource;
 					break;
-
 			}
 		}
+			
 		public void DisplayPlayerCards(int index, Card card)
 		{
 			string imageName = card.ImageName();
