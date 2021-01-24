@@ -79,7 +79,7 @@
 
     <Grid>
         <Grid.Background>
-            <ImageBrush ImageSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\Poker-Table-1.png"/>
+            <ImageBrush ImageSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\Poker_Table.png"/>
         </Grid.Background>
         <Button Content="deal" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="465,422,0,0"/>
         <Image 
@@ -119,9 +119,87 @@
             HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="451,268,0,0"/>
         <Image
             x:Name="playerCard1"
-            HorizontalAlignment="Left" Height="144" Margin="392,494,0,0" VerticalAlignment="Top" Width="100"/>
+            HorizontalAlignment="Left" Height="144" Margin="534,511,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="5.968"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Image.RenderTransform>
+        </Image>
         <Image
             x:Name="playerCard2"
-            HorizontalAlignment="Left" Height="144" Margin="514,494,0,0" VerticalAlignment="Top" Width="100"/>
+            HorizontalAlignment="Left" Height="144" Margin="460,520,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="-11.826"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Image.RenderTransform>
+        </Image>
+        <Image
+            Source="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\red_back.png"
+            HorizontalAlignment="Left" Height="75" Margin="152,181,0,0" VerticalAlignment="Top" Width="50" RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="-17.443"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Image.RenderTransform>
+        </Image>
+        <Image
+            Source="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\red_back.png"
+            HorizontalAlignment="Left" Height="74" Margin="173,182,0,0" VerticalAlignment="Top" Width="50"/>
+        <Image
+            Source="Resources/red_back.png"
+            HorizontalAlignment="Left" Height="74" Margin="144,422,0,0" VerticalAlignment="Top" Width="50"/>
+        <Image
+            Source="Resources/red_back.png"
+            HorizontalAlignment="Left" Height="74" Margin="160,431,0,0" VerticalAlignment="Top" Width="50" RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="19.516"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Image.RenderTransform>
+        </Image>
+        <Image
+            Source="Resources/red_back.png"
+            HorizontalAlignment="Left" Height="74" Margin="787,182,0,0" VerticalAlignment="Top" Width="50"/>
+        <Image
+            Source="Resources/red_back.png"
+            HorizontalAlignment="Left" Height="74" Margin="769,191,0,0" VerticalAlignment="Top" Width="50" RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="-18.776"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Image.RenderTransform>
+        </Image>
+        <Image
+            Source="Resources/red_back.png"
+            HorizontalAlignment="Left" Height="74" Margin="810,404,0,0" VerticalAlignment="Top" Width="50" RenderTransformOrigin="3.14,2.311">
+            <Image.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="-12.942"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Image.RenderTransform>
+        </Image>
+        <Image
+            Source="Resources/red_back.png"
+            HorizontalAlignment="Left" Height="74" Margin="808,437,0,0" VerticalAlignment="Top" Width="50"/>
     </Grid>
 </Page>

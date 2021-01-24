@@ -254,5 +254,8 @@
     <Resource Include="Resources\two_of_hearts.png" />
     <Resource Include="Resources\two_of_spades.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Poker_Table.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

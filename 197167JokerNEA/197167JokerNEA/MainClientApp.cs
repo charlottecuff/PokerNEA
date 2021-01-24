@@ -20,6 +20,9 @@ namespace _197167JokerNEA
 		TcpClient client = null;
 		NetworkStream stream = null;
 		StreamReader sr = null;
+
+		public AccountPlayer CurrentPlayer { get; set; }
+
 		private static readonly MainClientApp instance = new MainClientApp();
 		public static MainClientApp Instance
 		{
@@ -32,6 +35,9 @@ namespace _197167JokerNEA
 		public MainClientApp()
 		{
 			Subscribe(Game.Instance);
+			CurrentPlayer = new AccountPlayer();
+			CurrentPlayer.NickName = "ccuff24";
+			CurrentPlayer.AccountID = 12345;
 		}
 		public bool ConnectToServer(AccountPlayer accountPlayer )
 		{

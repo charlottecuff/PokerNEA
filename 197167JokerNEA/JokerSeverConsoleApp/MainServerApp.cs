@@ -96,6 +96,7 @@ namespace JokerSeverConsoleApp
 							WriteStreamMessage(jsonString);
 							FileLogger.Instance.Log("connected to the server...");
 							Player player = new Player(userJoinRequestMessage.AccountPlayer.NickName);
+							player.PlayerID = userJoinRequestMessage.AccountPlayer.AccountID;
 							Game.Instance.AddPlayer(player);
 							FileLogger.Instance.Log(player + " added to game\n");
 							startGameTimer = new Timer(MainServerApp.StartGame,null,2000,1000);

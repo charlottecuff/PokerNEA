@@ -20,10 +20,6 @@ namespace _197167JokerNEA
 			return this.Player == null;
 		}
 
-		public Player GetPlayer()
-		{
-			return Player;
-		}
 
 		public bool ActivePlayer()
 		{
@@ -33,7 +29,7 @@ namespace _197167JokerNEA
 			}
 			else
 			{
-				return !GetPlayer().Folded();
+				return !Player.Folded();
 			}
 		}
 	}

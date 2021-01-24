@@ -26,10 +26,8 @@ namespace _197167JokerNEA
 
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
-			AccountPlayer user = new AccountPlayer();
-			user.NickName = "ccuff24";
-			user.AccountID = 12345;
-			MainClientApp.Instance.ConnectToServer(user);
+			
+			MainClientApp.Instance.ConnectToServer(MainClientApp.Instance.CurrentPlayer);
 			this.Content = GameTable.Instance;
 		}
 	}

@@ -14,6 +14,8 @@ namespace _197167JokerNEA
 		public delegate void GameChangedHandler(Game game, EventArgs e);
 		public Dealer dealer = null;	
 		public Table table = new Table();
+	
+		public AccountPlayer accountPlayer = new AccountPlayer();
 
 		public int GameID { get; set; }
 
@@ -61,6 +63,26 @@ namespace _197167JokerNEA
 			GameChanged(this, e);
 			dealer.RoundOfBets(4,0);
 			GameChanged(this, e);
+		}
+
+		public Player GetPlayer(int playerIndex)
+		{
+			int playersActive = 0;
+			for (int i = 0; i < table.NumSeats(); i++)
+			{
+				
+				if (table.GetSeat(i).ActivePlayer())
+				{
+					if (playerIndex == playersActive)
+					{
+						return table.GetSeat(i).Player;
+					}
+					playersActive++;
+				}
+				
+			}
+			return null;
+			
 		}
 
 		public void NotifyGameChanged()

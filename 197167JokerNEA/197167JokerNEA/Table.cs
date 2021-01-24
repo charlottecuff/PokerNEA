@@ -8,14 +8,13 @@ namespace _197167JokerNEA
 {
 	public class Table
 	{
-
 		const int SEATS = 10;
-		
 
 		public Seat[] seats { get; set; } = new Seat[SEATS];
-		public List<Card> communtityCards { get; set; } = new List<Card>();
+		public List<Card> CommuntityCards { get; set; } = new List<Card>();
 		public int Pot { get; set; } = 0;
 		public int DealerOffset { get; set; } = 0;
+		public AccountPlayer AccountPlayer { get; set; }
 
 		public Table()
 		{
@@ -61,23 +60,42 @@ namespace _197167JokerNEA
 				}
 				else
 				{
-					result += seat.GetPlayer().WritePlayer();
+					result += seat.Player.WritePlayer();
 				}
 			}
 			result += "Community Cards\n";
-			foreach(var card in communtityCards)
+			foreach(var card in CommuntityCards)
 			{
 				result += "\t"+card.FullName()+"\n";
 			}
 			
 			result += $"\npot = {Pot}\n";
-			return result;
+			 return result;
 		}
 
 		public void DealCommunityCards(Card card)
 		{
-			communtityCards.Add(card);
+			CommuntityCards.Add(card);
 		}
+
+		public List<Card> GetPlayerHand(int accountID)
+		{
+			List<Card> playerHand = new List<Card>();
+			for(int i=0;i<Game.Instance.PlayersInGame();i++)
+			{
+				Player player = Game.Instance.GetPlayer(i);
+				int ID = player.PlayerID;
+				if (player!=null && accountID == player.PlayerID)
+				{
+					playerHand = Game.Instance.GetPlayer(i).cards;
+					break;
+				}
+			}
+			return playerHand;
+			
+		}
+
+
 
 		public string WriteBestHands()
 		{
@@ -87,9 +105,9 @@ namespace _197167JokerNEA
 			{
 				if (!seat.IsEmpty())
 				{
-					List<Card> bestHand = HandRankings.FindBestHand(communtityCards, seat.GetPlayer().cards);
+					List<Card> bestHand = HandRankings.FindBestHand(CommuntityCards, seat.Player.cards);
 					HandRankings.HandRanks rank = HandRankings.FindRank(bestHand);
-					result += seat.GetPlayer().Name() + " - Best Hand : " + HandRankings.RankToString(rank) + "\n";
+					result += seat.Player.Name() + " - Best Hand : " + HandRankings.RankToString(rank) + "\n";
 					foreach (var card in bestHand)
 					{
 						result += "\t" + card.FullName() + "\n";
@@ -97,7 +115,7 @@ namespace _197167JokerNEA
 				}
 			}
 			result += "Community Cards\n";
-			foreach (var card in communtityCards)
+			foreach (var card in CommuntityCards)
 			{
 				result += "\t" + card.FullName() + "\n";
 			}

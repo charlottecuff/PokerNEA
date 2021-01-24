@@ -12,6 +12,8 @@ namespace _197167JokerNEA
 		public List<Card> cards { get; set; } = new List<Card>();
 		public string name { get; set; } = null;
 
+		public int PlayerID { get; set; } 
+
 		public bool folded { get; set; } = false;
 		public int Stack { get; set; } = 100;
 

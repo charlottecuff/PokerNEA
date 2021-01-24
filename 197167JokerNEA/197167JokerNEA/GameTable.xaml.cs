@@ -52,24 +52,30 @@ namespace _197167JokerNEA
 		{
 			Application.Current.Dispatcher.Invoke(() =>
 			{
-			List<Card> communityCards = Game.Instance.table.communtityCards;
-			if (communityCards.Count() > 2)
-			{
-				SetCommunityCard(1, communityCards[0]);
-				SetCommunityCard(2, communityCards[1]);
-				SetCommunityCard(3, communityCards[2]);
-			}
-			if (communityCards.Count() == 4)
-			{
-				SetCommunityCard(4, communityCards[3]);
-			}
-			if (communityCards.Count() == 5)
-			{
-				SetCommunityCard(5, communityCards[4]);
-			}
+				List<Card> communityCards = Game.Instance.table.CommuntityCards;
+				List<Card> playerHand = Game.Instance.table.GetPlayerHand(MainClientApp.Instance.CurrentPlayer.AccountID);
+				if (communityCards.Count() > 2)
+				{
+					SetCommunityCard(1, communityCards[0]);
+					SetCommunityCard(2, communityCards[1]);
+					SetCommunityCard(3, communityCards[2]);
+				}
+				if (communityCards.Count() == 4)
+				{
+					SetCommunityCard(4, communityCards[3]);
+				}
+				if (communityCards.Count() == 5)
+				{
+					SetCommunityCard(5, communityCards[4]);
+				}
+				if(playerHand.Count()> 1)
+				{
+					DisplayPlayerCards(1, playerHand[0]);
+					DisplayPlayerCards(2, playerHand[1]);
+				}
+				
 			});
-			//DisplayPlayerCards(1, card);
-			//DisplayPlayerCards(2, card);
+			
 		}
 
 		public void SetCommunityCard(int index, Card card)
