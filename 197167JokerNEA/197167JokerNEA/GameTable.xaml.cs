@@ -36,6 +36,7 @@ namespace _197167JokerNEA
 		public GameTable()
 		{
 			Init();
+			
 		}
 
 		public void Init()
@@ -52,6 +53,10 @@ namespace _197167JokerNEA
 		{
 			Application.Current.Dispatcher.Invoke(() =>
 			{
+				string potString = Game.Instance.table.CalcPot().ToString();
+				PotTextBox.Text = $"{potString}";
+				DisplayFoldedPlayers();
+				DisplayPlayerStake();
 				List<Card> communityCards = Game.Instance.table.CommuntityCards;
 				List<Card> playerHand = Game.Instance.table.GetPlayerHand(MainClientApp.Instance.CurrentPlayer.AccountID);
 				if (communityCards.Count() > 2)
@@ -117,10 +122,60 @@ namespace _197167JokerNEA
 			}
 		}
 
+		public void DisplayPlayerStack()
+		{
+			//TODO: display palyer stack
+		}
 
+		public void DisplayPlayerStake()
+		{
+			if (Game.Instance.table.GetSeat(1)!=null)
+				Player1TextBox.Text=$"{Game.Instance.GetPlayer(1).Stake}";
+
+			if (Game.Instance.table.GetSeat(2) != null)
+				Player2TextBox.Text=$"{Game.Instance.GetPlayer(2).Stake}";
+
+			if (Game.Instance.table.GetSeat(3) != null)
+				Player3TextBox.Text=$"{Game.Instance.GetPlayer(3).Stake}";
+
+			if (Game.Instance.table.GetSeat(4) != null)
+				Player4TextBox.Text=$"{Game.Instance.GetPlayer(4).Stake}";
+
+			if (Game.Instance.table.GetSeat(5) != null)
+				Player5TextBox.Text=$"{Game.Instance.GetPlayer(5).Stake}";
+		}
+
+		public void DisplayFoldedPlayers()
+		{
+
+			if (Game.Instance.table.GetSeat(1).Player.folded)
+				Player1TextBox.Text = "FOLDED";
+			if (Game.Instance.table.GetSeat(2).Player.folded)
+				Player2TextBox.Text = "FOLDED";
+			if (Game.Instance.table.GetSeat(3).Player.folded)
+				Player3TextBox.Text = "FOLDED";
+			if (Game.Instance.table.GetSeat(4).Player.folded)
+				Player4TextBox.Text = "FOLDED";
+			if (Game.Instance.table.GetSeat(5).Player.folded)
+				Player5TextBox.Text = "FOLDED";
+		}
+
+
+		
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
 
+		}
+
+		private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
+		{
+			
+		}
+
+		public void PotTextBox_TextChanged(object sender, TextChangedEventArgs e)
+		{
+			string potString = Game.Instance.table.CalcPot().ToString();
+			PotTextBox.Text = $"{potString}";
 		}
 	}
 }

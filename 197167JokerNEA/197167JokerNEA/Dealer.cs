@@ -32,7 +32,7 @@ namespace _197167JokerNEA
 				{
 					if (playerCount == 1)
 					{
-						game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBlind();
+						game.table.GetSeat(seatIndex).Player.TakeBlind();
 						return;
 					}
 					playerCount++;
@@ -47,7 +47,7 @@ namespace _197167JokerNEA
 				int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
 				if (game.table.GetSeat(seatIndex).ActivePlayer())
 				{
-					game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeSmallBlind();
+					game.table.GetSeat(seatIndex).Player.TakeSmallBlind();
 					return;
 				}
 			}
@@ -95,13 +95,13 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(1);
+										game.table.GetSeat(seatIndex).Player.TakeBet(1);
 										break;
 									case 1:    //blind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(0);
+										game.table.GetSeat(seatIndex).Player.TakeBet(0);
 										break;
 									default:   //other players
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(2);
+										game.table.GetSeat(seatIndex).Player.TakeBet(2);
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
@@ -110,15 +110,16 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(3);
+
+										game.table.GetSeat(seatIndex).Player.TakeBet(3);
 
 										break;
 									case 1:    //blind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(2);
+										game.table.GetSeat(seatIndex).Player.TakeBet(2);
 
 										break;
 									default:   //other players
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(4);
+										game.table.GetSeat(seatIndex).Player.TakeBet(4);
 										break;
 								}
 								playerCount = 0;
@@ -151,13 +152,13 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(1);
+										game.table.GetSeat(seatIndex).Player.TakeBet(1);
 										break;
 									case 1:    //blind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(0);
+										game.table.GetSeat(seatIndex).Player.TakeBet(0);
 										break;
 									default:   //other players
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(2);
+										game.table.GetSeat(seatIndex).Player.TakeBet(2);
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
@@ -166,13 +167,13 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(3);
+										game.table.GetSeat(seatIndex).Player.TakeBet(3);
 										break;
 									case 1:    //blind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(2);
+										game.table.GetSeat(seatIndex).Player.TakeBet(2);
 										break;
 									default:   //other players
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(4);
+										game.table.GetSeat(seatIndex).Player.TakeBet(4);
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
@@ -201,13 +202,13 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(1);
+										game.table.GetSeat(seatIndex).Player.TakeBet(1);
 										break;
 									case 1:    //blind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(0);
+										game.table.GetSeat(seatIndex).Player.TakeBet(0);
 										break;
 									default:   //other players
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(2);
+										game.table.GetSeat(seatIndex).Player.TakeBet(2);
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
@@ -216,13 +217,13 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(3);
+										game.table.GetSeat(seatIndex).Player.TakeBet(3);
 										break;
 									case 1:    //blind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(2);
+										game.table.GetSeat(seatIndex).Player.TakeBet(2);
 										break;
 									default:   //other players
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(4);
+										game.table.GetSeat(seatIndex).Player.TakeBet(4);
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
@@ -251,13 +252,13 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(1);
+										game.table.GetSeat(seatIndex).Player.TakeBet(1);
 										break;
 									case 1:    //blind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(0);
+										game.table.GetSeat(seatIndex).Player.TakeBet(0);
 										break;
 									default:   //other players
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(2);
+										game.table.GetSeat(seatIndex).Player.TakeBet(2);
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
@@ -266,13 +267,13 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(3);
+										game.table.GetSeat(seatIndex).Player.TakeBet(3);
 										break;
 									case 1:    //blind player
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(2);
+										game.table.GetSeat(seatIndex).Player.TakeBet(2);
 										break;
 									default:   //other players
-										game.table.Pot += game.table.GetSeat(seatIndex).Player.TakeBet(4);
+										game.table.GetSeat(seatIndex).Player.TakeBet(4);
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");

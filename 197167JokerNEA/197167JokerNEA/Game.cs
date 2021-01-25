@@ -15,7 +15,7 @@ namespace _197167JokerNEA
 		public Dealer dealer = null;	
 		public Table table = new Table();
 	
-		public AccountPlayer accountPlayer = new AccountPlayer();
+		
 
 		public int GameID { get; set; }
 

@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:_197167JokerNEA"
       mc:Ignorable="d" 
-      d:DesignHeight="680" d:DesignWidth="1020"
+      d:DesignHeight="734" d:DesignWidth="1020"
       Title="GameTable">
     <Page.Resources>
         <ResourceDictionary>
@@ -77,11 +77,10 @@
         </ResourceDictionary>
     </Page.Resources>
 
-    <Grid>
+    <Grid Margin="0,0,0,-18">
         <Grid.Background>
             <ImageBrush ImageSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\Poker_Table.png"/>
         </Grid.Background>
-        <Button Content="deal" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="465,422,0,0"/>
         <Image 
                x:Name="communityCard1"
                HorizontalAlignment="Left"
@@ -117,18 +116,6 @@
         <Image
              x:Name="communityCard3"
             HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="451,268,0,0"/>
-        <Image
-            x:Name="playerCard1"
-            HorizontalAlignment="Left" Height="144" Margin="534,511,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
-            <Image.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform/>
-                    <RotateTransform Angle="5.968"/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </Image.RenderTransform>
-        </Image>
         <Image
             x:Name="playerCard2"
             HorizontalAlignment="Left" Height="144" Margin="460,520,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
@@ -201,5 +188,56 @@
         <Image
             Source="Resources/red_back.png"
             HorizontalAlignment="Left" Height="74" Margin="808,437,0,0" VerticalAlignment="Top" Width="50"/>
+        <Image
+            x:Name="playerCard1"
+            HorizontalAlignment="Left" Height="144" Margin="534,511,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="5.968"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Image.RenderTransform>
+        </Image>
+        <TextBox
+            x:Name="PotTextBox"
+            Background="Transparent"
+            Foreground="Black"
+            FontSize="22"
+            HorizontalAlignment="Left" 
+            Height="33"
+            Margin="511,201,0,0"
+            TextWrapping="Wrap" 
+            Text=""
+            VerticalAlignment="Top"
+            Width="75"
+            TextChanged="PotTextBox_TextChanged" 
+            SelectionBrush="{x:Null}"
+            />
+        <Label Content="The Pot" 
+               FontWeight="DemiBold"
+               FontSize="18"
+               HorizontalAlignment="Left" Margin="420,201,0,0" VerticalAlignment="Top" FontFamily="Arial Black"/>
+        <TextBox
+            x:Name="Player5TextBox"
+            
+            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,268,0,0"/>
+        <TextBox
+            x:Name="Player3TextBox"
+            
+            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="466,689,0,0"/>
+        <TextBox
+            x:Name="Player2TextBox"
+            
+            HorizontalAlignment="Left" Height="44" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="808,516,0,0"/>
+        <TextBox
+            x:Name="Player4TextBox"
+            
+            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,516,0,0"/>
+        <TextBox
+            x:Name="Player1TextBox"
+            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="808,268,0,0"/>
+
     </Grid>
 </Page>

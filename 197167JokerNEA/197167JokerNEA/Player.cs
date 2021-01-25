@@ -16,6 +16,7 @@ namespace _197167JokerNEA
 
 		public bool folded { get; set; } = false;
 		public int Stack { get; set; } = 100;
+		public int Stake { get; set; } = 0;
 
 		public Player(string name)
 		{
@@ -84,12 +85,13 @@ namespace _197167JokerNEA
 		public int TakeBet(int betAmount)
 		{
 			Stack -= betAmount;
+			Stake += betAmount;
 			return betAmount;
 		}
 
 		public void playersRank()
 		{
-
+			//TODO : PLAYERS RANK
 		}
 
 

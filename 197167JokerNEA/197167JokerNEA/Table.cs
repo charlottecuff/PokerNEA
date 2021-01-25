@@ -12,9 +12,8 @@ namespace _197167JokerNEA
 
 		public Seat[] seats { get; set; } = new Seat[SEATS];
 		public List<Card> CommuntityCards { get; set; } = new List<Card>();
-		public int Pot { get; set; } = 0;
 		public int DealerOffset { get; set; } = 0;
-		public AccountPlayer AccountPlayer { get; set; }
+		//public AccountPlayer AccountPlayer { get; set; }
 
 		public Table()
 		{
@@ -69,7 +68,7 @@ namespace _197167JokerNEA
 				result += "\t"+card.FullName()+"\n";
 			}
 			
-			result += $"\npot = {Pot}\n";
+			result += $"\npot = {CalcPot()}\n";
 			 return result;
 		}
 
@@ -95,8 +94,16 @@ namespace _197167JokerNEA
 			
 		}
 
-
-
+		public int CalcPot()
+		{
+			int pot = 0;
+			for(int i=0;i<Game.Instance.PlayersInGame();i++)
+			{
+				if (Game.Instance.GetPlayer(i) != null)
+					pot +=Game.Instance.GetPlayer(i).Stake;
+			}
+			return pot;
+		}
 		public string WriteBestHands()
 		{
 			string result = "";
@@ -120,7 +127,7 @@ namespace _197167JokerNEA
 				result += "\t" + card.FullName() + "\n";
 			}
 
-			result += $"\npot = {Pot}\n";
+			result += $"\npot = {CalcPot()}\n";
 			return result;
 		}
 	}
