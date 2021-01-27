@@ -80,6 +80,8 @@ namespace JokerSeverConsoleApp
 				string request = Encoding.ASCII.GetString(buffer, 0, recive);
 				ClientServerMessage clientServerMessage = new ClientServerMessage();
 
+				
+
 				try
 				{
 					clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(request);
@@ -104,8 +106,6 @@ namespace JokerSeverConsoleApp
 						default:
 							break;
 					}
-
-
 				}
 				catch (Exception e)
 				{
@@ -130,6 +130,14 @@ namespace JokerSeverConsoleApp
 			Game.Instance.PlayGame();
 			FileLogger.Instance.Log(Game.Instance.WriteGame());
 
+		}
+
+		public override void OnPlayerTurn(int playerID)
+		{
+			RequestUserResponseMessage requestUserResponseMessage = new RequestUserResponseMessage();
+			requestUserResponseMessage.AccountNum = playerID;
+			string jsonString = JsonSerializer.Serialize(requestUserResponseMessage);
+			WriteStreamMessage(jsonString);
 		}
 
 		public override void OnGameChanged()

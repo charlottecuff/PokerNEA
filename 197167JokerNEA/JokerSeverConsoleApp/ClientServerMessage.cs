@@ -18,7 +18,7 @@ namespace _197167JokerNEA
 			RequestGameState,
 			LatestGameState,
 			RequestUserResponse,
-			SendUserResponce,
+			SendUserResponse,
 			UserQuit,
 			ServerQuit,
 		}
@@ -85,6 +85,22 @@ namespace _197167JokerNEA
 
 		public Table Table { get; set; }
 
+
+	}
+
+	class RequestUserResponseMessage : ClientServerMessage
+	{
+		public RequestUserResponseMessage()
+		{
+			Type = ClientServerMessage.MessageType.RequestUserResponse;
+
+		}
+
+		public int GameID { get; set; }
+
+		public Table Table { get; set; }
+
+		public AccountPlayer AccountPlayer { get; set; }
 
 	}
 }

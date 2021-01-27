@@ -162,15 +162,9 @@ namespace _197167JokerNEA
 
 
 		
-		private void Button_Click(object sender, RoutedEventArgs e)
-		{
 
-		}
 
-		private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
-		{
-			
-		}
+		
 
 		public void PotTextBox_TextChanged(object sender, TextChangedEventArgs e)
 		{
