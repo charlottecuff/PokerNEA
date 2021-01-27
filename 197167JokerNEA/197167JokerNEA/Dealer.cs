@@ -90,6 +90,7 @@ namespace _197167JokerNEA
 							case -1: // Fold
 								game.table.GetSeat(seatIndex).Player.Fold();
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has folded");
+								Game.Instance.NotifyGameChanged();
 								break;
 							case 0: // Call/check
 								switch (playerCount)
@@ -105,6 +106,7 @@ namespace _197167JokerNEA
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
+								Game.Instance.NotifyGameChanged();
 								break;
 							case 2: //Raise
 								switch (playerCount)
@@ -125,6 +127,7 @@ namespace _197167JokerNEA
 								playerCount = 0;
 								currentBet += 2;
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised. Current bet = " + currentBet.ToString() + "\n");
+								Game.Instance.NotifyGameChanged();
 								break;
 						}
 
@@ -147,6 +150,7 @@ namespace _197167JokerNEA
 							case -1:
 								game.table.GetSeat(seatIndex).Player.Fold();
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has folded");
+								Game.Instance.NotifyGameChanged();
 								break;
 							case 0:
 								switch (playerCount)
@@ -162,6 +166,7 @@ namespace _197167JokerNEA
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
+								Game.Instance.NotifyGameChanged();
 								break;
 							case 2:
 								switch (playerCount)
@@ -177,6 +182,7 @@ namespace _197167JokerNEA
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
+								Game.Instance.NotifyGameChanged();
 								break;
 						}
 						playerCount++;
@@ -197,6 +203,7 @@ namespace _197167JokerNEA
 							case -1:
 								game.table.GetSeat(seatIndex).Player.Fold();
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has folded");
+								Game.Instance.NotifyGameChanged();
 								break;
 							case 0:
 								switch (playerCount)
@@ -212,6 +219,7 @@ namespace _197167JokerNEA
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
+								Game.Instance.NotifyGameChanged();
 								break;
 							case 2:
 								switch (playerCount)
@@ -227,6 +235,7 @@ namespace _197167JokerNEA
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
+								Game.Instance.NotifyGameChanged();
 								break;
 						}
 						playerCount++;
@@ -247,6 +256,7 @@ namespace _197167JokerNEA
 							case -1:
 								game.table.GetSeat(seatIndex).Player.Fold();
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has folded");
+								Game.Instance.NotifyGameChanged();
 								break;
 							case 0:
 								switch (playerCount)
@@ -262,6 +272,7 @@ namespace _197167JokerNEA
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
+								Game.Instance.NotifyGameChanged();
 								break;
 							case 2:
 								switch (playerCount)
@@ -277,6 +288,7 @@ namespace _197167JokerNEA
 										break;
 								}
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
+								Game.Instance.NotifyGameChanged();
 								break;
 						}
 						playerCount++;
