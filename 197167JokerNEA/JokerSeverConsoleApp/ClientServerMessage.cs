@@ -96,6 +96,18 @@ namespace _197167JokerNEA
 
 		}
 
+		public int AccountNum { get; set; }
+
+	}
+
+	class SendUserResponseMessage : ClientServerMessage
+	{
+		public SendUserResponseMessage()
+		{
+			Type = ClientServerMessage.MessageType.SendUserResponse;
+
+		}
+
 		public int GameID { get; set; }
 
 		public Table Table { get; set; }

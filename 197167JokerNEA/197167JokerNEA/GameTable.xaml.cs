@@ -20,6 +20,9 @@ namespace _197167JokerNEA
 	/// </summary>
 	public partial class GameTable : Page
 	{
+		private bool foldButtonClicked = false;
+		private bool callOrCheckButtonClicked = false;
+		private bool raiseButtonClicked = false;
 
 		private static bool initialized = false;
 
@@ -55,6 +58,7 @@ namespace _197167JokerNEA
 			{
 				string potString = Game.Instance.table.CalcPot().ToString();
 				PotTextBox.Text = $"{potString}";
+				PlayerChoice();
 				DisplayFoldedPlayers();
 				DisplayPlayerStake();
 				List<Card> communityCards = Game.Instance.table.CommuntityCards;
@@ -129,20 +133,20 @@ namespace _197167JokerNEA
 
 		public void DisplayPlayerStake()
 		{
-			if (Game.Instance.table.GetSeat(1)!=null)
+			if (Game.Instance.GetPlayer(0)!=null)
 				Player1TextBox.Text=$"{Game.Instance.GetPlayer(1).Stake}";
 
-			if (Game.Instance.table.GetSeat(2) != null)
-				Player2TextBox.Text=$"{Game.Instance.GetPlayer(2).Stake}";
+			if (Game.Instance.GetPlayer(1) != null)
+				Player2TextBox.Text=$"{Game.Instance.GetPlayer(1).Stake}";
 
-			if (Game.Instance.table.GetSeat(3) != null)
-				Player3TextBox.Text=$"{Game.Instance.GetPlayer(3).Stake}";
+			if (Game.Instance.GetPlayer(2) != null)
+				Player3TextBox.Text=$"{Game.Instance.GetPlayer(2).Stake}";
 
-			if (Game.Instance.table.GetSeat(4) != null)
-				Player4TextBox.Text=$"{Game.Instance.GetPlayer(4).Stake}";
+			if (Game.Instance.GetPlayer(3) != null)
+				Player4TextBox.Text=$"{Game.Instance.GetPlayer(3).Stake}";
 
-			if (Game.Instance.table.GetSeat(5) != null)
-				Player5TextBox.Text=$"{Game.Instance.GetPlayer(5).Stake}";
+			if (Game.Instance.GetPlayer(4) != null)
+				Player5TextBox.Text=$"{Game.Instance.GetPlayer(4).Stake}";
 		}
 
 		public void DisplayFoldedPlayers()
@@ -160,16 +164,30 @@ namespace _197167JokerNEA
 				Player5TextBox.Text = "FOLDED";
 		}
 
-
-		
-
-
-		
-
+		public void PlayerChoice()
+		{
+			if (foldButtonClicked)
+				Game.Instance.table.GetSeat(1).Player.Fold();
+		}
 		public void PotTextBox_TextChanged(object sender, TextChangedEventArgs e)
 		{
 			string potString = Game.Instance.table.CalcPot().ToString();
 			PotTextBox.Text = $"{potString}";
+		}
+
+		private void Button_Click(object sender, RoutedEventArgs e)
+		{
+
+		}
+
+		private void FoldButton_Click(object sender, RoutedEventArgs e)
+		{
+			foldButtonClicked = true;
+		}
+
+		private void Button_Click_1(object sender, RoutedEventArgs e)
+		{
+
 		}
 	}
 }

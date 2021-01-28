@@ -136,6 +136,10 @@ namespace _197167JokerNEA
 						Game.Instance.GameID = latestGameStateMessage.GameID;
 						Game.Instance.NotifyGameChanged();
 						break;
+					case ClientServerMessage.MessageType.RequestUserResponse:
+						FileLogger.Instance.Log("ClientServerMessage.MessageType.RequestUserResponse : " + response);
+						RequestUserResponseMessage requestUserResponseMessage = JsonSerializer.Deserialize<RequestUserResponseMessage>(response);
+						break;
 				}
 				MainClientApp.Instance.mainLoopTimer.Change(500, 500);
 			}
@@ -155,7 +159,10 @@ namespace _197167JokerNEA
 
 			GameTable.Instance.UpdateTable();
 		}
-
+		public override void OnPlayerTurn()
+		{
+			FileLogger.Instance.Log("void MainClientApp OnPlayerTurn()\n");
+		}
 	}
 }
 

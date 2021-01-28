@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -65,11 +66,19 @@ namespace _197167JokerNEA
 			Thread.Sleep(2000);
 			var rnd = new Random();
 			int decision = rnd.Next(0, 100);
-			if (decision<10)
+			for(int i=0;i<Game.Instance.PlayersInGame();i++)
+			{
+				if (Game.Instance.table.GetSeat(i).Player.PlayerID > 0)
+				{
+					Game.Instance.NotifyPlayerTurn();
+				}
+			}
+			if (decision < 10)
 				return -1;//means fold
-			if (decision >80)
+			if (decision > 80)
 				return 2;//means raise
 			return 0;//means call
+
 		}
 
 		public void Fold()

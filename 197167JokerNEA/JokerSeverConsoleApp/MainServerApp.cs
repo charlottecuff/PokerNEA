@@ -132,10 +132,10 @@ namespace JokerSeverConsoleApp
 
 		}
 
-		public override void OnPlayerTurn(int playerID)
+		public override void OnPlayerTurn()
 		{
 			RequestUserResponseMessage requestUserResponseMessage = new RequestUserResponseMessage();
-			requestUserResponseMessage.AccountNum = playerID;
+			requestUserResponseMessage.AccountNum = 12345;
 			string jsonString = JsonSerializer.Serialize(requestUserResponseMessage);
 			WriteStreamMessage(jsonString);
 		}
