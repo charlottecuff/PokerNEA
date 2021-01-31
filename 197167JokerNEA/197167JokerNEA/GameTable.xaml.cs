@@ -152,18 +152,33 @@ namespace _197167JokerNEA
 		public void DisplayFoldedPlayers()
 		{
 
-			if (Game.Instance.table.GetSeat(1).Player.folded)
+			if (Game.Instance.table.GetSeat(0).Player.folded)
 				Player1TextBox.Text = "FOLDED";
-			if (Game.Instance.table.GetSeat(2).Player.folded)
+			if (Game.Instance.table.GetSeat(1).Player.folded)
 				Player2TextBox.Text = "FOLDED";
-			if (Game.Instance.table.GetSeat(3).Player.folded)
+			if (Game.Instance.table.GetSeat(2).Player.folded)
 				Player3TextBox.Text = "FOLDED";
-			if (Game.Instance.table.GetSeat(4).Player.folded)
+			if (Game.Instance.table.GetSeat(3).Player.folded)
 				Player4TextBox.Text = "FOLDED";
-			if (Game.Instance.table.GetSeat(5).Player.folded)
+			if (Game.Instance.table.GetSeat(4).Player.folded)
 				Player5TextBox.Text = "FOLDED";
 		}
 
+		public void ShowPlayerTurnButtons()
+		{
+			Application.Current.Dispatcher.Invoke(() =>
+			{
+				FoldButton.Visibility = Visibility.Visible;
+				CallButton.Visibility = Visibility.Visible;
+				RasieButton.Visibility = Visibility.Visible;
+				
+				foldButtonClicked = false;			
+				callOrCheckButtonClicked = false;			
+				raiseButtonClicked = false;
+			});
+			
+			
+		}
 		public void PlayerChoice()
 		{
 			if (foldButtonClicked)
@@ -175,19 +190,32 @@ namespace _197167JokerNEA
 			PotTextBox.Text = $"{potString}";
 		}
 
-		private void Button_Click(object sender, RoutedEventArgs e)
-		{
-
-		}
+	
 
 		private void FoldButton_Click(object sender, RoutedEventArgs e)
 		{
 			foldButtonClicked = true;
+			FoldButton.Visibility = Visibility.Hidden;
+			CallButton.Visibility = Visibility.Hidden;
+			RasieButton.Visibility = Visibility.Hidden;
+			MainClientApp.Instance.SendPlayerResponse(Player.BetDecision.Fold);
 		}
 
-		private void Button_Click_1(object sender, RoutedEventArgs e)
+		private void CallButton_Click(object sender, RoutedEventArgs e)
 		{
-
+			FoldButton.Visibility = Visibility.Hidden;
+			CallButton.Visibility = Visibility.Hidden;
+			RasieButton.Visibility = Visibility.Hidden;
+			callOrCheckButtonClicked = true;
+			MainClientApp.Instance.SendPlayerResponse(Player.BetDecision.Call);
+		}
+		private void RaiseButton_Click(object sender, RoutedEventArgs e)
+		{
+			FoldButton.Visibility = Visibility.Hidden;
+			CallButton.Visibility = Visibility.Hidden;
+			RasieButton.Visibility = Visibility.Hidden;
+			raiseButtonClicked = true;
+			MainClientApp.Instance.SendPlayerResponse(Player.BetDecision.Raise);
 		}
 	}
 }

@@ -139,6 +139,10 @@ namespace _197167JokerNEA
 					case ClientServerMessage.MessageType.RequestUserResponse:
 						FileLogger.Instance.Log("ClientServerMessage.MessageType.RequestUserResponse : " + response);
 						RequestUserResponseMessage requestUserResponseMessage = JsonSerializer.Deserialize<RequestUserResponseMessage>(response);
+						if(MainClientApp.Instance.CurrentPlayer.AccountID == requestUserResponseMessage.AccountNum)
+						{
+							Game.Instance.NotifyPlayerTurn();
+						}
 						break;
 				}
 				MainClientApp.Instance.mainLoopTimer.Change(500, 500);
@@ -162,6 +166,20 @@ namespace _197167JokerNEA
 		public override void OnPlayerTurn()
 		{
 			FileLogger.Instance.Log("void MainClientApp OnPlayerTurn()\n");
+			GameTable.Instance.ShowPlayerTurnButtons();
+		}
+
+		public void SendPlayerResponse(Player.BetDecision betDecision)
+		{
+			SendUserResponseMessage message = new SendUserResponseMessage();
+			message.BetDecision = betDecision;
+			message.AccountNum = CurrentPlayer.AccountID;
+
+			string jsonString = JsonSerializer.Serialize(message);
+			int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
+			byte[] sendData = new byte[byteCount];
+			sendData = Encoding.ASCII.GetBytes(jsonString);
+			stream.Write(sendData, 0, sendData.Length);
 		}
 	}
 }

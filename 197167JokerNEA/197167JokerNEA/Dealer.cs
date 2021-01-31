@@ -84,15 +84,15 @@ namespace _197167JokerNEA
 					int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
 					if (game.table.GetSeat(seatIndex).ActivePlayer())
 					{
-						int bet = game.table.GetSeat(seatIndex).Player.AskForBet();
-						switch (bet)
+						Player.BetDecision betDecision = game.table.GetSeat(seatIndex).Player.AskForBet();
+						switch (betDecision)
 						{
-							case -1: // Fold
+							case Player.BetDecision.Fold: // Fold
 								game.table.GetSeat(seatIndex).Player.Fold();
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has folded");
 								Game.Instance.NotifyGameChanged();
 								break;
-							case 0: // Call/check
+							case Player.BetDecision.Call: // Call/check
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
@@ -108,7 +108,7 @@ namespace _197167JokerNEA
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
 								Game.Instance.NotifyGameChanged();
 								break;
-							case 2: //Raise
+							case Player.BetDecision.Raise: //Raise
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
@@ -129,6 +129,15 @@ namespace _197167JokerNEA
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised. Current bet = " + currentBet.ToString() + "\n");
 								Game.Instance.NotifyGameChanged();
 								break;
+							case Player.BetDecision.AllIn:
+								{
+									int playerStack = game.table.GetSeat(seatIndex).Player.Stack;
+									game.table.GetSeat(seatIndex).Player.TakeBet(playerStack);
+									currentBet += playerStack;
+									FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has gone all in!\n");
+									Game.Instance.NotifyGameChanged();
+									break;
+								}
 						}
 
 						playerCount++;
@@ -144,15 +153,15 @@ namespace _197167JokerNEA
 					int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
 					if (game.table.GetSeat(seatIndex).ActivePlayer())
 					{
-						int bet = game.table.GetSeat(seatIndex).Player.AskForBet();
-						switch (bet)
+						Player.BetDecision betDecision = game.table.GetSeat(seatIndex).Player.AskForBet();
+						switch (betDecision)
 						{
-							case -1:
+							case Player.BetDecision.Fold:
 								game.table.GetSeat(seatIndex).Player.Fold();
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has folded");
 								Game.Instance.NotifyGameChanged();
 								break;
-							case 0:
+							case Player.BetDecision.Call:
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
@@ -168,7 +177,7 @@ namespace _197167JokerNEA
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
 								Game.Instance.NotifyGameChanged();
 								break;
-							case 2:
+							case Player.BetDecision.Raise:
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
@@ -184,6 +193,15 @@ namespace _197167JokerNEA
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
 								Game.Instance.NotifyGameChanged();
 								break;
+							case Player.BetDecision.AllIn:
+								{
+									int playerStack = game.table.GetSeat(seatIndex).Player.Stack;
+									game.table.GetSeat(seatIndex).Player.TakeBet(playerStack);
+									currentBet += playerStack;
+									FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has gone all in!\n");
+									Game.Instance.NotifyGameChanged();
+									break;
+								}
 						}
 						playerCount++;
 					}
@@ -197,15 +215,15 @@ namespace _197167JokerNEA
 					int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
 					if (game.table.GetSeat(seatIndex).ActivePlayer())
 					{
-						int bet = game.table.GetSeat(seatIndex).Player.AskForBet();
-						switch (bet)
+						Player.BetDecision betDecision = game.table.GetSeat(seatIndex).Player.AskForBet();
+						switch (betDecision)
 						{
-							case -1:
+							case Player.BetDecision.Fold:
 								game.table.GetSeat(seatIndex).Player.Fold();
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has folded");
 								Game.Instance.NotifyGameChanged();
 								break;
-							case 0:
+							case Player.BetDecision.Call:
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
@@ -221,7 +239,7 @@ namespace _197167JokerNEA
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
 								Game.Instance.NotifyGameChanged();
 								break;
-							case 2:
+							case Player.BetDecision.Raise:
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
@@ -237,6 +255,15 @@ namespace _197167JokerNEA
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
 								Game.Instance.NotifyGameChanged();
 								break;
+							case Player.BetDecision.AllIn:
+								{
+									int playerStack = game.table.GetSeat(seatIndex).Player.Stack;
+									game.table.GetSeat(seatIndex).Player.TakeBet(playerStack);
+									currentBet += playerStack;
+									FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has gone all in!\n");
+									Game.Instance.NotifyGameChanged();
+									break;
+								}
 						}
 						playerCount++;
 					}
@@ -250,15 +277,15 @@ namespace _197167JokerNEA
 					int seatIndex = (i + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
 					if (game.table.GetSeat(seatIndex).ActivePlayer())
 					{
-						int bet = game.table.GetSeat(seatIndex).Player.AskForBet();
-						switch (bet)
+						Player.BetDecision betDecision = game.table.GetSeat(seatIndex).Player.AskForBet();
+						switch (betDecision)
 						{
-							case -1:
+							case Player.BetDecision.Fold:
 								game.table.GetSeat(seatIndex).Player.Fold();
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has folded");
 								Game.Instance.NotifyGameChanged();
 								break;
-							case 0:
+							case Player.BetDecision.Call:
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
@@ -274,7 +301,7 @@ namespace _197167JokerNEA
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
 								Game.Instance.NotifyGameChanged();
 								break;
-							case 2:
+							case Player.BetDecision.Raise:
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
@@ -290,6 +317,15 @@ namespace _197167JokerNEA
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
 								Game.Instance.NotifyGameChanged();
 								break;
+							case Player.BetDecision.AllIn:
+								{
+									int playerStack = game.table.GetSeat(seatIndex).Player.Stack;
+									game.table.GetSeat(seatIndex).Player.TakeBet(playerStack);
+									currentBet += playerStack;
+									FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has gone all in!\n");
+									Game.Instance.NotifyGameChanged();
+									break;
+								}
 						}
 						playerCount++;
 					}

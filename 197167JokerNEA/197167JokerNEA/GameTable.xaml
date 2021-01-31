@@ -238,9 +238,9 @@
         <TextBox
             x:Name="Player1TextBox"
             HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="808,268,0,0"/>
-        <Button Content="FOLD" HorizontalAlignment="Left" Margin="651,674,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="FoldButton_Click"/>
-        <Button Content="CALL" HorizontalAlignment="Left" Margin="758,674,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="Button_Click_1"/>
-        <Button Content="RAISE" HorizontalAlignment="Left" Margin="864,674,0,0" VerticalAlignment="Top" Width="80" Height="38"/>
+        <Button x:Name="FoldButton" Content="FOLD" HorizontalAlignment="Left" Margin="651,674,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="FoldButton_Click" Visibility="Hidden"/>
+        <Button x:Name="CallButton" Content="CALL" HorizontalAlignment="Left" Margin="758,674,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="CallButton_Click" Visibility="Hidden"/>
+        <Button x:Name="RasieButton" Content="RAISE" HorizontalAlignment="Left" Margin="864,674,0,0" VerticalAlignment="Top" Width="80" Height="38" Click ="RaiseButton_Click" Visibility="Hidden"/>
 
     </Grid>
 </Page>

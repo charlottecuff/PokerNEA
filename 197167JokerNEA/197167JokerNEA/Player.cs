@@ -10,6 +10,7 @@ namespace _197167JokerNEA
 {
 	public class Player
 	{
+		public enum BetDecision {Call, Raise, Fold, AllIn };
 		public List<Card> cards { get; set; } = new List<Card>();
 		public string name { get; set; } = null;
 
@@ -19,6 +20,7 @@ namespace _197167JokerNEA
 		public int Stack { get; set; } = 100;
 		public int Stake { get; set; } = 0;
 
+		public BetDecision LastDecision { get; set; }
 		public Player(string name)
 		{
 			this.name = name;
@@ -61,24 +63,26 @@ namespace _197167JokerNEA
 			
 		}
 
-		public int AskForBet()
+		public BetDecision AskForBet()
 		{
-			Thread.Sleep(2000);
+			if (PlayerID > 0)
+			{
+				LastDecision = BetDecision.Fold;
+				Game.Instance.NotifyPlayerTurn();
+				Thread.Sleep(10000);
+				return LastDecision;
+			}
+			Thread.Sleep(5000);
 			var rnd = new Random();
 			int decision = rnd.Next(0, 100);
-			for(int i=0;i<Game.Instance.PlayersInGame();i++)
-			{
-				if (Game.Instance.table.GetSeat(i).Player.PlayerID > 0)
-				{
-					Game.Instance.NotifyPlayerTurn();
-				}
-			}
-			if (decision < 10)
-				return -1;//means fold
-			if (decision > 80)
-				return 2;//means raise
-			return 0;//means call
 
+			if (decision < 10)
+				return BetDecision.Fold;
+			if (decision > 97)
+				return BetDecision.AllIn;
+			if (decision > 80)
+				return BetDecision.Raise;
+			return BetDecision.Call;
 		}
 
 		public void Fold()

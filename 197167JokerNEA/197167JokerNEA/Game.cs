@@ -122,6 +122,22 @@ namespace _197167JokerNEA
 			}
 			return playersActive;
 		}
+
+		public Player GetPlayerByAccountNum(int accountNum)
+		{
+			if (accountNum < 1)
+				return null;
+			for (int i = 0; i < table.NumSeats(); i++)
+			{
+				Player player = table.GetSeat(i).Player;
+				if (player != null)
+				{
+					if (player.PlayerID == accountNum)
+						return player;
+				}
+			}
+			return null;
+		}
 	}
 	public abstract class GameListener
 	{

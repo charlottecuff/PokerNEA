@@ -103,6 +103,15 @@ namespace JokerSeverConsoleApp
 							FileLogger.Instance.Log(player + " added to game\n");
 							startGameTimer = new Timer(MainServerApp.StartGame,null,2000,1000);
 							break;
+						case ClientServerMessage.MessageType.SendUserResponse:
+							SendUserResponseMessage sendUserResponseMessage = JsonSerializer.Deserialize<SendUserResponseMessage>(request);
+							Console.WriteLine("SendUserResponse recieved " + request);
+							Player foundPlayer = Game.Instance.GetPlayerByAccountNum(sendUserResponseMessage.AccountNum);
+							if (foundPlayer != null)
+							{
+								foundPlayer.LastDecision = sendUserResponseMessage.BetDecision;
+							}
+							break;
 						default:
 							break;
 					}

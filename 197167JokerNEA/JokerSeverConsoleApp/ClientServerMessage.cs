@@ -108,11 +108,7 @@ namespace _197167JokerNEA
 
 		}
 
-		public int GameID { get; set; }
-
-		public Table Table { get; set; }
-
-		public AccountPlayer AccountPlayer { get; set; }
-
+		public Player.BetDecision BetDecision { get; set; }
+		public int AccountNum { get; set; }
 	}
 }
