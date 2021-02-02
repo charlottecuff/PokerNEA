@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Threading;
 
 namespace _197167JokerNEA
 {
@@ -56,19 +56,17 @@ namespace _197167JokerNEA
 		public void OpeningDeal()
 		{
 			deck.Cut();
-			for (int i = 0; i < 2; i++)
+			for (int j = 0; j < game.table.NumSeats(); j++)
 			{
-				for (int j = 0; j < game.table.NumSeats(); j++)
+				int seatIndex = (j + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
+				if (game.table.GetSeat(seatIndex).ActivePlayer())
 				{
-					int seatIndex = (j + game.table.DealerOffset) % game.table.NumSeats();//makes sure seatIndex loops round to beginning
-					if (game.table.GetSeat(seatIndex).ActivePlayer())
-					{
-						game.table.GetSeat(seatIndex).Player.DealCard(deck.DealCard());
-					}
+					game.table.GetSeat(seatIndex).Player.DealCard(deck.DealCard());
+					game.table.GetSeat(seatIndex).Player.DealCard(deck.DealCard());
+					Thread.Sleep(2000);
+					game.NotifyGameChanged();
 				}
-				
 			}
-			
 		}
 
 		public void RoundOfBets(int round, int initialBet)

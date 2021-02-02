@@ -77,12 +77,23 @@ namespace _197167JokerNEA
 				{
 					SetCommunityCard(5, communityCards[4]);
 				}
-				if(playerHand.Count()> 1)
+				if (Game.Instance.table.GetSeat(1).Player != null)
+				{
+					if (Game.Instance.table.GetSeat(1).Player.cards.Count() > 1)
+						DisplayOtherPlayerCards(1);
+					if (Game.Instance.table.GetSeat(2).Player.cards.Count() > 1)
+						DisplayOtherPlayerCards(2);
+					if (Game.Instance.table.GetSeat(3).Player.cards.Count() > 1)
+						DisplayOtherPlayerCards(4);
+					if (Game.Instance.table.GetSeat(4).Player.cards.Count() > 1)
+						DisplayOtherPlayerCards(5);
+				}
+
+				if (playerHand.Count()> 1)
 				{
 					DisplayPlayerCards(1, playerHand[0]);
 					DisplayPlayerCards(2, playerHand[1]);
 				}
-				
 			});
 			
 		}
@@ -164,7 +175,41 @@ namespace _197167JokerNEA
 				Player5TextBox.Text = "FOLDED";
 		}
 
-		public void ShowPlayerTurnButtons()
+		public void DisplayOtherPlayerCards(int index)
+		{
+			Application.Current.Dispatcher.Invoke(() =>
+			{
+				switch (index)
+				{
+					case 1:
+						Player1Card1.Visibility = Visibility.Visible;
+						Player1Card2.Visibility = Visibility.Visible;
+						break;
+					case 2:
+						Player2Card1.Visibility = Visibility.Visible;
+						Player2Card2.Visibility = Visibility.Visible;
+						break;
+					case 4:
+						Player4Card1.Visibility = Visibility.Visible;
+						Player4Card2.Visibility = Visibility.Visible;
+						break;
+					case 5:
+						Player5Card1.Visibility = Visibility.Visible;
+						Player5Card2.Visibility = Visibility.Visible;
+						break;
+
+				}
+			});
+		}
+		public void ShowPlayerTurn(string player)
+		{
+			Application.Current.Dispatcher.Invoke(() =>
+			{
+				//.Source = (ImageSource)Resources["playerturnIcon.png"];
+			});
+		}
+
+		public void ShowUserTurnButtons()
 		{
 			Application.Current.Dispatcher.Invoke(() =>
 			{
@@ -179,18 +224,18 @@ namespace _197167JokerNEA
 			
 			
 		}
+
 		public void PlayerChoice()
 		{
 			if (foldButtonClicked)
 				Game.Instance.table.GetSeat(1).Player.Fold();
 		}
+
 		public void PotTextBox_TextChanged(object sender, TextChangedEventArgs e)
 		{
 			string potString = Game.Instance.table.CalcPot().ToString();
 			PotTextBox.Text = $"{potString}";
 		}
-
-	
 
 		private void FoldButton_Click(object sender, RoutedEventArgs e)
 		{
@@ -209,6 +254,7 @@ namespace _197167JokerNEA
 			callOrCheckButtonClicked = true;
 			MainClientApp.Instance.SendPlayerResponse(Player.BetDecision.Call);
 		}
+
 		private void RaiseButton_Click(object sender, RoutedEventArgs e)
 		{
 			FoldButton.Visibility = Visibility.Hidden;

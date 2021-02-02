@@ -166,7 +166,7 @@ namespace _197167JokerNEA
 		public override void OnPlayerTurn()
 		{
 			FileLogger.Instance.Log("void MainClientApp OnPlayerTurn()\n");
-			GameTable.Instance.ShowPlayerTurnButtons();
+			GameTable.Instance.ShowUserTurnButtons();
 		}
 
 		public void SendPlayerResponse(Player.BetDecision betDecision)

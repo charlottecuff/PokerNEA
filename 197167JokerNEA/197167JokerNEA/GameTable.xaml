@@ -5,8 +5,9 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:_197167JokerNEA"
       mc:Ignorable="d" 
-      d:DesignHeight="734" d:DesignWidth="1020"
-      Title="GameTable">
+      d:DesignHeight="680" d:DesignWidth="1020" 
+      
+      Title="POKER">
     <Page.Resources>
         <ResourceDictionary>
             <BitmapImage x:Key="AceOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\ace_of_clubs.png"/>
@@ -74,6 +75,55 @@
             <BitmapImage x:Key="KingOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\king_of_spades.png"/>
             <BitmapImage x:Key="KingOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\king_of_hearts.png"/>
 
+            <BitmapImage x:Key="PlayerIcon" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\PlayerIcon.png"/>
+            <BitmapImage x:Key="PlayerTurnIcon" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\playersturnIcon.png"/>
+
+
+            <SolidColorBrush x:Key="TextBox.Static.Border" Color="Transparent"/>
+            <SolidColorBrush x:Key="TextBox.MouseOver.Border" Color="#FF7EB4EA"/>
+            <SolidColorBrush x:Key="TextBox.Focus.Border" Color="#FF569DE5"/>
+            <Style x:Key="PlayerStatsTextBox" TargetType="{x:Type TextBox}">
+                <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource TextBox.Static.Border}"/>
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="AllowDrop" Value="true"/>
+                <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
+                <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TextBox}">
+                            <Border x:Name="border" CornerRadius="5" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource TextBox.MouseOver.Border}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="true">
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource TextBox.Focus.Border}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <MultiTrigger>
+                        <MultiTrigger.Conditions>
+                            <Condition Property="IsInactiveSelectionHighlightEnabled" Value="true"/>
+                            <Condition Property="IsSelectionActive" Value="false"/>
+                        </MultiTrigger.Conditions>
+                        <Setter Property="SelectionBrush" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}"/>
+                    </MultiTrigger>
+                </Style.Triggers>
+            </Style>
+
         </ResourceDictionary>
     </Page.Resources>
 
@@ -81,13 +131,23 @@
         <Grid.Background>
             <ImageBrush ImageSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\Poker_Table.png"/>
         </Grid.Background>
+        <Image
+            x:Name="Player1" Height="100" Margin="863,134,41,464"
+            Source="Resources/PlayerIcon.png" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <Image
+            x:Name="Player4" Height="100" Margin="68,383,847,215"
+            Source="Resources/PlayerIcon.png" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <Image
+            x:Name="Player5" Height="100" Margin="68,132,847,466"
+               Source="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\PlayerIcon.png" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <Image 
                x:Name="communityCard1"
                HorizontalAlignment="Left"
                Height="128"
                VerticalAlignment="Top"
                Width="92" 
-               Margin="254,268,0,0"
+               Margin="236,286,0,0"
+           
             />
         <Image 
             x:Name="communityCard2"
@@ -95,7 +155,8 @@
             Height="128"
             VerticalAlignment="Top"
             Width="100"
-            Margin="351,268,0,0"
+            Margin="343,286,0,0"
+              
            />
         <Image 
             x:Name="communityCard4"
@@ -103,7 +164,8 @@
             Height="128"
             VerticalAlignment="Top"
             Width="100"
-            Margin="551,268,0,0"
+            Margin="556,286,0,0"
+             
          />
         <Image
             x:Name="communityCard5"
@@ -111,24 +173,27 @@
             Height="128"
             VerticalAlignment="Top"
             Width="100"
-            Margin="651,268,0,0"
-           />
+            Margin="656,286,0,0"
+              />
         <Image
+            
              x:Name="communityCard3"
-            HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="100" Margin="451,268,0,0"/>
+            HorizontalAlignment="Left" Height="128" VerticalAlignment="Top" Width="87" Margin="448,286,0,0"/>
         <Image
-            x:Name="playerCard2"
-            HorizontalAlignment="Left" Height="144" Margin="460,520,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
+             x:Name="playerCard2"
+            HorizontalAlignment="Left" Height="144" Margin="441,491,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
             <Image.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform/>
                     <SkewTransform/>
-                    <RotateTransform Angle="-11.826"/>
+                    <RotateTransform Angle="-16.726"/>
                     <TranslateTransform/>
                 </TransformGroup>
             </Image.RenderTransform>
         </Image>
         <Image
+            x:Name="Player5Card1"
+            Visibility="Hidden"
             Source="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\red_back.png"
             HorizontalAlignment="Left" Height="75" Margin="152,181,0,0" VerticalAlignment="Top" Width="50" RenderTransformOrigin="0.5,0.5">
             <Image.RenderTransform>
@@ -141,12 +206,18 @@
             </Image.RenderTransform>
         </Image>
         <Image
+            x:Name="Player5Card2"
+            Visibility="Hidden"
             Source="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\red_back.png"
             HorizontalAlignment="Left" Height="74" Margin="173,182,0,0" VerticalAlignment="Top" Width="50"/>
         <Image
+             x:Name="Player4Card1"
+            Visibility="Hidden"
             Source="Resources/red_back.png"
             HorizontalAlignment="Left" Height="74" Margin="144,422,0,0" VerticalAlignment="Top" Width="50"/>
         <Image
+             x:Name="Player4Card2"
+            Visibility="Hidden"
             Source="Resources/red_back.png"
             HorizontalAlignment="Left" Height="74" Margin="160,431,0,0" VerticalAlignment="Top" Width="50" RenderTransformOrigin="0.5,0.5">
             <Image.RenderTransform>
@@ -159,9 +230,13 @@
             </Image.RenderTransform>
         </Image>
         <Image
+             x:Name="Player1Card1"
+            Visibility="Hidden"
             Source="Resources/red_back.png"
             HorizontalAlignment="Left" Height="74" Margin="787,182,0,0" VerticalAlignment="Top" Width="50"/>
         <Image
+             x:Name="Player1Card2"
+            Visibility="Hidden"
             Source="Resources/red_back.png"
             HorizontalAlignment="Left" Height="74" Margin="769,191,0,0" VerticalAlignment="Top" Width="50" RenderTransformOrigin="0.5,0.5">
             <Image.RenderTransform>
@@ -174,6 +249,8 @@
             </Image.RenderTransform>
         </Image>
         <Image
+             x:Name="Player2Card1"
+            Visibility="Hidden"
             Source="Resources/red_back.png"
             HorizontalAlignment="Left" Height="74" Margin="810,404,0,0" VerticalAlignment="Top" Width="50" RenderTransformOrigin="3.14,2.311">
             <Image.RenderTransform>
@@ -186,16 +263,18 @@
             </Image.RenderTransform>
         </Image>
         <Image
+             x:Name="Player2Card2"
+            Visibility="Hidden"
             Source="Resources/red_back.png"
             HorizontalAlignment="Left" Height="74" Margin="808,437,0,0" VerticalAlignment="Top" Width="50"/>
         <Image
             x:Name="playerCard1"
-            HorizontalAlignment="Left" Height="144" Margin="534,511,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
+            HorizontalAlignment="Left" Height="144" Margin="508,472,0,0" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.5,0.5">
             <Image.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform/>
                     <SkewTransform/>
-                    <RotateTransform Angle="5.968"/>
+                    <RotateTransform Angle="11.747"/>
                     <TranslateTransform/>
                 </TransformGroup>
             </Image.RenderTransform>
@@ -204,6 +283,7 @@
             x:Name="PotTextBox"
             Background="Transparent"
             Foreground="Black"
+            BorderThickness="0"
             FontSize="22"
             HorizontalAlignment="Left" 
             Height="33"
@@ -221,26 +301,37 @@
                HorizontalAlignment="Left" Margin="420,201,0,0" VerticalAlignment="Top" FontFamily="Arial Black"/>
         <TextBox
             x:Name="Player5TextBox"
-            
-            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,268,0,0"/>
+             Background="#2b2b2b"
+            Foreground="White"
+            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,268,0,0" Style="{DynamicResource PlayerStatsTextBox}"/>
         <TextBox
             x:Name="Player3TextBox"
-            
-            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="466,689,0,0"/>
+            Background="#2b2b2b"
+            Foreground="White"
+            Style="{DynamicResource PlayerStatsTextBox}"
+            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="132" Margin="454,637,0,0"/>
         <TextBox
-            x:Name="Player2TextBox"
-            
-            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="808,516,0,0"/>
+            Background="#2b2b2b"
+            Foreground="White"
+            Style="{DynamicResource PlayerStatsTextBox}"
+            x:Name="Player2TextBox" Height="23" TextWrapping="Wrap" Width="120" Margin="0,530,92,145" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
         <TextBox
             x:Name="Player4TextBox"
-            
+            Background="#2b2b2b"
+            Foreground="White"
+            Style="{DynamicResource PlayerStatsTextBox}"
             HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,516,0,0"/>
         <TextBox
+            Background="#2b2b2b"
+            Foreground="White"
             x:Name="Player1TextBox"
+            Style="{DynamicResource PlayerStatsTextBox}"
             HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="808,268,0,0"/>
-        <Button x:Name="FoldButton" Content="FOLD" HorizontalAlignment="Left" Margin="651,674,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="FoldButton_Click" Visibility="Hidden"/>
-        <Button x:Name="CallButton" Content="CALL" HorizontalAlignment="Left" Margin="758,674,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="CallButton_Click" Visibility="Hidden"/>
-        <Button x:Name="RasieButton" Content="RAISE" HorizontalAlignment="Left" Margin="864,674,0,0" VerticalAlignment="Top" Width="80" Height="38" Click ="RaiseButton_Click" Visibility="Hidden"/>
-
+        <Button x:Name="FoldButton" Content="FOLD" HorizontalAlignment="Left" VerticalAlignment="Top" Width="79" Height="38" Click="FoldButton_Click" Visibility="Hidden" Margin="651,634,0,0" />
+        <Button x:Name="CallButton" Content="CALL" HorizontalAlignment="Left" Margin="758,635,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="CallButton_Click" Visibility="Hidden"/>
+        <Button x:Name="RasieButton" Content="RAISE" HorizontalAlignment="Left" Margin="861,635,0,0" VerticalAlignment="Top" Width="80" Height="38" Click ="RaiseButton_Click" Visibility="Hidden"/>
+        <Image
+            x:Name="Player2" Height="100" Margin="863,396,40,202"
+            Source="Resources/PlayerIcon.png" HorizontalAlignment="Left" VerticalAlignment="Top"/>
     </Grid>
 </Page>
