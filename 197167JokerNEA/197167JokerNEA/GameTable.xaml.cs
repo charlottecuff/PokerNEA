@@ -79,9 +79,9 @@ namespace _197167JokerNEA
 				}
 				if (Game.Instance.table.GetSeat(1).Player != null)
 				{
-					if (Game.Instance.table.GetSeat(1).Player.cards.Count() > 1)
+					if (Game.Instance.table.GetSeat(0).Player.cards.Count() > 1)
 						DisplayOtherPlayerCards(1);
-					if (Game.Instance.table.GetSeat(2).Player.cards.Count() > 1)
+					if (Game.Instance.table.GetSeat(1).Player.cards.Count() > 1)
 						DisplayOtherPlayerCards(2);
 					if (Game.Instance.table.GetSeat(3).Player.cards.Count() > 1)
 						DisplayOtherPlayerCards(4);

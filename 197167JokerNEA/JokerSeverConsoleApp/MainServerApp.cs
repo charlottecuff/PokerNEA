@@ -53,6 +53,8 @@ namespace JokerSeverConsoleApp
 		public void StartServer()
 		{
 			Subscribe(Game.Instance);
+			Game.Instance.AddPlayer(new Player("Jim"));
+			Game.Instance.AddPlayer(new Player("Erin"));
 			while (true)
 			{
 				byte[] buffer = new byte[4096];
@@ -131,11 +133,8 @@ namespace JokerSeverConsoleApp
 			MainServerApp.Instance.startGameTimer.Change(Timeout.Infinite, Timeout.Infinite);
 			FileLogger.Instance.Log("start game");
 
-			Game.Instance.AddPlayer(new Player("Jim"));
-			Game.Instance.AddPlayer(new Player("Erin"));
 			Game.Instance.AddPlayer(new Player("Isobel"));
 			Game.Instance.AddPlayer(new Player("James"));
-			Game.Instance.AddPlayer(new Player("Oreo"));
 			Game.Instance.PlayGame();
 			FileLogger.Instance.Log(Game.Instance.WriteGame());
 
