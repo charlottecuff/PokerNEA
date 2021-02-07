@@ -18,7 +18,7 @@ namespace _197167JokerNEA
 			Flush,
 			FullHouse,
 			FourOfAKind,
-			StrightFlush,
+			StraightFlush,
 			RoyalFlush
 		}
 
@@ -27,7 +27,7 @@ namespace _197167JokerNEA
 			if (IsRoyalFlush(cards))
 				return HandRanks.RoyalFlush;
 			if (IsStraightFlush(cards))
-				return HandRanks.StrightFlush;
+				return HandRanks.StraightFlush;
 			if (IsFourOfAKind(cards))
 				return HandRanks.FourOfAKind;
 			if (IsFullHouse(cards))
@@ -52,7 +52,7 @@ namespace _197167JokerNEA
 			{
 				case HandRanks.RoyalFlush:
 					return "Royal Flush";
-				case HandRanks.StrightFlush:
+				case HandRanks.StraightFlush:
 					return "Stright Flush";
 				case HandRanks.FourOfAKind:
 					return "Four of a kind";
@@ -214,75 +214,117 @@ namespace _197167JokerNEA
 					return false;
 				}
 			}
-			return false;
+			return true;
 		}
 
 		private static bool IsFullHouse(List<Card> cards)
 		{
 			cards.Sort();
-			int foundCount = 0;
-			int differenrtCardsCount = 1;
-			for (int i = 1; i < cards.Count; i++)
+			Card.CardValue cardValueA = Card.CardValue.Ace; //fix null error
+			Card.CardValue cardValueB = Card.CardValue.Two; //fix null error
+			bool foundAValue = false;
+			bool foundBValue = false;
+			for (int i = 0; i < cards.Count; i++)
 			{
-				if (cards[i].Value == cards[i - 1].Value)
+				if (!foundAValue)
 				{
-					
-						foundCount++;
-
+					foundAValue = true;
+					cardValueA = cards[i].Value;
 				}
-				else if(foundCount==1)
+				else if (foundAValue && cards[i].Value == cardValueA)
 				{
-					return false;
+					// all good
 				}
-				else
+				else if (foundAValue && cards[i].Value != cardValueA)
 				{
-					differenrtCardsCount++;
+					if (!foundBValue)
+					{
+						foundBValue = true;
+						cardValueB = cards[i].Value;
+					}
+					else if (foundBValue && cards[i].Value != cardValueB)
+					{
+						return false;
+					}
 				}
 			}
-			if (differenrtCardsCount==2)
-				return true;
-			return false;
+			return true;
 		}
 
 		private static bool IsFourOfAKind(List<Card> cards)
 		{
 			cards.Sort();
-			int foundCount = 0;
-			int differentCardCount =1;
+			int foundACount = 0;
+			Card.CardValue cardValueA = Card.CardValue.Ace; //fix null error
+			int differentCardCount =0;
 			for (int i = 1; i < cards.Count; i++)
 			{
-				if(cards[i].Value  == cards[i - 1].Value)
+				if (i == 1 && cards[i].Value == cards[i - 1].Value)
 				{
-					if (foundCount == 0)
-						foundCount = 2;
-					else
-						foundCount++;
-					if (foundCount < 2)
-						return false;
-					differentCardCount++;
-					if (differentCardCount == 2)
-						return true;
+					cardValueA = cards[i].Value;
+					foundACount = 2;
+				}
+				else if (i > 1 && cards[i].Value == cardValueA)
+				{
+					foundACount++;
 				}
 				else
 				{
-					differentCardCount = 1;
+					if (i == 1)
+						cardValueA = cards[i].Value;
+					if (differentCardCount == 0)
+						differentCardCount += 2;
+					else
+						return false;
 				}
-				
 			}
-			
+			if (foundACount == 4)
+				return true;
 			return false;
 		}
 
 		private static bool IsStraightFlush(List<Card> cards)
 		{
-			//TODO isstraightflush
-			return false;
+			cards.Sort();
+			Card.CardSuit cardSuitA = Card.CardSuit.Clubs; //fix compile error
+			for (int i = 0; i < cards.Count; i++)
+			{
+				if (i==0)
+				{
+					cardSuitA = cards[i].Suit;
+				}
+				else
+				{
+					if (cardSuitA != cards[i].Suit)
+						return false;
+					if (cards[i].Value + 1 != cards[i - 1].Value)
+						return false;
+				}
+			}
+			return true;
 		}
 
 		private static bool IsRoyalFlush(List<Card> cards)
 		{
-			//TODO
-			return false;
+			cards.Sort();
+			Card.CardSuit cardSuitA = Card.CardSuit.Clubs; //fix compile error
+			for (int i = 0; i < cards.Count; i++)
+			{
+				if (i == 0)
+				{
+					if (cards[i].Value != Card.CardValue.Ace)
+						return false;
+					cardSuitA = cards[i].Suit;
+				}
+				else
+				{
+					if (cardSuitA != cards[i].Suit)
+						return false;
+					if (cards[i].Value + 1 != cards[i - 1].Value)
+						return false;
+				}
+			}
+			return true;
 		}
 
 	}
