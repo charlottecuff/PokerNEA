@@ -21,6 +21,7 @@ namespace _197167JokerNEA
 
 		public const int SMALLBLIND = 1;
 		public const int BLIND = 2;
+		public Player Winner { get; set; } = null;
 
 		private static readonly Game instance = new Game();
 
@@ -62,6 +63,8 @@ namespace _197167JokerNEA
 			dealer.TheRiver();
 			GameChanged(this, e);
 			dealer.RoundOfBets(4,0);
+			GameChanged(this, e);
+			dealer.DeclareWinner();
 			GameChanged(this, e);
 		}
 

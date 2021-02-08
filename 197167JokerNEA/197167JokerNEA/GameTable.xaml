@@ -26,7 +26,7 @@
             <BitmapImage x:Key="ThreeOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\three_of_hearts.png"/>
 
             <BitmapImage x:Key="FourOfClubs" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_clubs.png"/>
-            <BitmapImage x:Key="FourOfDiamomds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_diamonds.png"/>
+            <BitmapImage x:Key="FourOfDiamonds" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_diamonds.png"/>
             <BitmapImage x:Key="FourOfSpades" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_spades.png"/>
             <BitmapImage x:Key="FourOfHearts" UriSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\four_of_hearts.png"/>
 

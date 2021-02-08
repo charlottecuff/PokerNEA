@@ -69,6 +69,30 @@ namespace _197167JokerNEA
 			}
 		}
 
+		public void DeclareWinner()
+		{
+			HandRankings.HandRanks bestHand = HandRankings.HandRanks.HighCard;
+			Player winningPlayer = null;
+			string gameResult;
+			for(int i=0;i< Game.Instance.table.NumSeats();i++)
+			{
+				if(Game.Instance.table.GetSeat(i).ActivePlayer())
+				{
+					List<Card> bestPlayerHandRank = HandRankings.FindBestHand(Game.Instance.table.CommuntityCards, Game.Instance.table.GetSeat(i).Player.cards);
+					HandRankings.HandRanks playerRank = HandRankings.FindRank(bestPlayerHandRank);
+					if(playerRank>bestHand)
+					{
+						bestHand = playerRank;
+						winningPlayer = Game.Instance.table.GetSeat(i).Player;
+
+					}
+				}
+			}
+			Game.Instance.Winner = winningPlayer;
+			gameResult = $"{winningPlayer.name} has won the game!!!";
+			FileLogger.Instance.Log(gameResult);
+		}
+
 		public void RoundOfBets(int round, int initialBet)
 		{
 			int currentBet = initialBet;
