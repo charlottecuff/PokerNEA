@@ -144,20 +144,20 @@ namespace _197167JokerNEA
 
 		public void DisplayPlayerStake()
 		{
-			if (Game.Instance.GetPlayer(0)!=null)
-				Player1TextBox.Text=$"{Game.Instance.GetPlayer(0).Stake}";
+			if (Game.Instance.table.GetSeat(0).Player!=null)
+				Player1TextBox.Text=$"{Game.Instance.table.GetSeat(0).Player.Stake}";
 
-			if (Game.Instance.GetPlayer(1) != null)
-				Player2TextBox.Text=$"{Game.Instance.GetPlayer(1).Stake}";
+			if (Game.Instance.table.GetSeat(1).Player != null)
+				Player2TextBox.Text=$"{Game.Instance.table.GetSeat(1).Player.Stake}";
 
-			if (Game.Instance.GetPlayer(2) != null)
-				Player3TextBox.Text=$"{Game.Instance.GetPlayer(2).Stake}";
+			if (Game.Instance.table.GetSeat(2).Player != null)
+				Player3TextBox.Text=$"{Game.Instance.table.GetSeat(2).Player.Stake}";
 
-			if (Game.Instance.GetPlayer(3) != null)
-				Player4TextBox.Text=$"{Game.Instance.GetPlayer(3).Stake}";
+			if (Game.Instance.table.GetSeat(3).Player != null)
+				Player4TextBox.Text=$"{Game.Instance.table.GetSeat(3).Player.Stake}";
 
-			if (Game.Instance.GetPlayer(4) != null)
-				Player5TextBox.Text=$"{Game.Instance.GetPlayer(4).Stake}";
+			if (Game.Instance.table.GetSeat(4).Player != null)
+				Player5TextBox.Text=$"{Game.Instance.table.GetSeat(4).Player.Stake}";
 		}
 
 		public void DisplayFoldedPlayers()
