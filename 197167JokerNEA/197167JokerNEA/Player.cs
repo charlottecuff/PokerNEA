@@ -36,7 +36,8 @@ namespace _197167JokerNEA
 
 		public int TakeBlind()
 		{
-			Stack = Stack - Game.BLIND;
+			Stack -= Game.BLIND;
+			Stake += Game.BLIND;
 			return Game.BLIND;
 		}
 
@@ -47,7 +48,8 @@ namespace _197167JokerNEA
 
 		public int TakeSmallBlind()
 		{
-			Stack = Stack - Game.SMALLBLIND;
+			Stack -= Game.SMALLBLIND;
+			Stake += Game.SMALLBLIND;
 			return Game.SMALLBLIND;
 		}
 

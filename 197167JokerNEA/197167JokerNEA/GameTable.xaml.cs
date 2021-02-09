@@ -145,7 +145,7 @@ namespace _197167JokerNEA
 		public void DisplayPlayerStake()
 		{
 			if (Game.Instance.GetPlayer(0)!=null)
-				Player1TextBox.Text=$"{Game.Instance.GetPlayer(1).Stake}";
+				Player1TextBox.Text=$"{Game.Instance.GetPlayer(0).Stake}";
 
 			if (Game.Instance.GetPlayer(1) != null)
 				Player2TextBox.Text=$"{Game.Instance.GetPlayer(1).Stake}";
