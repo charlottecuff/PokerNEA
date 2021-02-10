@@ -303,7 +303,7 @@
             x:Name="Player5TextBox"
              Background="#2b2b2b"
             Foreground="White"
-            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,268,0,0" Style="{DynamicResource PlayerStatsTextBox}"/>
+            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,268,0,0" Style="{DynamicResource PlayerStatsTextBox}"/>
         <TextBox
             x:Name="Player3TextBox"
             Background="#2b2b2b"
@@ -314,24 +314,31 @@
             Background="#2b2b2b"
             Foreground="White"
             Style="{DynamicResource PlayerStatsTextBox}"
-            x:Name="Player2TextBox" Height="23" TextWrapping="Wrap" Width="120" Margin="0,530,92,145" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+            x:Name="Player2TextBox" Height="36" TextWrapping="Wrap" Width="120" Margin="0,0,92,132" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
         <TextBox
             x:Name="Player4TextBox"
             Background="#2b2b2b"
             Foreground="White"
             Style="{DynamicResource PlayerStatsTextBox}"
-            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,516,0,0"/>
+            HorizontalAlignment="Left" Height="37" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,516,0,0"/>
         <TextBox
             Background="#2b2b2b"
             Foreground="White"
             x:Name="Player1TextBox"
             Style="{DynamicResource PlayerStatsTextBox}"
-            HorizontalAlignment="Left" Height="23" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="808,268,0,0"/>
+            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="808,268,0,0"/>
         <Button x:Name="FoldButton" Content="FOLD" HorizontalAlignment="Left" VerticalAlignment="Top" Width="79" Height="38" Click="FoldButton_Click" Visibility="Hidden" Margin="651,634,0,0" />
         <Button x:Name="CallButton" Content="CALL" HorizontalAlignment="Left" Margin="758,635,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="CallButton_Click" Visibility="Hidden"/>
         <Button x:Name="RasieButton" Content="RAISE" HorizontalAlignment="Left" Margin="861,635,0,0" VerticalAlignment="Top" Width="80" Height="38" Click ="RaiseButton_Click" Visibility="Hidden"/>
         <Image
             x:Name="Player2" Height="100" Margin="863,396,40,202"
             Source="Resources/PlayerIcon.png" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <TextBox
+            x:Name="WinningPlayer_TextBox"
+            Background="#919191"
+            
+            Foreground="White"
+            Style="{DynamicResource PlayerStatsTextBox}"
+            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="207" Margin="401,437,0,0" Opacity="0.5" TextChanged="WinningPlayer_TextBox_TextChanged" Visibility="Hidden"/>
     </Grid>
 </Page>

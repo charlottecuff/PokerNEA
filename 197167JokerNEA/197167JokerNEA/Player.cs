@@ -56,7 +56,15 @@ namespace _197167JokerNEA
 
 		public string WritePlayer()
 		{
-			string result = name + "\n";
+			string result;
+			if (folded == true)
+			{
+				result = name + " folded\n";
+			}
+			else
+			{
+				result = name + "\n";
+			}
 			result += $"\tSTACK= {Stack}\n";
 			foreach (var card in cards)
 				result += "\t" + card.FullName() + "\n";

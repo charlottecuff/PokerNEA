@@ -95,13 +95,12 @@ namespace _197167JokerNEA
 
 		public void RoundOfBets(int round, int initialBet)
 		{
-			int currentBet = initialBet;
 			bool continueBetting = true;
 			int raiseAmount = Game.BLIND;
 			int i = 0;
 			if (round==1)
 			{
-				
+				game.CurrentBet = initialBet;
 				int playerCount = 0;
 			
 
@@ -125,13 +124,13 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										thisRoundBet = currentBet - Game.SMALLBLIND;
+										thisRoundBet = game.CurrentBet - Game.SMALLBLIND;
 										break;
 									case 1:    //blind player
-										thisRoundBet = currentBet - Game.BLIND;
+										thisRoundBet = game.CurrentBet - Game.BLIND;
 										break;
 									default:   //other players
-										thisRoundBet = currentBet - playerStake;
+										thisRoundBet = game.CurrentBet - playerStake;
 										break;
 								}
 								if (thisRoundBet > playerStack)
@@ -144,25 +143,25 @@ namespace _197167JokerNEA
 								switch (playerCount)
 								{
 									case 0:    //smallblind player
-										thisRoundBet = currentBet - Game.SMALLBLIND + raiseAmount;
+										thisRoundBet = game.CurrentBet - Game.SMALLBLIND + raiseAmount;
 										break;
 									case 1:    //blind player
-										thisRoundBet = currentBet - Game.BLIND + raiseAmount;
+										thisRoundBet = game.CurrentBet - Game.BLIND + raiseAmount;
 										break;
 									default:   //other players
-										thisRoundBet = currentBet - playerStake + raiseAmount;
+										thisRoundBet = game.CurrentBet - playerStake + raiseAmount;
 										break;
 								}
 								if (thisRoundBet > playerStack)
 									thisRoundBet = playerStack;
 								game.table.GetSeat(seatIndex).Player.TakeBet(thisRoundBet);
-								currentBet += Game.BLIND;
-								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised. Current bet = " + currentBet.ToString() + "\n");
+								game.CurrentBet += raiseAmount;
+								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised. Current bet = " + game.CurrentBet.ToString() + "\n");
 								Game.Instance.NotifyGameChanged();
 								break;
 							case Player.BetDecision.AllIn:
 								game.table.GetSeat(seatIndex).Player.TakeBet(playerStack);
-								currentBet += playerStack;
+								game.CurrentBet += playerStack;
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has gone all in!\n");
 								Game.Instance.NotifyGameChanged();
 								break;
@@ -178,7 +177,7 @@ namespace _197167JokerNEA
 						{
 							if (game.table.GetSeat(seatInt).ActivePlayer() && game.table.GetSeat(seatInt).Player.Stack > 0)
 							{
-								if (game.table.GetSeat(seatInt).Player.Stake < currentBet)
+								if (game.table.GetSeat(seatInt).Player.Stake < game.CurrentBet)
 									continueBetting = true;
 							}
 						}
@@ -204,12 +203,13 @@ namespace _197167JokerNEA
 								Game.Instance.NotifyGameChanged();
 								break;
 							case Player.BetDecision.Call:
-								game.table.GetSeat(seatIndex).Player.TakeBet(currentBet - playerStake);
+								game.table.GetSeat(seatIndex).Player.TakeBet(game.CurrentBet - playerStake);
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
 								Game.Instance.NotifyGameChanged();
 								break;
 							case Player.BetDecision.Raise:
-								game.table.GetSeat(seatIndex).Player.TakeBet(currentBet - playerStake + raiseAmount);
+								game.table.GetSeat(seatIndex).Player.TakeBet(game.CurrentBet - playerStake + raiseAmount);
+								game.CurrentBet += raiseAmount;
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
 								Game.Instance.NotifyGameChanged();
 								break;
@@ -217,13 +217,14 @@ namespace _197167JokerNEA
 								{
 									playerStack = game.table.GetSeat(seatIndex).Player.Stack;
 									game.table.GetSeat(seatIndex).Player.TakeBet(playerStack);
-									currentBet += playerStack;
+									game.CurrentBet += playerStack;
 									FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has gone all in!\n");
 									Game.Instance.NotifyGameChanged();
 									break;
 								}
 						}
 					}
+					i++;
 					
 					if (i == game.table.NumSeats())
 					{
@@ -232,7 +233,7 @@ namespace _197167JokerNEA
 						{
 							if (game.table.GetSeat(seatInt).ActivePlayer() && game.table.GetSeat(seatInt).Player.Stack > 0)
 							{
-								if (game.table.GetSeat(seatInt).Player.Stake < currentBet)
+								if (game.table.GetSeat(seatInt).Player.Stake < game.CurrentBet)
 									continueBetting = true;
 							}
 						}

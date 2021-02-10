@@ -21,6 +21,7 @@ namespace _197167JokerNEA
 
 		public const int SMALLBLIND = 1;
 		public const int BLIND = 2;
+		public int CurrentBet { get; set; } = 0;
 		public Player Winner { get; set; } = null;
 
 		private static readonly Game instance = new Game();

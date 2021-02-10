@@ -59,8 +59,9 @@ namespace _197167JokerNEA
 				string potString = Game.Instance.table.CalcPot().ToString();
 				PotTextBox.Text = $"{potString}";
 				PlayerChoice();
-				DisplayFoldedPlayers();
 				DisplayPlayerStake();
+				DisplayFoldedPlayers();
+				DisplayWinner();
 				List<Card> communityCards = Game.Instance.table.CommuntityCards;
 				List<Card> playerHand = Game.Instance.table.GetPlayerHand(MainClientApp.Instance.CurrentPlayer.AccountID);
 				if (communityCards.Count() > 2)
@@ -145,19 +146,19 @@ namespace _197167JokerNEA
 		public void DisplayPlayerStake()
 		{
 			if (Game.Instance.table.GetSeat(0).Player!=null)
-				Player1TextBox.Text=$"{Game.Instance.table.GetSeat(0).Player.Stake}";
-
+				Player1TextBox.Text = $"Stack: {Game.Instance.table.GetSeat(0).Player.Stack}\n Stake: {Game.Instance.table.GetSeat(0).Player.Stake}";
+			
 			if (Game.Instance.table.GetSeat(1).Player != null)
-				Player2TextBox.Text=$"{Game.Instance.table.GetSeat(1).Player.Stake}";
+				Player2TextBox.Text=$"Stack: {Game.Instance.table.GetSeat(1).Player.Stack}\nStake: {Game.Instance.table.GetSeat(1).Player.Stake}";
 
 			if (Game.Instance.table.GetSeat(2).Player != null)
-				Player3TextBox.Text=$"{Game.Instance.table.GetSeat(2).Player.Stake}";
+				Player3TextBox.Text=$"Stack: {Game.Instance.table.GetSeat(2).Player.Stack}\nStake: {Game.Instance.table.GetSeat(2).Player.Stake}";
 
 			if (Game.Instance.table.GetSeat(3).Player != null)
-				Player4TextBox.Text=$"{Game.Instance.table.GetSeat(3).Player.Stake}";
+				Player4TextBox.Text=$"Stack: {Game.Instance.table.GetSeat(3).Player.Stack}\nStake: {Game.Instance.table.GetSeat(3).Player.Stake}";
 
 			if (Game.Instance.table.GetSeat(4).Player != null)
-				Player5TextBox.Text=$"{Game.Instance.table.GetSeat(4).Player.Stake}";
+				Player5TextBox.Text=$"Stack: {Game.Instance.table.GetSeat(4).Player.Stack}\nStake: {Game.Instance.table.GetSeat(4).Player.Stake}";
 		}
 
 		public void DisplayFoldedPlayers()
@@ -228,7 +229,10 @@ namespace _197167JokerNEA
 		public void PlayerChoice()
 		{
 			if (foldButtonClicked)
+			{
 				Game.Instance.table.GetSeat(1).Player.Fold();
+				Player3TextBox.Text = "FOLDED";
+			}
 		}
 
 		public void PotTextBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -262,6 +266,22 @@ namespace _197167JokerNEA
 			RasieButton.Visibility = Visibility.Hidden;
 			raiseButtonClicked = true;
 			MainClientApp.Instance.SendPlayerResponse(Player.BetDecision.Raise);
+		}
+
+		private void DisplayWinner()
+		{
+			
+			if (Game.Instance.Winner != null)
+			{
+				WinningPlayer_TextBox.Visibility = Visibility.Visible;
+				WinningPlayer_TextBox.Text = $"{Game.Instance.Winner} is the winner!!!";
+			}
+				
+		}
+
+		private void WinningPlayer_TextBox_TextChanged(object sender, TextChangedEventArgs e)
+		{
+
 		}
 	}
 }
