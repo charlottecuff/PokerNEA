@@ -89,7 +89,14 @@ namespace _197167JokerNEA
 				}
 			}
 			Game.Instance.Winner = winningPlayer;
-			gameResult = $"{winningPlayer.name} has won the game!!!";
+			if(winningPlayer != null)
+			{
+				gameResult = $"{winningPlayer.name} has won the game!!!";
+			}
+			else
+			{
+				gameResult = "winning not determinded";
+			}
 			FileLogger.Instance.Log(gameResult);
 		}
 
@@ -98,11 +105,12 @@ namespace _197167JokerNEA
 			bool continueBetting = true;
 			int raiseAmount = Game.BLIND;
 			int i = 0;
+			int thisRoundBet = 0;
 			if (round==1)
 			{
 				game.CurrentBet = initialBet;
 				int playerCount = 0;
-			
+				
 
 				do
 				{
@@ -112,7 +120,7 @@ namespace _197167JokerNEA
 						Player.BetDecision betDecision = game.table.GetSeat(seatIndex).Player.AskForBet();
 						int playerStack = game.table.GetSeat(seatIndex).Player.Stack;
 						int playerStake = game.table.GetSeat(seatIndex).Player.Stake;
-						int thisRoundBet = 0;
+						
 						switch (betDecision)
 						{
 							case Player.BetDecision.Fold: // Fold
@@ -203,12 +211,18 @@ namespace _197167JokerNEA
 								Game.Instance.NotifyGameChanged();
 								break;
 							case Player.BetDecision.Call:
-								game.table.GetSeat(seatIndex).Player.TakeBet(game.CurrentBet - playerStake);
+								thisRoundBet = game.CurrentBet - playerStake;
+								if (thisRoundBet > playerStack)
+									thisRoundBet = playerStack;
+								game.table.GetSeat(seatIndex).Player.TakeBet(thisRoundBet);
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has called");
 								Game.Instance.NotifyGameChanged();
 								break;
 							case Player.BetDecision.Raise:
-								game.table.GetSeat(seatIndex).Player.TakeBet(game.CurrentBet - playerStake + raiseAmount);
+								thisRoundBet = game.CurrentBet - playerStake + raiseAmount;
+								if (thisRoundBet > playerStack)
+									thisRoundBet = playerStack;
+								game.table.GetSeat(seatIndex).Player.TakeBet(thisRoundBet);
 								game.CurrentBet += raiseAmount;
 								FileLogger.Instance.Log(game.table.GetSeat(seatIndex).Player.Name() + " has raised");
 								Game.Instance.NotifyGameChanged();

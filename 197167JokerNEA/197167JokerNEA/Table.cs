@@ -97,13 +97,15 @@ namespace _197167JokerNEA
 		public int CalcPot()
 		{
 			int pot = 0;
-			for(int i=0;i<Game.Instance.PlayersInGame();i++)
+			for(int i=0;i<Game.Instance.table.NumSeats();i++)
 			{
-				if (Game.Instance.GetPlayer(i) != null)
-					pot +=Game.Instance.GetPlayer(i).Stake;
+				if (Game.Instance.table.GetSeat(i).Player != null)
+					pot +=Game.Instance.table.GetSeat(i).Player.Stake;
 			}
 			return pot;
 		}
+
+
 		public string WriteBestHands()
 		{
 			string result = "";

@@ -58,7 +58,6 @@ namespace _197167JokerNEA
 			{
 				string potString = Game.Instance.table.CalcPot().ToString();
 				PotTextBox.Text = $"{potString}";
-				PlayerChoice();
 				DisplayPlayerStake();
 				DisplayFoldedPlayers();
 				DisplayWinner();
@@ -163,7 +162,6 @@ namespace _197167JokerNEA
 
 		public void DisplayFoldedPlayers()
 		{
-
 			if (Game.Instance.table.GetSeat(0).Player.folded)
 				Player1TextBox.Text = "FOLDED";
 			if (Game.Instance.table.GetSeat(1).Player.folded)
@@ -174,6 +172,7 @@ namespace _197167JokerNEA
 				Player4TextBox.Text = "FOLDED";
 			if (Game.Instance.table.GetSeat(4).Player.folded)
 				Player5TextBox.Text = "FOLDED";
+			
 		}
 
 		public void DisplayOtherPlayerCards(int index)
@@ -226,14 +225,7 @@ namespace _197167JokerNEA
 			
 		}
 
-		public void PlayerChoice()
-		{
-			if (foldButtonClicked)
-			{
-				Game.Instance.table.GetSeat(1).Player.Fold();
-				Player3TextBox.Text = "FOLDED";
-			}
-		}
+		
 
 		public void PotTextBox_TextChanged(object sender, TextChangedEventArgs e)
 		{
