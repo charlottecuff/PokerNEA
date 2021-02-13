@@ -157,6 +157,7 @@ namespace JokerSeverConsoleApp
 			LatestGameStateMessage lastestGameMessage = new LatestGameStateMessage();
 			lastestGameMessage.GameID = Game.Instance.GameID;
 			lastestGameMessage.Table = Game.Instance.table;
+			lastestGameMessage.Winner = Game.Instance.Winner;
 			string tablestring = JsonSerializer.Serialize(Game.Instance.table);
 			string jsonString = JsonSerializer.Serialize(lastestGameMessage);
 			WriteStreamMessage(jsonString);

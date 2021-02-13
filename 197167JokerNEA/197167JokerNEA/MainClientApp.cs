@@ -43,6 +43,7 @@ namespace _197167JokerNEA
 		{
 			UserJoinRequestMessage message = new UserJoinRequestMessage();
 			message.AccountPlayer = accountPlayer;
+
 			client = new TcpClient("127.0.0.1", 1302);
 			stream = client.GetStream();
 			sr = new StreamReader(stream);
@@ -134,6 +135,11 @@ namespace _197167JokerNEA
 						LatestGameStateMessage latestGameStateMessage = JsonSerializer.Deserialize<LatestGameStateMessage>(response);
 						Game.Instance.table = latestGameStateMessage.Table;
 						Game.Instance.GameID = latestGameStateMessage.GameID;
+						Game.Instance.Winner = latestGameStateMessage.Winner;
+						if(latestGameStateMessage.Winner != null)
+						{
+							int breakHere = 1;
+						}
 						Game.Instance.NotifyGameChanged();
 						break;
 					case ClientServerMessage.MessageType.RequestUserResponse:

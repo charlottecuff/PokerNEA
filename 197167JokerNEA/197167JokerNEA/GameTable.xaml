@@ -123,6 +123,82 @@
                     </MultiTrigger>
                 </Style.Triggers>
             </Style>
+            <Style x:Key="SmartLable" TargetType="{x:Type Label}">
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Padding" Value="5"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="VerticalContentAlignment" Value="Top"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Label}">
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="10" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="true">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="FocusVisual">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Rectangle Margin="2" SnapsToDevicePixels="true" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" StrokeThickness="1" StrokeDashArray="1 2"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
+            <SolidColorBrush x:Key="Button.Static.Border" Color="#FF707070"/>
+            <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FFBEE6FD"/>
+            <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF3C7FB1"/>
+            <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FFC4E5F6"/>
+            <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF2C628B"/>
+            <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
+            <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
+            <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
+            <Style x:Key="SmartButton" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="1"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="border" CornerRadius="10" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
+                                <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter Property="Background" TargetName="border" Value="{StaticResource Button.MouseOver.Background}"/>
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.MouseOver.Border}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                                    <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
         </ResourceDictionary>
     </Page.Resources>
@@ -132,10 +208,10 @@
             <ImageBrush ImageSource="C:\Users\Charlotte\Documents\GitHub\PokerNEA\197167JokerNEA\197167JokerNEA\Resources\Poker_Table.png"/>
         </Grid.Background>
         <Image
-            x:Name="Player1" Height="100" Margin="863,134,41,464"
+            x:Name="Player1" Height="100" Margin="837,132,0,0"
             Source="Resources/PlayerIcon.png" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <Image
-            x:Name="Player4" Height="100" Margin="68,383,847,215"
+            x:Name="Player4" Height="100" Margin="68,411,0,0"
             Source="Resources/PlayerIcon.png" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <Image
             x:Name="Player5" Height="100" Margin="68,132,847,466"
@@ -299,39 +375,11 @@
                FontWeight="DemiBold"
                FontSize="18"
                HorizontalAlignment="Left" Margin="420,201,0,0" VerticalAlignment="Top" FontFamily="Arial Black"/>
-        <TextBox
-            x:Name="Player5TextBox"
-             Background="#2b2b2b"
-            Foreground="White"
-            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,268,0,0" Style="{DynamicResource PlayerStatsTextBox}"/>
-        <TextBox
-            x:Name="Player3TextBox"
-            Background="#2b2b2b"
-            Foreground="White"
-            Style="{DynamicResource PlayerStatsTextBox}"
-            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="132" Margin="454,637,0,0"/>
-        <TextBox
-            Background="#2b2b2b"
-            Foreground="White"
-            Style="{DynamicResource PlayerStatsTextBox}"
-            x:Name="Player2TextBox" Height="36" TextWrapping="Wrap" Width="120" Margin="0,0,92,132" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
-        <TextBox
-            x:Name="Player4TextBox"
-            Background="#2b2b2b"
-            Foreground="White"
-            Style="{DynamicResource PlayerStatsTextBox}"
-            HorizontalAlignment="Left" Height="37" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="103,516,0,0"/>
-        <TextBox
-            Background="#2b2b2b"
-            Foreground="White"
-            x:Name="Player1TextBox"
-            Style="{DynamicResource PlayerStatsTextBox}"
-            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120" Margin="808,268,0,0"/>
         <Button x:Name="FoldButton" Content="FOLD" HorizontalAlignment="Left" VerticalAlignment="Top" Width="79" Height="38" Click="FoldButton_Click" Visibility="Hidden" Margin="651,634,0,0" />
-        <Button x:Name="CallButton" Content="CALL" HorizontalAlignment="Left" Margin="758,635,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="CallButton_Click" Visibility="Hidden"/>
+        <Button x:Name="CallButton" Content="CALL" HorizontalAlignment="Left" Margin="758,635,0,0" VerticalAlignment="Top" Width="79" Height="38" Click="CallButton_Click" Visibility="Hidden" Style="{DynamicResource SmartButton}"/>
         <Button x:Name="RasieButton" Content="RAISE" HorizontalAlignment="Left" Margin="861,635,0,0" VerticalAlignment="Top" Width="80" Height="38" Click ="RaiseButton_Click" Visibility="Hidden"/>
         <Image
-            x:Name="Player2" Height="100" Margin="863,396,40,202"
+            x:Name="Player2" Height="100" Margin="837,437,0,0"
             Source="Resources/PlayerIcon.png" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <TextBox
             x:Name="WinningPlayer_TextBox"
@@ -340,5 +388,11 @@
             Foreground="White"
             Style="{DynamicResource PlayerStatsTextBox}"
             HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="207" Margin="401,437,0,0" Opacity="0.5" TextChanged="WinningPlayer_TextBox_TextChanged" Visibility="Hidden"/>
+        <Label x:Name="Player5Stats_Lable" FontFamily="open sans" HorizontalAlignment="Left" VerticalAlignment="Top" Height="66" Margin="33,238,0,0" Width="140" Opacity="0.75" Background="#FF20224A" Foreground="#FFF7F5F5" Style="{DynamicResource SmartLable}"/>
+        <Label x:Name="Player4Stats_Lable" FontFamily="open sans" HorizontalAlignment="Left" VerticalAlignment="Top" Height="66" Margin="33,516,0,0" Width="140" Opacity="0.75" Background="#FF20224A" Foreground="#FFF7F5F5" Style="{DynamicResource SmartLable}"/>
+        <Label x:Name="Player3Stats_Lable" FontFamily="open sans" HorizontalAlignment="Left" VerticalAlignment="Top" Height="66" Margin="454,606,0,0" Width="140" Opacity="0.75" Background="#FF20224A" Foreground="#FFF7F5F5" Style="{DynamicResource SmartLable}"/>
+        <Label x:Name="Player2Stats_Lable" FontFamily="open sans" HorizontalAlignment="Left" VerticalAlignment="Top" Height="66" Margin="837,542,0,0" Width="140" Opacity="0.75" Background="#FF20224A" Foreground="#FFF7F5F5" Style="{DynamicResource SmartLable}"/>
+        <Label x:Name="Player1Stats_Lable" FontFamily="open sans" HorizontalAlignment="Left" VerticalAlignment="Top" Height="66" Margin="842,238,0,0" Width="140" Opacity="0.75" Background="#FF20224A" Foreground="#FFF7F5F5" Style="{DynamicResource SmartLable}"/>
+
     </Grid>
 </Page>

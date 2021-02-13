@@ -53,7 +53,6 @@ namespace _197167JokerNEA
 			return Game.SMALLBLIND;
 		}
 
-
 		public string WritePlayer()
 		{
 			string result;
@@ -83,6 +82,8 @@ namespace _197167JokerNEA
 				return LastDecision;
 			}
 			Thread.Sleep(5000);
+			if (Stack == 0)
+				return BetDecision.Call;
 			var rnd = new Random();
 			int decision = rnd.Next(0, 100);
 

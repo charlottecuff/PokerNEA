@@ -137,41 +137,38 @@ namespace _197167JokerNEA
 			}
 		}
 
-		public void DisplayPlayerStack()
-		{
-			//TODO: display palyer stack
-		}
+		
 
 		public void DisplayPlayerStake()
 		{
 			if (Game.Instance.table.GetSeat(0).Player!=null)
-				Player1TextBox.Text = $"Stack: {Game.Instance.table.GetSeat(0).Player.Stack}\n Stake: {Game.Instance.table.GetSeat(0).Player.Stake}";
+				Player1Stats_Lable.Content = $"{Game.Instance.table.GetSeat(0).Player.name}\nStack: {Game.Instance.table.GetSeat(0).Player.Stack}\n Stake: {Game.Instance.table.GetSeat(0).Player.Stake}\n {Game.Instance.table.GetSeat(0).Player.LastDecision}";
 			
 			if (Game.Instance.table.GetSeat(1).Player != null)
-				Player2TextBox.Text=$"Stack: {Game.Instance.table.GetSeat(1).Player.Stack}\nStake: {Game.Instance.table.GetSeat(1).Player.Stake}";
+				Player2Stats_Lable.Content = $"{Game.Instance.table.GetSeat(1).Player.name}\nStack: {Game.Instance.table.GetSeat(1).Player.Stack}\nStake: {Game.Instance.table.GetSeat(1).Player.Stake}\n {Game.Instance.table.GetSeat(1).Player.LastDecision}";
 
 			if (Game.Instance.table.GetSeat(2).Player != null)
-				Player3TextBox.Text=$"Stack: {Game.Instance.table.GetSeat(2).Player.Stack}\nStake: {Game.Instance.table.GetSeat(2).Player.Stake}";
+				Player3Stats_Lable.Content = $"{Game.Instance.table.GetSeat(2).Player.name}\nStack: {Game.Instance.table.GetSeat(2).Player.Stack}\nStake: {Game.Instance.table.GetSeat(2).Player.Stake}\n{Game.Instance.table.GetSeat(2).Player.LastDecision}";
 
 			if (Game.Instance.table.GetSeat(3).Player != null)
-				Player4TextBox.Text=$"Stack: {Game.Instance.table.GetSeat(3).Player.Stack}\nStake: {Game.Instance.table.GetSeat(3).Player.Stake}";
+				Player4Stats_Lable.Content = $"{Game.Instance.table.GetSeat(3).Player.name}\nStack: {Game.Instance.table.GetSeat(3).Player.Stack}\nStake: {Game.Instance.table.GetSeat(3).Player.Stake}\n{Game.Instance.table.GetSeat(3).Player.LastDecision}";
 
 			if (Game.Instance.table.GetSeat(4).Player != null)
-				Player5TextBox.Text=$"Stack: {Game.Instance.table.GetSeat(4).Player.Stack}\nStake: {Game.Instance.table.GetSeat(4).Player.Stake}";
+				Player5Stats_Lable.Content=$"{Game.Instance.table.GetSeat(4).Player.name}\nStack: {Game.Instance.table.GetSeat(4).Player.Stack}\nStake: {Game.Instance.table.GetSeat(4).Player.Stake}\n{Game.Instance.table.GetSeat(4).Player.LastDecision}";
 		}
 
 		public void DisplayFoldedPlayers()
 		{
 			if (Game.Instance.table.GetSeat(0).Player.folded)
-				Player1TextBox.Text = "FOLDED";
+				Player1Stats_Lable.Content = "FOLDED";
 			if (Game.Instance.table.GetSeat(1).Player.folded)
-				Player2TextBox.Text = "FOLDED";
+				Player2Stats_Lable.Content = "FOLDED";
 			if (Game.Instance.table.GetSeat(2).Player.folded)
-				Player3TextBox.Text = "FOLDED";
+				Player3Stats_Lable.Content = "FOLDED";
 			if (Game.Instance.table.GetSeat(3).Player.folded)
-				Player4TextBox.Text = "FOLDED";
+				Player4Stats_Lable.Content = "FOLDED";
 			if (Game.Instance.table.GetSeat(4).Player.folded)
-				Player5TextBox.Text = "FOLDED";
+				Player5Stats_Lable.Content = "FOLDED";
 			
 		}
 
@@ -265,8 +262,9 @@ namespace _197167JokerNEA
 			
 			if (Game.Instance.Winner != null)
 			{
+				 
 				WinningPlayer_TextBox.Visibility = Visibility.Visible;
-				WinningPlayer_TextBox.Text = $"{Game.Instance.Winner} is the winner!!!";
+				WinningPlayer_TextBox.Text = $"{Game.Instance.Winner.name} is the winner!!!";
 			}
 				
 		}

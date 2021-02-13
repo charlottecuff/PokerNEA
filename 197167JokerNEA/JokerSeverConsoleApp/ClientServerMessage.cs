@@ -55,7 +55,7 @@ namespace _197167JokerNEA
 	{
 		public GameStateUpdateNotificationMessage()
 		{
-			Type = ClientServerMessage.MessageType.JoinRequestAccepted;
+			Type = ClientServerMessage.MessageType.GameStateUpdateNotification;
 
 		}
 
@@ -66,7 +66,7 @@ namespace _197167JokerNEA
 	{
 		public RequestGameStateMessage()
 		{
-			Type = ClientServerMessage.MessageType.JoinRequestAccepted;
+			Type = ClientServerMessage.MessageType.RequestGameState;
 
 		}
 
@@ -82,6 +82,8 @@ namespace _197167JokerNEA
 		}
 
 		public int GameID { get; set; }
+
+		public Player Winner { get; set; }
 
 		public Table Table { get; set; }
 
