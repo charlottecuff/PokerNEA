@@ -89,9 +89,11 @@ namespace _197167JokerNEA
 				}
 			}
 			Game.Instance.Winner = winningPlayer;
-			if(winningPlayer != null)
+			
+			if (winningPlayer != null)
 			{
 				gameResult = $"{winningPlayer.name} has won the game!!!";
+				Game.Instance.GivePlayerWinnings();
 			}
 			else
 			{

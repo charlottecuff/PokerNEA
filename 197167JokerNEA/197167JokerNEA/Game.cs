@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Threading;
 
 namespace _197167JokerNEA
 {
@@ -42,30 +43,75 @@ namespace _197167JokerNEA
 
 		public void PlayGame()
 		{
-			dealer.Shuffle();
-			GameChanged(this, e);
-			dealer.SmallBlind();
-			GameChanged(this, e);
-			dealer.Blind();
-			GameChanged(this, e);
-			dealer.OpeningDeal();
-			GameChanged(this, e);
-			dealer.RoundOfBets(1,BLIND);
-			GameChanged(this, e);
-			dealer.TheFlop();
-			GameChanged(this, e);
-			dealer.RoundOfBets(2,0);
-			GameChanged(this, e);
-			dealer.TheTurn();
-			GameChanged(this, e);
-			dealer.RoundOfBets(3,0);
-			GameChanged(this, e);
-			dealer.TheRiver();
-			GameChanged(this, e);
-			dealer.RoundOfBets(4,0);
-			GameChanged(this, e);
-			dealer.DeclareWinner();
-			GameChanged(this, e);
+			do
+			{
+				dealer.Shuffle();
+				GameChanged(this, e);
+				dealer.SmallBlind();
+				GameChanged(this, e);
+				dealer.Blind();
+				GameChanged(this, e);
+				dealer.OpeningDeal();
+				GameChanged(this, e);
+				dealer.RoundOfBets(1, BLIND);
+				GameChanged(this, e);
+				dealer.TheFlop();
+				GameChanged(this, e);
+				dealer.RoundOfBets(2, 0);
+				GameChanged(this, e);
+				dealer.TheTurn();
+				GameChanged(this, e);
+				dealer.RoundOfBets(3, 0);
+				GameChanged(this, e);
+				dealer.TheRiver();
+				GameChanged(this, e);
+				dealer.RoundOfBets(4, 0);
+				GameChanged(this, e);
+				dealer.DeclareWinner();
+				GameChanged(this, e);
+				Thread.Sleep(5000);
+				RestartGame();
+				GameChanged(this, e);
+			} while (PlayersInGame() > 1);
+			
+		}
+
+		public void RestartGame()
+		{
+			for (int i = 0; i < table.NumSeats(); i++)
+			{
+				if(table.GetSeat(i).Player!=null)
+				{
+					table.GetSeat(i).Player.cards.Clear();
+					table.GetSeat(i).Player.folded = false;
+					if (table.GetSeat(i).Player.Stack < 1)
+					{
+						if (table.GetSeat(i).Player.PlayerID == 0)
+						{
+							table.GetSeat(i).Player = null;
+
+						}
+					}
+				}
+				
+			}
+			Winner = null;
+			table.CommuntityCards.Clear();
+		}
+
+		public void GivePlayerWinnings()
+		{
+			if(Winner != null)
+			{
+				for (int i = 0; i < table.NumSeats(); i++)
+				{
+					if (table.GetSeat(i).Player != null)
+					{
+						Winner.Stack += table.GetSeat(i).Player.Stake;
+						table.GetSeat(i).Player.Stake = 0;
+					}
+				}
+			}
 		}
 
 		public Player GetPlayer(int playerIndex)
@@ -85,7 +131,6 @@ namespace _197167JokerNEA
 				
 			}
 			return null;
-			
 		}
 
 		public void NotifyGameChanged()

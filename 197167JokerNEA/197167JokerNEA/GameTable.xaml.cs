@@ -69,25 +69,66 @@ namespace _197167JokerNEA
 					SetCommunityCard(2, communityCards[1]);
 					SetCommunityCard(3, communityCards[2]);
 				}
-				if (communityCards.Count() == 4)
+				else
+				{
+					SetCommunityCard(1, null);
+					SetCommunityCard(2, null);
+					SetCommunityCard(3, null);
+				}
+				if (communityCards.Count() >3)
 				{
 					SetCommunityCard(4, communityCards[3]);
 				}
-				if (communityCards.Count() == 5)
+				else
+				{
+					SetCommunityCard(4, null);
+				}
+				if (communityCards.Count() >4)
 				{
 					SetCommunityCard(5, communityCards[4]);
 				}
-				if (Game.Instance.table.GetSeat(1).Player != null)
+				else
 				{
-					if (Game.Instance.table.GetSeat(0).Player.cards.Count() > 1)
-						DisplayOtherPlayerCards(1);
-					if (Game.Instance.table.GetSeat(1).Player.cards.Count() > 1)
-						DisplayOtherPlayerCards(2);
-					if (Game.Instance.table.GetSeat(3).Player.cards.Count() > 1)
-						DisplayOtherPlayerCards(4);
-					if (Game.Instance.table.GetSeat(4).Player.cards.Count() > 1)
-						DisplayOtherPlayerCards(5);
+					SetCommunityCard(5, null);
 				}
+				
+				if (Game.Instance.table.GetSeat(0).Player != null && Game.Instance.table.GetSeat(0).Player.cards.Count() > 1)
+				{
+					DisplayOtherPlayerCards(1);
+				}
+				else
+				{
+					Player1Card1.Visibility = Visibility.Hidden;
+					Player1Card2.Visibility = Visibility.Hidden;
+				}
+				if (Game.Instance.table.GetSeat(0).Player != null && Game.Instance.table.GetSeat(1).Player.cards.Count() > 1)
+				{
+					DisplayOtherPlayerCards(2);
+				}
+				else
+				{
+					Player2Card2.Visibility = Visibility.Hidden;
+					Player2Card2.Visibility = Visibility.Hidden;
+				}
+				if (Game.Instance.table.GetSeat(0).Player != null && Game.Instance.table.GetSeat(3).Player.cards.Count() > 1)
+				{
+					DisplayOtherPlayerCards(4);
+				}	
+				else
+				{
+					Player4Card1.Visibility = Visibility.Hidden;
+					Player4Card2.Visibility = Visibility.Hidden;
+				}
+				if (Game.Instance.table.GetSeat(0).Player != null && Game.Instance.table.GetSeat(4).Player.cards.Count() > 1)
+				{
+					DisplayOtherPlayerCards(5);
+				}	
+				else
+				{
+					Player5Card1.Visibility = Visibility.Hidden;
+					Player5Card2.Visibility = Visibility.Hidden;
+				}
+				
 
 				if (playerHand.Count()> 1)
 				{
@@ -100,8 +141,13 @@ namespace _197167JokerNEA
 
 		public void SetCommunityCard(int index, Card card)
 		{
-			string imageName = card.ImageName();
-			ImageSource isource = (ImageSource)Resources[imageName];
+			ImageSource isource = null;
+			if (card !=null)
+			{
+				string imageName = card.ImageName();
+				isource = (ImageSource)Resources[imageName];
+			}
+
 
 			switch (index)
 			{
@@ -159,15 +205,15 @@ namespace _197167JokerNEA
 
 		public void DisplayFoldedPlayers()
 		{
-			if (Game.Instance.table.GetSeat(0).Player.folded)
+			if (Game.Instance.table.GetSeat(0).Player !=null && Game.Instance.table.GetSeat(0).Player.folded)
 				Player1Stats_Lable.Content = "FOLDED";
-			if (Game.Instance.table.GetSeat(1).Player.folded)
+			if (Game.Instance.table.GetSeat(1).Player != null && Game.Instance.table.GetSeat(1).Player.folded)
 				Player2Stats_Lable.Content = "FOLDED";
-			if (Game.Instance.table.GetSeat(2).Player.folded)
+			if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.folded)
 				Player3Stats_Lable.Content = "FOLDED";
-			if (Game.Instance.table.GetSeat(3).Player.folded)
+			if (Game.Instance.table.GetSeat(3).Player != null && Game.Instance.table.GetSeat(3).Player.folded)
 				Player4Stats_Lable.Content = "FOLDED";
-			if (Game.Instance.table.GetSeat(4).Player.folded)
+			if (Game.Instance.table.GetSeat(4).Player != null&& Game.Instance.table.GetSeat(4).Player.folded)
 				Player5Stats_Lable.Content = "FOLDED";
 			
 		}
