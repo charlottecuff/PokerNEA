@@ -386,8 +386,9 @@
             Background="#919191"
             FontSize="24"
             Foreground="Black"
+           
             Style="{DynamicResource PlayerStatsTextBox}"
-            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="230" Margin="387,437,0,0" Opacity="0.5" TextChanged="WinningPlayer_TextBox_TextChanged" Visibility="Hidden" />
+            HorizontalAlignment="Left" Height="36" TextWrapping="Wrap"  VerticalAlignment="Top" Width="269" Margin="364,437,0,0" Opacity="0.5" TextChanged="WinningPlayer_TextBox_TextChanged" Visibility="Hidden" />
         <Label x:Name="Player5Stats_Lable" FontFamily="open sans" HorizontalAlignment="Left" VerticalAlignment="Top" Height="66" Margin="33,238,0,0" Width="140" Opacity="0.75" Background="#FF20224A" Foreground="#FFF7F5F5" Style="{DynamicResource SmartLable}"/>
         <Label x:Name="Player4Stats_Lable" FontFamily="open sans" HorizontalAlignment="Left" VerticalAlignment="Top" Height="66" Margin="33,516,0,0" Width="140" Opacity="0.75" Background="#FF20224A" Foreground="#FFF7F5F5" Style="{DynamicResource SmartLable}"/>
         <Label x:Name="Player3Stats_Lable" FontFamily="open sans" HorizontalAlignment="Left" VerticalAlignment="Top" Height="66" Margin="454,606,0,0" Width="140" Opacity="0.75" Background="#FF20224A" Foreground="#FFF7F5F5" Style="{DynamicResource SmartLable}"/>
