@@ -69,7 +69,7 @@ namespace _197167JokerNEA
 				GameChanged(this, e);
 				dealer.DeclareWinner();
 				GameChanged(this, e);
-				Thread.Sleep(5000);
+				Thread.Sleep(5*(Dealer.SLEEP_TIME));
 				RestartGame();
 				GameChanged(this, e);
 			} while (PlayersInGame() > 1);
@@ -97,6 +97,7 @@ namespace _197167JokerNEA
 			}
 			Winner = null;
 			table.CommuntityCards.Clear();
+			dealer.deck.CreateDeck();
 		}
 
 		public void GivePlayerWinnings()

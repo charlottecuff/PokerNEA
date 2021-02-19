@@ -11,8 +11,9 @@ namespace _197167JokerNEA
 		private List<Card> deck = new List<Card> { };
 		private Random rnd = new Random();
 
-		private void CreateDeck()
+		public void CreateDeck()
 		{
+			deck.Clear();
 			//found a short cut from stackoverflow 
 			foreach(Card.CardSuit suit in Enum.GetValues(typeof(Card.CardSuit)))
 			{

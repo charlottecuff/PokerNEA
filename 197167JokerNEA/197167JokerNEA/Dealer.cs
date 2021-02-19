@@ -6,8 +6,12 @@ using System.Threading;
 
 namespace _197167JokerNEA
 {
+
+	
 	public class Dealer
 	{
+		public const int SLEEP_TIME = 1000;
+
 		public Deck deck = new Deck();
 		private Game game = null;
 
@@ -63,7 +67,7 @@ namespace _197167JokerNEA
 				{
 					game.table.GetSeat(seatIndex).Player.DealCard(deck.DealCard());
 					game.table.GetSeat(seatIndex).Player.DealCard(deck.DealCard());
-					Thread.Sleep(2000);
+					Thread.Sleep(SLEEP_TIME);
 					game.NotifyGameChanged();
 				}
 			}
