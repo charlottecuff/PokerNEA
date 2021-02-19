@@ -112,6 +112,7 @@ namespace JokerSeverConsoleApp
 							if (foundPlayer != null)
 							{
 								foundPlayer.LastDecision = sendUserResponseMessage.BetDecision;
+								foundPlayer.responseReceived = true;
 							}
 							break;
 						default:

@@ -58,7 +58,13 @@ namespace _197167JokerNEA
 			{
 				string potString = Game.Instance.table.CalcPot().ToString();
 				PotTextBox.Text = $"{potString}";
-				DisplayPlayerStake();
+				if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.folded)
+				{
+					FoldButton.Visibility = Visibility.Hidden;
+					CallButton.Visibility = Visibility.Hidden;
+					RasieButton.Visibility = Visibility.Hidden;
+				}
+				DisplayPlayerInfo();
 				DisplayFoldedPlayers();
 				DisplayWinner();
 				List<Card> communityCards = Game.Instance.table.CommuntityCards;
@@ -94,47 +100,46 @@ namespace _197167JokerNEA
 				
 				if (Game.Instance.table.GetSeat(0).Player != null && Game.Instance.table.GetSeat(0).Player.cards.Count() > 1)
 				{
-					DisplayOtherPlayerCards(1);
+					DisplayOtherPlayerCards(1, true);
 				}
 				else
 				{
-					Player1Card1.Visibility = Visibility.Hidden;
-					Player1Card2.Visibility = Visibility.Hidden;
+					DisplayOtherPlayerCards(1, false);
 				}
-				if (Game.Instance.table.GetSeat(0).Player != null && Game.Instance.table.GetSeat(1).Player.cards.Count() > 1)
+				if (Game.Instance.table.GetSeat(1).Player != null && Game.Instance.table.GetSeat(1).Player.cards.Count() > 1)
 				{
-					DisplayOtherPlayerCards(2);
+					DisplayOtherPlayerCards(2, true);
 				}
 				else
 				{
-					Player2Card2.Visibility = Visibility.Hidden;
-					Player2Card2.Visibility = Visibility.Hidden;
+					DisplayOtherPlayerCards(2, false);
 				}
-				if (Game.Instance.table.GetSeat(0).Player != null && Game.Instance.table.GetSeat(3).Player.cards.Count() > 1)
+				if (Game.Instance.table.GetSeat(3).Player != null && Game.Instance.table.GetSeat(3).Player.cards.Count() > 1)
 				{
-					DisplayOtherPlayerCards(4);
+					DisplayOtherPlayerCards(4, true);
 				}	
 				else
 				{
-					Player4Card1.Visibility = Visibility.Hidden;
-					Player4Card2.Visibility = Visibility.Hidden;
+					DisplayOtherPlayerCards(4, false);
 				}
-				if (Game.Instance.table.GetSeat(0).Player != null && Game.Instance.table.GetSeat(4).Player.cards.Count() > 1)
+				if (Game.Instance.table.GetSeat(4).Player != null && Game.Instance.table.GetSeat(4).Player.cards.Count() > 1)
 				{
-					DisplayOtherPlayerCards(5);
+					DisplayOtherPlayerCards(5, true);
 				}	
 				else
 				{
-					Player5Card1.Visibility = Visibility.Hidden;
-					Player5Card2.Visibility = Visibility.Hidden;
+					DisplayOtherPlayerCards(5, false);
 				}
 				
-
-				if (playerHand.Count()> 1)
-				{
-					DisplayPlayerCards(1, playerHand[0]);
-					DisplayPlayerCards(2, playerHand[1]);
-				}
+				if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.cards.Count() > 0)
+					DisplayUserCards(1, playerHand[0]);
+				else
+					DisplayUserCards(1,null);
+				if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.cards.Count() > 1)
+					DisplayUserCards(2, playerHand[1]);
+				else
+					DisplayUserCards(2, null);
+				
 			});
 			
 		}
@@ -169,23 +174,23 @@ namespace _197167JokerNEA
 			}
 		}
 			
-		public void DisplayPlayerCards(int index, Card card)
+		public void DisplayUserCards(int index, Card card)
 		{
-			string imageName = card.ImageName();
+			ImageSource cardImage = null;
+			if (card != null)
+				cardImage = (ImageSource)Resources[card.ImageName()];
 			switch (index)
 			{
 				case 1:
-					playerCard1.Source = (ImageSource)Resources[imageName];
+					playerCard1.Source = cardImage;
 					break;
 				case 2:
-					playerCard2.Source = (ImageSource)Resources[imageName];
+					playerCard2.Source = cardImage;
 					break;
 			}
 		}
 
-		
-
-		public void DisplayPlayerStake()
+		public void DisplayPlayerInfo()
 		{
 			if (Game.Instance.table.GetSeat(0).Player!=null)
 				Player1Stats_Lable.Content = $"{Game.Instance.table.GetSeat(0).Player.name}\nStack: {Game.Instance.table.GetSeat(0).Player.Stack}\n Stake: {Game.Instance.table.GetSeat(0).Player.Stake}\n {Game.Instance.table.GetSeat(0).Player.LastDecision}";
@@ -206,44 +211,48 @@ namespace _197167JokerNEA
 		public void DisplayFoldedPlayers()
 		{
 			if (Game.Instance.table.GetSeat(0).Player !=null && Game.Instance.table.GetSeat(0).Player.folded)
-				Player1Stats_Lable.Content = "FOLDED";
+				Player1Stats_Lable.Content = $"{Game.Instance.table.GetSeat(0).Player.name}\nStack: {Game.Instance.table.GetSeat(0).Player.Stack}\n\nFOLDED";
 			if (Game.Instance.table.GetSeat(1).Player != null && Game.Instance.table.GetSeat(1).Player.folded)
-				Player2Stats_Lable.Content = "FOLDED";
+				Player2Stats_Lable.Content = $"{Game.Instance.table.GetSeat(1).Player.name}\nStack: {Game.Instance.table.GetSeat(1).Player.Stack}\n\nFOLDED";
 			if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.folded)
-				Player3Stats_Lable.Content = "FOLDED";
+				Player3Stats_Lable.Content = $"{Game.Instance.table.GetSeat(2).Player.name}\nStack: {Game.Instance.table.GetSeat(2).Player.Stack}\n\nFOLDED";
 			if (Game.Instance.table.GetSeat(3).Player != null && Game.Instance.table.GetSeat(3).Player.folded)
-				Player4Stats_Lable.Content = "FOLDED";
+				Player4Stats_Lable.Content = $"{Game.Instance.table.GetSeat(3).Player.name}\nStack: {Game.Instance.table.GetSeat(3).Player.Stack}\n\nFOLDED";
 			if (Game.Instance.table.GetSeat(4).Player != null&& Game.Instance.table.GetSeat(4).Player.folded)
-				Player5Stats_Lable.Content = "FOLDED";
+				Player5Stats_Lable.Content = $"{Game.Instance.table.GetSeat(4).Player.name}\nStack: {Game.Instance.table.GetSeat(4).Player.Stack}\n\nFOLDED"; 
 			
 		}
 
-		public void DisplayOtherPlayerCards(int index)
+		public void DisplayOtherPlayerCards(int index, bool visible)
 		{
+			Visibility visibility = Visibility.Hidden;
+			if (visible)
+				visibility = Visibility.Visible;
 			Application.Current.Dispatcher.Invoke(() =>
 			{
 				switch (index)
 				{
 					case 1:
-						Player1Card1.Visibility = Visibility.Visible;
-						Player1Card2.Visibility = Visibility.Visible;
+						Player1Card1.Visibility = visibility;
+						Player1Card2.Visibility = visibility;
 						break;
 					case 2:
-						Player2Card1.Visibility = Visibility.Visible;
-						Player2Card2.Visibility = Visibility.Visible;
+						Player2Card1.Visibility = visibility;
+						Player2Card2.Visibility = visibility;
 						break;
 					case 4:
-						Player4Card1.Visibility = Visibility.Visible;
-						Player4Card2.Visibility = Visibility.Visible;
+						Player4Card1.Visibility = visibility;
+						Player4Card2.Visibility = visibility;
 						break;
 					case 5:
-						Player5Card1.Visibility = Visibility.Visible;
-						Player5Card2.Visibility = Visibility.Visible;
+						Player5Card1.Visibility = visibility;
+						Player5Card2.Visibility = visibility;
 						break;
 
 				}
 			});
 		}
+
 		public void ShowPlayerTurn(string player)
 		{
 			Application.Current.Dispatcher.Invoke(() =>
@@ -267,8 +276,6 @@ namespace _197167JokerNEA
 			
 			
 		}
-
-		
 
 		public void PotTextBox_TextChanged(object sender, TextChangedEventArgs e)
 		{
@@ -310,9 +317,12 @@ namespace _197167JokerNEA
 			{
 				 
 				WinningPlayer_TextBox.Visibility = Visibility.Visible;
-				WinningPlayer_TextBox.Text = $"{Game.Instance.Winner.name} is the winner!!!";
+				WinningPlayer_TextBox.Text = $"{Game.Instance.Winner.name} is the winner!";
 			}
-				
+			else
+			{
+				WinningPlayer_TextBox.Visibility = Visibility.Hidden;
+			}
 		}
 
 		private void WinningPlayer_TextBox_TextChanged(object sender, TextChangedEventArgs e)

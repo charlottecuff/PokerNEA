@@ -12,15 +12,16 @@ namespace _197167JokerNEA
 	{
 		public enum BetDecision {Call, Raise, Fold, AllIn };
 		public List<Card> cards { get; set; } = new List<Card>();
+
 		public string name { get; set; } = null;
-
 		public int PlayerID { get; set; } 
-
 		public bool folded { get; set; } = false;
 		public int Stack { get; set; } = 100;
 		public int Stake { get; set; } = 0;
-
 		public BetDecision LastDecision { get; set; }
+
+		public bool responseReceived = false;
+
 		public Player(string name)
 		{
 			this.name = name;
@@ -77,23 +78,32 @@ namespace _197167JokerNEA
 			if (PlayerID > 0)
 			{
 				LastDecision = BetDecision.Fold;
+				responseReceived = false;
 				Game.Instance.NotifyPlayerTurn();
-				Thread.Sleep(10000);
+				int count = 0;
+				do
+				{
+					Thread.Sleep(1000);
+					count++;
+				} while (responseReceived == false && count <10);
+				
 				return LastDecision;
 			}
-			Thread.Sleep(5000);
+			Thread.Sleep(Dealer.SLEEP_TIME);
 			if (Stack == 0)
 				return BetDecision.Call;
 			var rnd = new Random();
 			int decision = rnd.Next(0, 100);
 
+			LastDecision = BetDecision.Call;
 			if (decision < 10)
-				return BetDecision.Fold;
-			if (decision > 97)
-				return BetDecision.AllIn;
-			if (decision > 80)
-				return BetDecision.Raise;
-			return BetDecision.Call;
+				LastDecision = BetDecision.Fold;
+			else if (decision > 97)
+				LastDecision = BetDecision.AllIn;
+			else if (decision > 80)
+				LastDecision = BetDecision.Raise;
+
+			return LastDecision;
 		}
 
 		public void Fold()
