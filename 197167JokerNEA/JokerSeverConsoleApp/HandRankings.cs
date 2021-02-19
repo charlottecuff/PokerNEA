@@ -78,7 +78,7 @@ namespace _197167JokerNEA
 
 		static public List<Card> FindBestHand(List<Card> communityCards,List<Card> playerCards)
 		{
-			HandRanks bestRank = FindRank(communityCards);
+			HandRanks bestRank = FindRank(new List<Card>(communityCards));
 			List<Card> bestHand = new List<Card>(communityCards);
 			
 			for(int i=0; i <communityCards.Count();i++)
