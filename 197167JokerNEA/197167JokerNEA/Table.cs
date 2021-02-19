@@ -80,14 +80,17 @@ namespace _197167JokerNEA
 		public List<Card> GetPlayerHand(int accountID)
 		{
 			List<Card> playerHand = new List<Card>();
-			for(int i=0;i<Game.Instance.PlayersInGame();i++)
+			for(int i=0;i<Game.Instance.table.NumSeats();i++)
 			{
-				Player player = Game.Instance.GetPlayer(i);
-				int ID = player.PlayerID;
-				if (player!=null && accountID == player.PlayerID)
+				Player player = Game.Instance.table.GetSeat(i).Player;
+
+				if (player != null)
 				{
-					playerHand = Game.Instance.GetPlayer(i).cards;
-					break;
+					if (accountID == player.PlayerID)
+					{
+						playerHand = player.cards;
+						break;
+					}
 				}
 			}
 			return playerHand;
