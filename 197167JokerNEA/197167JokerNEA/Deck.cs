@@ -39,6 +39,7 @@ namespace _197167JokerNEA
 				deck.RemoveAt(index);
 			}
 			deck = shuffledCards;
+			FileLogger.Instance.Log(shuffledCards.ToString());
 		}
 
 		public string WriteDeck()

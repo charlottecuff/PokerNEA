@@ -21,6 +21,8 @@ namespace _197167JokerNEA
 			SendUserResponse,
 			UserQuit,
 			ServerQuit,
+			CreateUserRequest,
+			CreateUserResponse,
 		}
 
 		public MessageType Type { get; set; }
@@ -100,6 +102,40 @@ namespace _197167JokerNEA
 
 		public int AccountNum { get; set; }
 
+	}
+
+	class CreateUserRequestMessage : ClientServerMessage
+	{
+		public CreateUserRequestMessage()
+		{
+			Type = ClientServerMessage.MessageType.CreateUserRequest;
+
+		}
+
+		public String Username { get; set; }
+		public String Password { get; set; }
+		public String Email { get; set; }
+
+	}
+	class CreateUserResponseMessage : ClientServerMessage
+	{
+		enum CreateUserResult
+		{
+			Success,
+			UsernameAlreadyExist,
+			AccountAlreadyExist,
+			PasswordToWeak,
+			PasswordDontMatch
+		}
+
+		public CreateUserResponseMessage()
+		{
+			Type = ClientServerMessage.MessageType.CreateUserResponse;
+
+		}
+
+		public String Email { get; set; }
+		
 	}
 
 	class SendUserResponseMessage : ClientServerMessage
