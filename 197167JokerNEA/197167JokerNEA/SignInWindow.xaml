@@ -233,11 +233,11 @@
 
             </Border>
             <Label Content="Username"
-                    Foreground="#ff7575"
+                    Foreground=" #330000"
                    FontSize="20"
                    FontWeight="Bold" Margin="400,-360,300,0" />
             <Label Content="Password"
-                    Foreground="#ff7575"
+                    Foreground=" #330000"
                    FontSize="20"
                    FontWeight="Bold" Margin="400,-278,300,0"/>
 
@@ -252,8 +252,8 @@
                    Text="Sign In" 
                    VerticalAlignment="Top"
                    FontSize="50"
-                   Foreground="#ff7575"
-                   FontWeight="Bold"/>
+                   Foreground=" #330000"
+                    FontWeight="Bold" FontFamily="Segoe UI Black"/>
         <Button x:Name="BackButton"
                 Content="&lt;"
                 FontSize="42"
@@ -265,7 +265,7 @@
                 Foreground="Crimson" Style="{DynamicResource CircleButton}"
                 Click="BackButton_Click" Height="93" RenderTransformOrigin="0.493,0.262" VerticalAlignment="Top" FontStretch="Condensed" FontStyle="Italic"/>
         <TextBox x:Name="PasswordTextBox"
-                 Background="#ff7575"
+                 Background="#ffffff"
                  Tag="Username"
                  FontSize="26"
                  TextAlignment="Center" 
@@ -273,7 +273,7 @@
                  Style="{DynamicResource SmartRoundedTextBox}" TextChanged="PasswordTextBox_TextChanged" Height="40" Width="328" VerticalAlignment="Top"/>
         <TextBox x:Name="UserNameTextBox"
                  Tag="Username"
-                 Background="#ff7575"
+                 Background="#ffffff"
                  FontSize="26"
                  TextAlignment="Center" 
                  Margin="390,261,302,275" 
@@ -289,7 +289,8 @@
             Height="48"
             FontSize="20"
             FontFamily="Open Sans"
-            Background="#207073"
+            Foreground="White"
+            Background="#330000"
             FontWeight="DemiBold" Click="ValidateUserButton_Click" Style="{DynamicResource RoundedDoneButtonSignIn}"
             />
         <Label Content="JOKER"

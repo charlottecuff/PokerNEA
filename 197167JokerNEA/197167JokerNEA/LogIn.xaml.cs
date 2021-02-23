@@ -47,9 +47,9 @@ namespace _197167JokerNEA
 
 		private void SignUpButton_Click(object sender, RoutedEventArgs e)
 		{
-			SignInWindow signInWindow = new SignInWindow();
+			SignIn signUpWindow = new SignIn();
 			this.Hide();
-			signInWindow.Show();
+			signUpWindow.Show();
 			this.Close();
 		}
 

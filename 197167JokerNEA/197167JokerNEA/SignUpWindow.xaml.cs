@@ -23,5 +23,10 @@ namespace _197167JokerNEA
 		{
 			InitializeComponent();
 		}
+
+		private void EmailSignUp_TextBox_TextChanged(object sender, TextChangedEventArgs e)
+		{
+
+		}
 	}
 }
