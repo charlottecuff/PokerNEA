@@ -42,11 +42,137 @@
         <Label Content="CHIPS" 
                HorizontalAlignment="Left"
                VerticalAlignment="Top"
-               Margin="815,48,-329,0"
+               Margin="597,121,-111,0"
                Foreground="White"
                FontFamily="Open Sans"
                FontSize="20" Width="70"
                FontWeight="DemiBold"/>
+        <Label
+             FontFamily="Open Sans"
+            x:Name="username_Lable"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="597,84,-402,0"
+            Foreground="AntiqueWhite"
+            FontSize="26" Width="361" Height="30">
+
+        </Label>
+        <Button 
+            Content="Buy More Chips" 
+            Margin="597,250,-222,413"
+            RenderTransformOrigin="-0.348,0.364" Click="Button_Click_1"/>
+        <Label
+            Content=""
+            FontFamily="Open Sans"
+            x:Name="userChips_Lable"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="688,119,-402,0"
+            Foreground="AntiqueWhite"
+            FontSize="26" Width="270" Height="36"/>
+        <Label
+            x:Name="CardName_Lable"
+            FontWeight="ExtraLight"
+             FontFamily="Open Sans"
+            Content="NAME"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="597,304,-147,0"
+            Foreground="AntiqueWhite"
+            FontSize="18" Width="106" Height="30"
+            Visibility="Hidden"/>
+        <Label
+            x:Name="CardNum_Lable"
+            FontWeight="ExtraLight"
+             FontFamily="Open Sans"
+            Content="NUMBER"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="597,378,-147,0"
+            Foreground="AntiqueWhite"
+            FontSize="18" Width="106" Height="30"
+            Visibility="Hidden"/>
+
+        <Label
+            x:Name="ExpiryDate_Lable"
+            FontWeight="ExtraLight"
+             FontFamily="Open Sans"
+            Content="EXPIRY DATE"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="597,453,-147,0"
+            Foreground="AntiqueWhite"
+            FontSize="18" Width="106" Height="30"
+            Visibility="Hidden"/>
+        <Label
+            x:Name="CVV_Lable"
+            FontWeight="ExtraLight"
+             FontFamily="Open Sans"
+            Content="CVV"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="828,453,-378,0"
+            Foreground="AntiqueWhite"
+            FontSize="18" Width="106" Height="30"
+            Visibility="Hidden"/>
+
+        <TextBox
+             x:Name="UserCardNum_TextBox"
+            Background="#525252"
+            BorderThickness="0"
+            BorderBrush="Transparent"
+            FontFamily="Open Sans"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="597,408,-418,0"
+            Foreground="AntiqueWhite"
+            FontSize="26" Width="377" Height="36"
+            Visibility="Hidden"/>
+        <TextBox
+             x:Name="UserCardName_TextBox"
+            Background="#525252"
+            FontFamily="Open Sans"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            BorderBrush="#525252"
+            Margin="597,335,-418,0"
+            Foreground="AntiqueWhite"
+            FontSize="26" Width="377" Height="36"
+            Visibility="Hidden"/>
+        <TextBox
+             x:Name="UserExpiryDate_TextBox"
+            Background="#525252"
+             BorderBrush="#525252"
+            FontFamily="Open Sans"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="597,480,-239,0"
+            Foreground="AntiqueWhite"
+            FontSize="26" Width="198" Height="36"
+            Visibility="Hidden"/>
+        <TextBox
+             x:Name="UserCVV_TextBox"
+            Background="#525252"
+             BorderBrush="#525252"
+            FontFamily="Open Sans"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="828,480,-418,0"
+            Foreground="AntiqueWhite"
+            FontSize="26" Width="146" Height="36"
+            Visibility="Hidden"/>
+        <Button 
+            Content="Cash in Chips" 
+            Margin="813,250,-438,413"
+            RenderTransformOrigin="-0.348,0.364" Click="Button_Click_1"/>
+        <Button
+            x:Name="ValidatePayment_Button"
+            Content="OK" 
+            Margin="874,534,-418,146"
+            RenderTransformOrigin="-0.348,0.364" Click="Button_Click_1"
+            Visibility="Hidden"/>
+
+
     </Grid>
 
 </Window>

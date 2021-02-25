@@ -30,5 +30,18 @@ namespace _197167JokerNEA
 			MainClientApp.Instance.ConnectToServer(MainClientApp.Instance.CurrentPlayer);
 			this.Content = GameTable.Instance;
 		}
+
+		private void Button_Click_1(object sender, RoutedEventArgs e)
+		{
+			UserCardName_TextBox.Visibility = Visibility.Visible;
+			UserCardNum_TextBox.Visibility = Visibility.Visible;
+			UserExpiryDate_TextBox.Visibility = Visibility.Visible;
+			UserCVV_TextBox.Visibility = Visibility.Visible;
+			CardName_Lable.Visibility = Visibility.Visible;
+			CardNum_Lable.Visibility = Visibility.Visible;
+			ExpiryDate_Lable.Visibility = Visibility.Visible;
+			CVV_Lable.Visibility = Visibility.Visible;
+			ValidatePayment_Button.Visibility = Visibility.Visible;
+		}
 	}
 }
