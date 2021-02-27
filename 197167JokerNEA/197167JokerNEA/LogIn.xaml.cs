@@ -38,6 +38,7 @@ namespace _197167JokerNEA
 
 		private void SignInButton_Click(object sender, RoutedEventArgs e)
 		{
+			MainClientApp.Instance.ConnectToServer(0);
 			SignInWindow signInWindow = new SignInWindow();
 			this.Hide();
 			signInWindow.Show();
@@ -47,49 +48,17 @@ namespace _197167JokerNEA
 
 		private void SignUpButton_Click(object sender, RoutedEventArgs e)
 		{
+			MainClientApp.Instance.ConnectToServer(0);
 			SignIn signUpWindow = new SignIn();
 			this.Hide();
 			signUpWindow.Show();
 			this.Close();
 		}
 
-		private void Button_Click(object sender, RoutedEventArgs e)
-		{
-		
-			//while (true)
-			//{
-			//	FileLogger.Instance.Log("Connecting to server");
-			//	string jsonString = JsonSerializer.Serialize(message);
-			//	try
-			//	{
-			//		int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
-			//		byte[] sendData = new byte[byteCount];
-			//		sendData = Encoding.ASCII.GetBytes(jsonString);
-
-			//		stream.Write(sendData, 0, sendData.Length);
-			//		FileLogger.Instance.Log("sending data to the server");
-					
-
-			//		StreamReader sr = new StreamReader(stream);
-			//		string response = sr.ReadLine();
-			//		FileLogger.Instance.Log(response);
-
-			//		Thread.Sleep(1000);
-			//	}
-			//	catch (Exception)
-			//	{
-			//		FileLogger.Instance.Log("Client Exception");
-			//		stream.Close();
-			//		client.Close();
-			//		break;
-			//	}
-
-			//}
-
-		}
-
+	
 		private void GuestButton_Click(object sender, RoutedEventArgs e)
 		{
+			MainClientApp.Instance.ConnectToServer(0);
 			CasinoWindow casinoWindow = new CasinoWindow();
 			this.Hide();
 			casinoWindow.Show();

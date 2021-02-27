@@ -12,6 +12,8 @@ namespace _197167JokerNEA
 
 		public enum MessageType
 		{
+			ConnectToServer,
+			ConnectionAccepted,
 			UserJoinRequest,
 			JoinRequestAccepted,
 			GameStateUpdateNotification,
@@ -28,6 +30,27 @@ namespace _197167JokerNEA
 		public MessageType Type { get; set; }
 		
 
+	}
+	class ConnectToServerMessage : ClientServerMessage
+	{
+		public ConnectToServerMessage()
+		{
+			Type = ClientServerMessage.MessageType.ConnectToServer;
+
+		}
+
+		public int DeviceID { get; set; }
+	}
+
+	class ConnectionAcceptedMessage : ClientServerMessage
+	{
+		public ConnectionAcceptedMessage()
+		{
+			Type = ClientServerMessage.MessageType.ConnectionAccepted;
+
+		}
+
+		public int DeviceID { get; set; }
 	}
 
 	class UserJoinRequestMessage : ClientServerMessage

@@ -188,7 +188,7 @@
         <Button Content="Done"
                 Foreground="White"
                 FontSize="16"
-                Background="#330000" Margin="458,536,351,71" Style="{DynamicResource SmartButton}"/>
+                Background="#330000" Margin="458,536,351,71" Style="{DynamicResource SmartButton}" Click="Button_Click"/>
 
 
     </Grid>

@@ -16,6 +16,7 @@ namespace _197167JokerNEA
 	class MainClientApp : GameListener
 	{
 		private Timer mainLoopTimer = null;
+		private bool connectedToServer = false;
 
 		TcpClient client = null;
 		NetworkStream stream = null;
@@ -39,10 +40,36 @@ namespace _197167JokerNEA
 			CurrentPlayer.NickName = "ccuff24";
 			CurrentPlayer.AccountID = 12345;
 		}
-		public bool ConnectToServer(AccountPlayer accountPlayer )
+
+		internal void JoinGame(AccountPlayer currentPlayer)
 		{
 			UserJoinRequestMessage message = new UserJoinRequestMessage();
-			message.AccountPlayer = accountPlayer;
+			message.AccountPlayer = currentPlayer;
+
+			FileLogger.Instance.Log("Attempting to join the game:");
+			string jsonString = JsonSerializer.Serialize(message);
+			int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
+			byte[] sendData = new byte[byteCount];
+			sendData = Encoding.ASCII.GetBytes(jsonString);
+
+			try
+			{
+				FileLogger.Instance.Log("sending data to the server");
+				stream.Write(sendData, 0, sendData.Length);
+			}
+			catch (Exception)
+			{
+				FileLogger.Instance.Log("Client Write Exception");
+			}
+		}
+
+		
+		public bool ConnectToServer(int userDeviceID )
+		{
+			if (connectedToServer)
+				return true;
+			ConnectToServerMessage message = new ConnectToServerMessage();
+			message.DeviceID = userDeviceID;
 
 			client = new TcpClient("127.0.0.1", 1302);
 			stream = client.GetStream();
@@ -54,8 +81,8 @@ namespace _197167JokerNEA
 			byte[] sendData = new byte[byteCount];
 			sendData = Encoding.ASCII.GetBytes(jsonString);
 
-			bool connected = false;
-			while (!connected)
+			
+			while (!connectedToServer)
 			{
 				try
 				{
@@ -74,13 +101,17 @@ namespace _197167JokerNEA
 				{
 					string response = sr.ReadLine();
 					FileLogger.Instance.Log("reply from server");
-					connected = true;
+					connectedToServer = true;
 					ClientServerMessage clientServerMessage = new ClientServerMessage();
 					clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(response);
 					ClientServerMessage.MessageType messageType = clientServerMessage.Type;
 
 					switch(messageType)
 					{
+
+						case ClientServerMessage.MessageType.ConnectionAccepted:
+							FileLogger.Instance.Log("ClientServerMessage.MessageType.ConnectionAccepted : " + response);
+							break;
 						case ClientServerMessage.MessageType.JoinRequestAccepted:
 							FileLogger.Instance.Log("ClientServerMessage.MessageType.JoinRequestAccepted : " + response);
 							break;
@@ -96,16 +127,18 @@ namespace _197167JokerNEA
 					client.Close();
 					break;
 				}
-				
+
 				Thread.Sleep(1000);
 			}
-			if (connected)
+			if (connectedToServer)
 			{
 				mainLoopTimer = new Timer(MainClientApp.MainClientLoop, null, 500, 500);
 				return true;
 			}
 			return false;
 		}
+
+
 		private static void MainClientLoop(object sourcee)
 		{
 			MainClientApp.Instance.mainLoopTimer.Change(Timeout.Infinite, Timeout.Infinite);

@@ -31,7 +31,12 @@ namespace _197167JokerNEA
 
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
-
+			
+			CasinoWindow casinoWindow = new CasinoWindow();
+			
+			casinoWindow.Show();
+			this.Hide();
+			this.Close();
 		}
 	}
 }

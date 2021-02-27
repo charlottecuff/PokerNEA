@@ -90,14 +90,24 @@ namespace JokerSeverConsoleApp
 					ClientServerMessage.MessageType messageType = clientServerMessage.Type;
 					switch (messageType)
 					{
+						case ClientServerMessage.MessageType.ConnectToServer:
+							ConnectToServerMessage connectToServerMessage = JsonSerializer.Deserialize<ConnectToServerMessage>(request);
+							Console.WriteLine("request recieved " + request);
+							Thread.Sleep(2000);
+							ConnectionAcceptedMessage connectionAcceptedMessage = new ConnectionAcceptedMessage();
+							connectionAcceptedMessage.DeviceID = connectToServerMessage.DeviceID;
+							string connectionAcceptedMessageJsonString = JsonSerializer.Serialize(connectionAcceptedMessage);
+							WriteStreamMessage(connectionAcceptedMessageJsonString);
+							FileLogger.Instance.Log("connected to the server...");
+							break;
 						case ClientServerMessage.MessageType.UserJoinRequest:
 							UserJoinRequestMessage userJoinRequestMessage = JsonSerializer.Deserialize<UserJoinRequestMessage>(request);
 							Console.WriteLine("request recieved " + request);
 							Thread.Sleep(2000);
-							JoinRequestAcceptedMessage acceptedMessage = new JoinRequestAcceptedMessage();
-							acceptedMessage.AccountNum = userJoinRequestMessage.AccountPlayer.AccountID;
-							string jsonString = JsonSerializer.Serialize(acceptedMessage);
-							WriteStreamMessage(jsonString);
+							JoinRequestAcceptedMessage joinRequestAcceptedMessage = new JoinRequestAcceptedMessage();
+							joinRequestAcceptedMessage.AccountNum = userJoinRequestMessage.AccountPlayer.AccountID;
+							string joinRequestAcceptionJsonString = JsonSerializer.Serialize(joinRequestAcceptedMessage);
+							WriteStreamMessage(joinRequestAcceptionJsonString);
 							FileLogger.Instance.Log("connected to the server...");
 							Player player = new Player(userJoinRequestMessage.AccountPlayer.NickName);
 							player.PlayerID = userJoinRequestMessage.AccountPlayer.AccountID;

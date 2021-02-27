@@ -26,8 +26,7 @@ namespace _197167JokerNEA
 
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
-			
-			MainClientApp.Instance.ConnectToServer(MainClientApp.Instance.CurrentPlayer);
+			MainClientApp.Instance.JoinGame(MainClientApp.Instance.CurrentPlayer);
 			this.Content = GameTable.Instance;
 		}
 
