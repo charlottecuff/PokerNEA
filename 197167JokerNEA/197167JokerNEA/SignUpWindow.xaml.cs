@@ -32,8 +32,20 @@ namespace _197167JokerNEA
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
 			
-			CasinoWindow casinoWindow = new CasinoWindow();
 			
+		}
+
+		private void VerifyAccountButton_Click(object sender, RoutedEventArgs e)
+		{
+			CasinoWindow casinoWindow = new CasinoWindow();
+			string username = UsernameSignUp_TextBox.Text;
+			string email = EmailSignUp_TextBox.Text;
+			string password = "";
+			if(Password_TextBox.Password == ConfirmPassword_TextBox.Password)
+			{
+				password = Password_TextBox.Password;
+			}
+			MainClientApp.Instance.CreateUser(username, password,email);
 			casinoWindow.Show();
 			this.Hide();
 			this.Close();

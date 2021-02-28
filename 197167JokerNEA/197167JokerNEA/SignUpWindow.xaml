@@ -121,7 +121,7 @@
                     Height="530">
 
                 <TextBox 
-                    
+                    x:Name="UsernameSignUp_TextBox"
                     FontSize="26"
                     TextWrapping="Wrap"
                     Height="42"
@@ -179,8 +179,10 @@
                  Width="314" TextChanged="EmailSignUp_TextBox_TextChanged" />
 
         <PasswordBox
+            x:Name="Password_TextBox"
             Height="42" Margin="394,369,309,238"/>
         <PasswordBox
+            x:Name="ConfirmPassword_TextBox"
             Height="42" Margin="398,456,309,151"/>
 
 
@@ -188,7 +190,7 @@
         <Button Content="Done"
                 Foreground="White"
                 FontSize="16"
-                Background="#330000" Margin="458,536,351,71" Style="{DynamicResource SmartButton}" Click="Button_Click"/>
+                Background="#330000" Margin="458,536,351,71" Style="{DynamicResource SmartButton}" Click="VerifyAccountButton_Click"/>
 
 
     </Grid>

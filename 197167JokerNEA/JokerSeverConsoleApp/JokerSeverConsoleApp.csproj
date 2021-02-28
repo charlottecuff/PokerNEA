@@ -98,6 +98,7 @@
     <Compile Include="..\197167JokerNEA\Table.cs">
       <Link>Table.cs</Link>
     </Compile>
+    <Compile Include="UserDatabase.cs" />
     <Compile Include="AIPlayer.cs" />
     <Compile Include="ClientServerMessage.cs" />
     <Compile Include="HandRankings.cs" />

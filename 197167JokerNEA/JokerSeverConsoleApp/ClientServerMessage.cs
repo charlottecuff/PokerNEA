@@ -140,6 +140,20 @@ namespace _197167JokerNEA
 		public String Email { get; set; }
 
 	}
+
+
+	class SendUserResponseMessage : ClientServerMessage
+	{
+		public SendUserResponseMessage()
+		{
+			Type = ClientServerMessage.MessageType.SendUserResponse;
+
+		}
+
+		public Player.BetDecision BetDecision { get; set; }
+		public int AccountNum { get; set; }
+	}
+
 	class CreateUserResponseMessage : ClientServerMessage
 	{
 		enum CreateUserResult
@@ -158,18 +172,6 @@ namespace _197167JokerNEA
 		}
 
 		public String Email { get; set; }
-		
-	}
 
-	class SendUserResponseMessage : ClientServerMessage
-	{
-		public SendUserResponseMessage()
-		{
-			Type = ClientServerMessage.MessageType.SendUserResponse;
-
-		}
-
-		public Player.BetDecision BetDecision { get; set; }
-		public int AccountNum { get; set; }
 	}
 }

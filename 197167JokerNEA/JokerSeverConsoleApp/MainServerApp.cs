@@ -90,6 +90,17 @@ namespace JokerSeverConsoleApp
 					ClientServerMessage.MessageType messageType = clientServerMessage.Type;
 					switch (messageType)
 					{
+						case ClientServerMessage.MessageType.CreateUserRequest:
+							CreateUserRequestMessage createUserRequestMessage = JsonSerializer.Deserialize<CreateUserRequestMessage>(request);
+							Console.WriteLine("request recieved " + request);
+							Thread.Sleep(2000);
+							CreateUserResponseMessage createUserResponseMessage = new CreateUserResponseMessage();
+							createUserResponseMessage.Email = createUserRequestMessage.Email;
+							string createUserResponseMessageJsonString = JsonSerializer.Serialize(createUserResponseMessage);
+							WriteStreamMessage(createUserResponseMessageJsonString);
+							UserDatabase.CreateUserAccount(createUserRequestMessage.Username, createUserRequestMessage.Password, createUserRequestMessage.Email);
+							FileLogger.Instance.Log("CreateUserRequest: ");
+							break;
 						case ClientServerMessage.MessageType.ConnectToServer:
 							ConnectToServerMessage connectToServerMessage = JsonSerializer.Deserialize<ConnectToServerMessage>(request);
 							Console.WriteLine("request recieved " + request);
