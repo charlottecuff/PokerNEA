@@ -75,7 +75,7 @@ namespace _197167JokerNEA
 			data = new System.Security.Cryptography.SHA256Managed().ComputeHash(data);
 			String hashedPassword = System.Text.Encoding.ASCII.GetString(data);
 
-			message.Password = password;
+			message.Password = hashedPassword;
 
 			//here i am sending the users details to the server in JSON 
 			FileLogger.Instance.Log("CreateUserRequest: ");
@@ -95,6 +95,37 @@ namespace _197167JokerNEA
 			}
 		}
 
+		public void LogIn(string username, string password)
+		{
+			LogInRequestMessage message = new LogInRequestMessage();
+			message.Username = username;
+
+		
+
+			//here i am hashing my password to protect it as it is being sent accross.
+			byte[] data = System.Text.Encoding.ASCII.GetBytes(password);
+			data = new System.Security.Cryptography.SHA256Managed().ComputeHash(data);
+			String hashedPassword = System.Text.Encoding.ASCII.GetString(data);
+
+			message.Password = hashedPassword;
+
+			//here i am sending the users details to the server in JSON 
+			FileLogger.Instance.Log("LogInRequest: ");
+			string jsonString = JsonSerializer.Serialize(message);
+			int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
+			byte[] sendData = new byte[byteCount];
+			sendData = Encoding.ASCII.GetBytes(jsonString);
+
+			try
+			{
+				FileLogger.Instance.Log("sending data to the server");
+				stream.Write(sendData, 0, sendData.Length);
+			}
+			catch (Exception)
+			{
+				FileLogger.Instance.Log("Client Write Exception");
+			}
+		}
 
 		public bool ConnectToServer(int userDeviceID )
 		{

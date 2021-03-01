@@ -52,24 +52,24 @@
             x:Name="username_Lable"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
-            Margin="597,84,-402,0"
+            Margin="597,84,-418,0"
             Foreground="AntiqueWhite"
-            FontSize="26" Width="361" Height="30">
+            FontSize="26" Width="377" Height="30">
 
         </Label>
         <Button 
             Content="Buy More Chips" 
             Margin="597,250,-222,413"
-            RenderTransformOrigin="-0.348,0.364" Click="Button_Click_1"/>
+            RenderTransformOrigin="-0.348,0.364" Click="BuyMoreChipButton_Click"/>
         <Label
             Content=""
             FontFamily="Open Sans"
             x:Name="userChips_Lable"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
-            Margin="688,119,-402,0"
+            Margin="688,119,-418,0"
             Foreground="AntiqueWhite"
-            FontSize="26" Width="270" Height="36"/>
+            FontSize="26" Width="286" Height="36"/>
         <Label
             x:Name="CardName_Lable"
             FontWeight="ExtraLight"
@@ -164,12 +164,12 @@
         <Button 
             Content="Cash in Chips" 
             Margin="813,250,-438,413"
-            RenderTransformOrigin="-0.348,0.364" Click="Button_Click_1"/>
+            RenderTransformOrigin="-0.348,0.364" Click="Button_Click_1" />
         <Button
             x:Name="ValidatePayment_Button"
             Content="OK" 
             Margin="874,534,-418,146"
-            RenderTransformOrigin="-0.348,0.364" Click="Button_Click_1"
+            RenderTransformOrigin="-0.348,0.364" 
             Visibility="Hidden"/>
 
 

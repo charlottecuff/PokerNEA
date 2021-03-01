@@ -25,6 +25,8 @@ namespace _197167JokerNEA
 			ServerQuit,
 			CreateUserRequest,
 			CreateUserResponse,
+			LogInRequest,
+			LogInResponse,
 		}
 
 		public MessageType Type { get; set; }
@@ -154,11 +156,12 @@ namespace _197167JokerNEA
 		public int AccountNum { get; set; }
 	}
 
-	class CreateUserResponseMessage : ClientServerMessage
+	public class CreateUserResponseMessage : ClientServerMessage
 	{
-		enum CreateUserResult
+		public enum CreateUserResult
 		{
 			Success,
+			UnKnowError,
 			UsernameAlreadyExist,
 			AccountAlreadyExist,
 			PasswordToWeak,
@@ -173,5 +176,34 @@ namespace _197167JokerNEA
 
 		public String Email { get; set; }
 
+	}
+
+	class LogInRequestMessage : ClientServerMessage
+	{
+		public LogInRequestMessage()
+		{
+			Type = ClientServerMessage.MessageType.LogInRequest;
+
+		}
+
+		public string  Username { get; set; }
+		public string Password { get; set; }
+	}
+
+	public class LogInResponseMessage : ClientServerMessage
+	{
+		public enum LogInUserResult
+		{
+			Success,
+			InvalidCredentials,
+		}
+		public LogInResponseMessage()
+		{
+			Type = ClientServerMessage.MessageType.LogInResponse;
+
+		}
+
+		public string Username { get; set; }
+		public string Password { get; set; }
 	}
 }

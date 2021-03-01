@@ -40,12 +40,15 @@ namespace _197167JokerNEA
 		
 		private void ValidateUserButton_Click(object sender, RoutedEventArgs e)
 		{
-			char[] usernameCharArr = UserNameTextBox.Text.ToCharArray();
-			char[] passwordCharArr = PasswordTextBox.Text.ToCharArray();
-			bool isUserNameValid = false;
-			bool isPasswordValid = false;
+			CasinoWindow casinoWindow = new CasinoWindow();
+			string username = UserNameTextBox.Text;
+			string password = PasswordTextBox.Text;
 
-			//if(String.IsNullOrEmpty())
+			MainClientApp.Instance.LogIn(username, password);
+			casinoWindow.Show();
+			this.Hide();
+			this.Close();
+
 		}
 
 		private void UserNameTextBox_TextChanged(object sender, TextChangedEventArgs e)

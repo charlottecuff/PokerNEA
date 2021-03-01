@@ -53,37 +53,84 @@ namespace _197167JokerNEA
 
 		}
 
-		static public bool CreateUserAccount(string username, string password, string email)
+		static public CreateUserResponseMessage.CreateUserResult CreateUserAccount(string username, string password, string email)
 		{
-
+			int count = 0;
 			String pokerAccountsDBStr = @"Data Source = DESKTOP-1DH5IQB\CCSQL; Initial Catalog = Poker; Integrated Security =true;";
+			using (SqlConnection pokerAccountsConn = new SqlConnection(pokerAccountsDBStr))
+			{
+				using (SqlCommand userCount = new SqlCommand("SELECT COUNT(*) FROM UserTable", pokerAccountsConn))
+				{
+					try
+					{
+						pokerAccountsConn.Open();
+						count = (int)userCount.ExecuteScalar();
+					
+					}
+					catch (SqlException ex)
+					{
+						string error_string = ex.ToString();
+						return CreateUserResponseMessage.CreateUserResult.UnKnowError;
+					}
+				}
+			}
+
+			int userID = count + 1;
+
+			
 
 			using (SqlConnection pokerAccountsConn = new SqlConnection(pokerAccountsDBStr))
 			{
-				using (SqlCommand createUserAccount = new SqlCommand("INSERT INTO UserTable(Username, Password, Email)  VALUES (@val1, @val2, @val3,)", pokerAccountsConn))
+				using (SqlCommand createUserAccount = new SqlCommand("INSERT INTO UserTable(UserID,Username, Password, Email, Chips)  VALUES (@val1, @val2, @val3,@val4, @val5)", pokerAccountsConn))
 				{
-					createUserAccount.Parameters.AddWithValue("@Val1", username);
-					createUserAccount.Parameters.AddWithValue("@Val2", password);
-					createUserAccount.Parameters.AddWithValue("@Val3", email);
-
+					int chips = 500;
+					createUserAccount.Parameters.AddWithValue("@Val1", userID);
+					createUserAccount.Parameters.AddWithValue("@Val2", username);
+					createUserAccount.Parameters.AddWithValue("@Val3", password);
+					createUserAccount.Parameters.AddWithValue("@Val4", email);
+					createUserAccount.Parameters.AddWithValue("@Val5", chips);
 					try
 					{
 						pokerAccountsConn.Open();
 						createUserAccount.ExecuteNonQuery();
-						return true;
+						return CreateUserResponseMessage.CreateUserResult.Success;
 					}
 					catch (SqlException ex)
 					{
 						string errorString = ex.ToString();
-						return false;
+						return CreateUserResponseMessage.CreateUserResult.UnKnowError;
 					}
 				}
 			}
 		}
 
-		static public int GetUserID(string username, string password, string totalCoins)
+		static public LogInResponseMessage.LogInUserResult LogInUser(string username, string password, ref int userID)
 		{
-			return 0;
+			String pokerAccountsDBStr = @"Data Source = DESKTOP-1DH5IQB\CCSQL; Initial Catalog = Poker; Integrated Security =true;";
+			DataTable userTable = new DataTable();
+			using (SqlConnection pokerAccountConn = new SqlConnection(pokerAccountsDBStr))
+			{
+				using (SqlCommand listusers = new SqlCommand("SELECT * FROM Customers", pokerAccountConn))
+				{
+					pokerAccountConn.Open();
+					SqlDataAdapter asd = new SqlDataAdapter(listusers);
+					asd.Fill(userTable);
+
+					foreach (DataRow row in userTable.Rows)
+					{
+						if (username == Convert.ToString(row["Username"]) &&
+							password == Convert.ToString(row["Password"]))
+						{
+							userID = Convert.ToInt32(row["UserID"]);
+							return LogInResponseMessage.LogInUserResult.Success;
+						}
+
+					}
+				}
+			}
+
+			return LogInResponseMessage.LogInUserResult.InvalidCredentials;
 		}
 	}
+	
 }

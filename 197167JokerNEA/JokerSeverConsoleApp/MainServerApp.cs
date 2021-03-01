@@ -101,6 +101,19 @@ namespace JokerSeverConsoleApp
 							UserDatabase.CreateUserAccount(createUserRequestMessage.Username, createUserRequestMessage.Password, createUserRequestMessage.Email);
 							FileLogger.Instance.Log("CreateUserRequest: ");
 							break;
+						case ClientServerMessage.MessageType.LogInRequest:
+							LogInRequestMessage logInRequestMessage = JsonSerializer.Deserialize<LogInRequestMessage>(request);
+							Console.WriteLine("request recieved " + request);
+							Thread.Sleep(2000);
+							LogInResponseMessage logInResponseMessage = new LogInResponseMessage();
+							logInResponseMessage.Username = logInRequestMessage.Username;
+							logInResponseMessage.Password = logInRequestMessage.Password;
+							string logInResponseMessageJsonString = JsonSerializer.Serialize(logInResponseMessage);
+							WriteStreamMessage(logInResponseMessageJsonString);
+							int userID = 0;
+							UserDatabase.LogInUser(logInResponseMessage.Username, logInResponseMessage.Password, ref userID);
+							FileLogger.Instance.Log("LogInRequest: ");
+							break;
 						case ClientServerMessage.MessageType.ConnectToServer:
 							ConnectToServerMessage connectToServerMessage = JsonSerializer.Deserialize<ConnectToServerMessage>(request);
 							Console.WriteLine("request recieved " + request);
@@ -142,7 +155,7 @@ namespace JokerSeverConsoleApp
 				}
 				catch (Exception e)
 				{
-					Console.WriteLine("Something went wrong :/");
+					Console.WriteLine("Something went wrong :/" + e.Message);
 					WriteStreamMessage(e.ToString());
 					break;
 				}

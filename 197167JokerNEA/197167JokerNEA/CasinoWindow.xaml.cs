@@ -22,6 +22,7 @@ namespace _197167JokerNEA
 		public CasinoWindow()
 		{
 			InitializeComponent();
+
 		}
 
 		private void Button_Click(object sender, RoutedEventArgs e)
@@ -30,7 +31,9 @@ namespace _197167JokerNEA
 			this.Content = GameTable.Instance;
 		}
 
-		private void Button_Click_1(object sender, RoutedEventArgs e)
+	
+
+		private void BuyMoreChipButton_Click(object sender, RoutedEventArgs e)
 		{
 			UserCardName_TextBox.Visibility = Visibility.Visible;
 			UserCardNum_TextBox.Visibility = Visibility.Visible;
@@ -41,6 +44,11 @@ namespace _197167JokerNEA
 			ExpiryDate_Lable.Visibility = Visibility.Visible;
 			CVV_Lable.Visibility = Visibility.Visible;
 			ValidatePayment_Button.Visibility = Visibility.Visible;
+		}
+
+		private void Button_Click_1(object sender, RoutedEventArgs e)
+		{
+
 		}
 	}
 }
