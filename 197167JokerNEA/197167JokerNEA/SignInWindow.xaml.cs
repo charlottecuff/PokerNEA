@@ -26,7 +26,7 @@ namespace _197167JokerNEA
 
 		private void BackButton_Click(object sender, RoutedEventArgs e)
 		{
-			LogIn logIn = new LogIn();
+			LogInWindow logIn = new LogInWindow();
 			this.Hide();
 			logIn.Show();
 			this.Close();
@@ -45,9 +45,10 @@ namespace _197167JokerNEA
 			string password = PasswordTextBox.Text;
 
 			MainClientApp.Instance.LogIn(username, password);
-			casinoWindow.Show();
-			this.Hide();
-			this.Close();
+			
+			//casinoWindow.Show();
+			//this.Hide();
+			//this.Close();
 
 		}
 

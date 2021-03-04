@@ -22,6 +22,7 @@ namespace _197167JokerNEA
 			bool testsValid = TestHarness.TestRankings();
 			application.InitializeComponent();
 			application.Run();
+			
 			FileLogger.Instance.Close();
 		}
 	}

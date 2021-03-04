@@ -54,10 +54,12 @@
             VerticalAlignment="Top"
             Margin="597,84,-418,0"
             Foreground="AntiqueWhite"
-            FontSize="26" Width="377" Height="30">
+            HorizontalContentAlignment="Center"
+            FontSize="20" Width="377" Height="30">
 
         </Label>
         <Button 
+            FontSize="18"
             Content="Buy More Chips" 
             Margin="597,250,-222,413"
             RenderTransformOrigin="-0.348,0.364" Click="BuyMoreChipButton_Click"/>

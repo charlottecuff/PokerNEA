@@ -8,7 +8,9 @@ namespace _197167JokerNEA
 {
 	class AccountPlayer
 	{
-		public string NickName { get; set; }
+		public string Username { get; set; }
 		public int AccountID { get; set; }
+
+		public int Chips { get; set; }
 	}
 }

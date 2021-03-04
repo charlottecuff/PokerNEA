@@ -131,11 +131,11 @@ namespace _197167JokerNEA
 					DisplayOtherPlayerCards(5, false);
 				}
 				
-				if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.cards.Count() > 0)
+				if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.cards.Count() > 0 && playerHand.Count > 0)
 					DisplayUserCards(1, playerHand[0]);
 				else
 					DisplayUserCards(1,null);
-				if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.cards.Count() > 1)
+				if (Game.Instance.table.GetSeat(2).Player != null && Game.Instance.table.GetSeat(2).Player.cards.Count() > 1 && playerHand.Count > 1)
 					DisplayUserCards(2, playerHand[1]);
 				else
 					DisplayUserCards(2, null);

@@ -3,18 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Threading;
 using System.Text.Json;
 using System.IO;
 using System.Net.Sockets;
 using System.Threading;
+using System.Windows.Media;
 using System.Net;
 using System.Timers;
 using Timer = System.Threading.Timer;
+using System.Windows;
 
 namespace _197167JokerNEA
 {
 	class MainClientApp : GameListener
 	{
+		CasinoWindow casinoWindow = new CasinoWindow();
 		private Timer mainLoopTimer = null;
 		private bool connectedToServer = false;
 
@@ -37,8 +41,6 @@ namespace _197167JokerNEA
 		{
 			Subscribe(Game.Instance);
 			CurrentPlayer = new AccountPlayer();
-			CurrentPlayer.NickName = "ccuff24";
-			CurrentPlayer.AccountID = 12345;
 		}
 
 		public void JoinGame(AccountPlayer currentPlayer)
@@ -67,13 +69,15 @@ namespace _197167JokerNEA
 		{
 			CreateUserRequestMessage message = new CreateUserRequestMessage();
 			message.Username = username;
-			
+
 			message.Email = email;
 
 			//here i am hashing my password to protect it as it is being sent accross.
 			byte[] data = System.Text.Encoding.ASCII.GetBytes(password);
 			data = new System.Security.Cryptography.SHA256Managed().ComputeHash(data);
 			String hashedPassword = System.Text.Encoding.ASCII.GetString(data);
+
+
 
 			message.Password = hashedPassword;
 
@@ -100,12 +104,22 @@ namespace _197167JokerNEA
 			LogInRequestMessage message = new LogInRequestMessage();
 			message.Username = username;
 
-		
+
 
 			//here i am hashing my password to protect it as it is being sent accross.
 			byte[] data = System.Text.Encoding.ASCII.GetBytes(password);
 			data = new System.Security.Cryptography.SHA256Managed().ComputeHash(data);
 			String hashedPassword = System.Text.Encoding.ASCII.GetString(data);
+
+
+			byte[] data2 = System.Text.Encoding.ASCII.GetBytes("1");
+			data2 = new System.Security.Cryptography.SHA256Managed().ComputeHash(data2);
+			String hashedPassword2 = System.Text.Encoding.ASCII.GetString(data2);
+
+			byte[] data3 = System.Text.Encoding.ASCII.GetBytes("1");
+			data3 = new System.Security.Cryptography.SHA256Managed().ComputeHash(data3);
+			String hashedPassword3 = System.Text.Encoding.ASCII.GetString(data3);
+
 
 			message.Password = hashedPassword;
 
@@ -127,7 +141,7 @@ namespace _197167JokerNEA
 			}
 		}
 
-		public bool ConnectToServer(int userDeviceID )
+		public bool ConnectToServer(int userDeviceID)
 		{
 			if (connectedToServer)
 				return true;
@@ -144,7 +158,7 @@ namespace _197167JokerNEA
 			byte[] sendData = new byte[byteCount];
 			sendData = Encoding.ASCII.GetBytes(jsonString);
 
-			
+
 			while (!connectedToServer)
 			{
 				try
@@ -169,9 +183,12 @@ namespace _197167JokerNEA
 					clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(response);
 					ClientServerMessage.MessageType messageType = clientServerMessage.Type;
 
-					switch(messageType)
+					switch (messageType)
 					{
+						case ClientServerMessage.MessageType.LogInResponse:
+							FileLogger.Instance.Log("LogInResponseMessage.MessageType.LogInResponse : " + response);
 
+							break;
 						case ClientServerMessage.MessageType.ConnectionAccepted:
 							FileLogger.Instance.Log("ClientServerMessage.MessageType.ConnectionAccepted : " + response);
 							break;
@@ -220,19 +237,33 @@ namespace _197167JokerNEA
 			FileLogger.Instance.Log("reply from server");
 			ClientServerMessage clientServerMessage = new ClientServerMessage();
 			try
-			{ 
+			{
 				clientServerMessage = JsonSerializer.Deserialize<ClientServerMessage>(response);
 				ClientServerMessage.MessageType messageType = clientServerMessage.Type;
 
 				switch (messageType)
 				{
+					case ClientServerMessage.MessageType.LogInResponse:
+						FileLogger.Instance.Log("LogInResponseMessage.MessageType.LogInResponse : " + response);
+						LogInResponseMessage logInResponseMessage = JsonSerializer.Deserialize<LogInResponseMessage>(response);
+						MainClientApp.Instance.CurrentPlayer.AccountID = logInResponseMessage.UserID;
+						MainClientApp.Instance.CurrentPlayer.Username = logInResponseMessage.Username;
+						MainClientApp.Instance.CurrentPlayer.Chips = logInResponseMessage.Chips;
+						Application.Current.Dispatcher.Invoke(() =>
+						{
+							LogInWindow.Instance.signInWindow.Close();
+							MainClientApp.Instance.casinoWindow.Show();
+							MainClientApp.Instance.casinoWindow.UpdateWindow();
+						});
+						
+						break;
 					case ClientServerMessage.MessageType.LatestGameState:
 						FileLogger.Instance.Log("ClientServerMessage.MessageType.LatestGameState : " + response);
 						LatestGameStateMessage latestGameStateMessage = JsonSerializer.Deserialize<LatestGameStateMessage>(response);
 						Game.Instance.table = latestGameStateMessage.Table;
 						Game.Instance.GameID = latestGameStateMessage.GameID;
 						Game.Instance.Winner = latestGameStateMessage.Winner;
-						if(latestGameStateMessage.Winner != null)
+						if (latestGameStateMessage.Winner != null)
 						{
 							int breakHere = 1;
 						}
@@ -241,7 +272,8 @@ namespace _197167JokerNEA
 					case ClientServerMessage.MessageType.RequestUserResponse:
 						FileLogger.Instance.Log("ClientServerMessage.MessageType.RequestUserResponse : " + response);
 						RequestUserResponseMessage requestUserResponseMessage = JsonSerializer.Deserialize<RequestUserResponseMessage>(response);
-						if(MainClientApp.Instance.CurrentPlayer.AccountID == requestUserResponseMessage.AccountNum)
+						int userID = requestUserResponseMessage.AccountNum;
+						if (MainClientApp.Instance.CurrentPlayer.AccountID == requestUserResponseMessage.AccountNum)
 						{
 							Game.Instance.NotifyPlayerTurn();
 						}
@@ -255,9 +287,10 @@ namespace _197167JokerNEA
 				MainClientApp.Instance.mainLoopTimer.Change(500, 500);
 				return;
 			}
-				
-		}
 
+		}
+		
+			
 		public override void OnGameChanged()
 		{
 			

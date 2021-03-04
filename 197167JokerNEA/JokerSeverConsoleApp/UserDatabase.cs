@@ -104,24 +104,27 @@ namespace _197167JokerNEA
 			}
 		}
 
-		static public LogInResponseMessage.LogInUserResult LogInUser(string username, string password, ref int userID)
+		static public LogInResponseMessage.LogInUserResult LogInUser(string username, string password, ref int userID, ref int chips)
 		{
 			String pokerAccountsDBStr = @"Data Source = DESKTOP-1DH5IQB\CCSQL; Initial Catalog = Poker; Integrated Security =true;";
 			DataTable userTable = new DataTable();
 			using (SqlConnection pokerAccountConn = new SqlConnection(pokerAccountsDBStr))
 			{
-				using (SqlCommand listusers = new SqlCommand("SELECT * FROM Customers", pokerAccountConn))
+				using (SqlCommand listUsers = new SqlCommand("SELECT * FROM UserTable", pokerAccountConn))
 				{
 					pokerAccountConn.Open();
-					SqlDataAdapter asd = new SqlDataAdapter(listusers);
+					SqlDataAdapter asd = new SqlDataAdapter(listUsers);
 					asd.Fill(userTable);
 
 					foreach (DataRow row in userTable.Rows)
 					{
-						if (username == Convert.ToString(row["Username"]) &&
-							password == Convert.ToString(row["Password"]))
+						string usernameInDB = Convert.ToString(row["Username"]);
+						string passwordInDB = Convert.ToString(row["Password"]);
+						if (username == usernameInDB &&
+							password == passwordInDB)
 						{
 							userID = Convert.ToInt32(row["UserID"]);
+							chips = Convert.ToInt32(row["Chips"]);
 							return LogInResponseMessage.LogInUserResult.Success;
 						}
 

@@ -27,11 +27,24 @@ namespace _197167JokerNEA
 	/// <summary>
 	/// Interaction logic for LogIn.xaml
 	/// </summary>
-	public partial class LogIn : Window
+	public partial class LogInWindow : Window
 	{
 		public object Main { get; private set; }
 
-		public LogIn()
+		public SignInWindow signInWindow = new SignInWindow();
+		public SignUpWindow signUpWindow = new SignUpWindow();
+		
+		private static readonly LogInWindow instance = new LogInWindow();
+
+		public static LogInWindow Instance
+		{
+			get
+			{
+				return instance;
+			}
+		}
+
+		public LogInWindow()
 		{
 			InitializeComponent();
 		}
@@ -49,7 +62,7 @@ namespace _197167JokerNEA
 		private void SignUpButton_Click(object sender, RoutedEventArgs e)
 		{
 			MainClientApp.Instance.ConnectToServer(0);
-			SignIn signUpWindow = new SignIn();
+			SignUpWindow signUpWindow = new SignUpWindow();
 			this.Hide();
 			signUpWindow.Show();
 			this.Close();

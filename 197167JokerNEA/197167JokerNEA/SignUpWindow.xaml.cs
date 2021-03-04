@@ -17,9 +17,9 @@ namespace _197167JokerNEA
 	/// <summary>
 	/// Interaction logic for SignIn.xaml
 	/// </summary>
-	public partial class SignIn : Window
+	public partial class SignUpWindow : Window
 	{
-		public SignIn()
+		public SignUpWindow()
 		{
 			InitializeComponent();
 		}

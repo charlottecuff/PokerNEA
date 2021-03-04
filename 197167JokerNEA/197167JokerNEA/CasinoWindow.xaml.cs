@@ -22,6 +22,24 @@ namespace _197167JokerNEA
 		public CasinoWindow()
 		{
 			InitializeComponent();
+			
+
+		}
+
+		public void UpdateWindow()
+		{
+			
+			Application.Current.Dispatcher.Invoke(() =>
+			{
+				string username = MainClientApp.Instance.CurrentPlayer.Username;
+				string chips = MainClientApp.Instance.CurrentPlayer.Chips.ToString();
+				if(!String.IsNullOrEmpty(username)&& !String.IsNullOrEmpty(chips))
+				{
+					username_Lable.Content = $"Hello {username}";
+					userChips_Lable.Content = $" {chips}";
+				}
+				
+			});
 
 		}
 

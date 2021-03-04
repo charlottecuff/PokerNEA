@@ -96,6 +96,8 @@ namespace JokerSeverConsoleApp
 							Thread.Sleep(2000);
 							CreateUserResponseMessage createUserResponseMessage = new CreateUserResponseMessage();
 							createUserResponseMessage.Email = createUserRequestMessage.Email;
+							createUserResponseMessage.Username = createUserRequestMessage.Username;
+							createUserResponseMessage.Password = createUserRequestMessage.Password;
 							string createUserResponseMessageJsonString = JsonSerializer.Serialize(createUserResponseMessage);
 							WriteStreamMessage(createUserResponseMessageJsonString);
 							UserDatabase.CreateUserAccount(createUserRequestMessage.Username, createUserRequestMessage.Password, createUserRequestMessage.Email);
@@ -108,10 +110,13 @@ namespace JokerSeverConsoleApp
 							LogInResponseMessage logInResponseMessage = new LogInResponseMessage();
 							logInResponseMessage.Username = logInRequestMessage.Username;
 							logInResponseMessage.Password = logInRequestMessage.Password;
+							int userID = 0;
+							int chips = 0;
+							UserDatabase.LogInUser(logInResponseMessage.Username, logInResponseMessage.Password, ref userID, ref chips);
+							logInResponseMessage.Chips = chips;
+							logInResponseMessage.UserID = userID;
 							string logInResponseMessageJsonString = JsonSerializer.Serialize(logInResponseMessage);
 							WriteStreamMessage(logInResponseMessageJsonString);
-							int userID = 0;
-							UserDatabase.LogInUser(logInResponseMessage.Username, logInResponseMessage.Password, ref userID);
 							FileLogger.Instance.Log("LogInRequest: ");
 							break;
 						case ClientServerMessage.MessageType.ConnectToServer:
@@ -133,8 +138,9 @@ namespace JokerSeverConsoleApp
 							string joinRequestAcceptionJsonString = JsonSerializer.Serialize(joinRequestAcceptedMessage);
 							WriteStreamMessage(joinRequestAcceptionJsonString);
 							FileLogger.Instance.Log("connected to the server...");
-							Player player = new Player(userJoinRequestMessage.AccountPlayer.NickName);
+							Player player = new Player(userJoinRequestMessage.AccountPlayer.Username);
 							player.PlayerID = userJoinRequestMessage.AccountPlayer.AccountID;
+							player.Stack = userJoinRequestMessage.AccountPlayer.Chips;
 							Game.Instance.AddPlayer(player);
 							FileLogger.Instance.Log(player + " added to game\n");
 							startGameTimer = new Timer(MainServerApp.StartGame,null,2000,1000);
