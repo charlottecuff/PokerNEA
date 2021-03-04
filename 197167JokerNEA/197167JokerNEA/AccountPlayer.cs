@@ -10,7 +10,6 @@ namespace _197167JokerNEA
 	{
 		public string Username { get; set; }
 		public int AccountID { get; set; }
-
 		public int Chips { get; set; }
 	}
 }

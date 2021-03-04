@@ -112,9 +112,11 @@ namespace JokerSeverConsoleApp
 							logInResponseMessage.Password = logInRequestMessage.Password;
 							int userID = 0;
 							int chips = 0;
+							
 							UserDatabase.LogInUser(logInResponseMessage.Username, logInResponseMessage.Password, ref userID, ref chips);
 							logInResponseMessage.Chips = chips;
 							logInResponseMessage.UserID = userID;
+							
 							string logInResponseMessageJsonString = JsonSerializer.Serialize(logInResponseMessage);
 							WriteStreamMessage(logInResponseMessageJsonString);
 							FileLogger.Instance.Log("LogInRequest: ");
@@ -148,6 +150,7 @@ namespace JokerSeverConsoleApp
 						case ClientServerMessage.MessageType.SendUserResponse:
 							SendUserResponseMessage sendUserResponseMessage = JsonSerializer.Deserialize<SendUserResponseMessage>(request);
 							Console.WriteLine("SendUserResponse recieved " + request);
+							
 							Player foundPlayer = Game.Instance.GetPlayerByAccountNum(sendUserResponseMessage.AccountNum);
 							if (foundPlayer != null)
 							{
@@ -181,10 +184,10 @@ namespace JokerSeverConsoleApp
 
 		}
 
-		public override void OnPlayerTurn()
+		public override void OnPlayerTurn(int playerID)
 		{
 			RequestUserResponseMessage requestUserResponseMessage = new RequestUserResponseMessage();
-			requestUserResponseMessage.AccountNum = 12345;
+			requestUserResponseMessage.AccountNum = playerID;
 			string jsonString = JsonSerializer.Serialize(requestUserResponseMessage);
 			WriteStreamMessage(jsonString);
 		}

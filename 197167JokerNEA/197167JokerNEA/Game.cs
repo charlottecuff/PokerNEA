@@ -14,7 +14,7 @@ namespace _197167JokerNEA
 		public event PlayerTurnHandler PlayerTurn;
 		public EventArgs e = null;
 		public delegate void GameChangedHandler(Game game, EventArgs e);
-		public delegate void PlayerTurnHandler(Game game, EventArgs e);
+		public delegate void PlayerTurnHandler(Game game, int playerID);
 		public Dealer dealer = null;	
 		public Table table = new Table();
 		public int GameID { get; set; }
@@ -138,9 +138,9 @@ namespace _197167JokerNEA
 		{
 			GameChanged(this, e);
 		}
-		public void NotifyPlayerTurn()
+		public void NotifyPlayerTurn(int playerID)
 		{
-			PlayerTurn(this, e);
+			PlayerTurn(this, playerID);
 		}
 		public void AddPlayer(Player player)
 		{
@@ -202,13 +202,13 @@ namespace _197167JokerNEA
 			this.OnGameChanged();
 		}
 
-		private void PlayerTurnNotification(Game game, EventArgs e)
+		private void PlayerTurnNotification(Game game, int playerID)
 		{
-			this.OnPlayerTurn();
+			this.OnPlayerTurn(playerID);
 		}
 
 		public abstract void OnGameChanged();
 
-		public abstract void OnPlayerTurn();//TODO: fix for multiple players
+		public abstract void OnPlayerTurn(int playerID);
 	}
 }

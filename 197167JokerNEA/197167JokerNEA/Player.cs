@@ -79,7 +79,7 @@ namespace _197167JokerNEA
 			{
 				LastDecision = BetDecision.Fold;
 				responseReceived = false;
-				Game.Instance.NotifyPlayerTurn();
+				Game.Instance.NotifyPlayerTurn(PlayerID);
 				int count = 0;
 				do
 				{

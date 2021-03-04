@@ -48,6 +48,7 @@ namespace _197167JokerNEA
 			UserJoinRequestMessage message = new UserJoinRequestMessage();
 			message.AccountPlayer = currentPlayer;
 
+
 			FileLogger.Instance.Log("Attempting to join the game:");
 			string jsonString = JsonSerializer.Serialize(message);
 			int byteCount = Encoding.ASCII.GetByteCount(jsonString + 1);
@@ -263,10 +264,6 @@ namespace _197167JokerNEA
 						Game.Instance.table = latestGameStateMessage.Table;
 						Game.Instance.GameID = latestGameStateMessage.GameID;
 						Game.Instance.Winner = latestGameStateMessage.Winner;
-						if (latestGameStateMessage.Winner != null)
-						{
-							int breakHere = 1;
-						}
 						Game.Instance.NotifyGameChanged();
 						break;
 					case ClientServerMessage.MessageType.RequestUserResponse:
@@ -275,7 +272,7 @@ namespace _197167JokerNEA
 						int userID = requestUserResponseMessage.AccountNum;
 						if (MainClientApp.Instance.CurrentPlayer.AccountID == requestUserResponseMessage.AccountNum)
 						{
-							Game.Instance.NotifyPlayerTurn();
+							Game.Instance.NotifyPlayerTurn(requestUserResponseMessage.AccountNum);
 						}
 						break;
 				}
@@ -298,7 +295,7 @@ namespace _197167JokerNEA
 
 			GameTable.Instance.UpdateTable();
 		}
-		public override void OnPlayerTurn()
+		public override void OnPlayerTurn(int playerID)
 		{
 			FileLogger.Instance.Log("void MainClientApp OnPlayerTurn()\n");
 			GameTable.Instance.ShowUserTurnButtons();
