@@ -3,3 +3,9 @@ Debug
 Release
 *.user
 packages
+
+# Build output and archives
+bin/
+obj/
+*.zip
+.DS_Store
